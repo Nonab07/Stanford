@@ -1032,6 +1032,20 @@ html.dark .story-meta span { color: var(--ink); }
 
 /* ---------- Breakpoints ---------- */
 @media (max-width: 640px) {
+  /* Subject tabs share the width equally instead of running off-screen */
+  .tabs, .course-tabs { overflow: visible; gap: 4px; }
+  .tab, .course-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 6px 8px;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
   .diary-table, .diary-table tbody, .diary-table tr, .diary-table th, .diary-table td { display: block; width: auto; }
   .diary-table thead { display: none; }
   .diary-table tbody tr { padding: 14px 18px; border-bottom: 1px solid var(--rule); }
