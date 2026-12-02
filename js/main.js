@@ -66,11 +66,18 @@ function renderTeachers() {
 
   container.innerHTML = teachersToDisplay.map((teacher) => {
     const initials = teacher.name
+      .replace(/^(Д-р|Dr\.?)\s+/i, "")
       .split(/\s+/)
       .filter(Boolean)
       .slice(0, 2)
       .map(part => part.charAt(0).toUpperCase())
       .join("");
+
+    // Only local photos are shown (put real photos in assets/ and reference them in translations.js)
+    const hasPhoto = typeof teacher.photo === "string" && teacher.photo.startsWith("assets/");
+    const photoHtml = hasPhoto
+      ? `<img src="${escapeHtml(teacher.photo)}" alt="${escapeHtml(teacher.name)}" loading="lazy" />`
+      : `<span class="photo-initials" aria-hidden="true">${escapeHtml(initials)}</span>`;
 
     const certsHtml = teacher.certificates.map((cert, certIdx) => `
       <button type="button" class="cert" onclick="openTeacherCertificate(${teacher.id}, ${certIdx})" title="${escapeHtml(t.teachersCertHint)}">${escapeHtml(cert.badge)}</button>
@@ -78,19 +85,12 @@ function renderTeachers() {
 
     return `
       <li class="teacher">
-        <span class="teacher-initials" aria-hidden="true">${escapeHtml(initials)}</span>
-        <div class="teacher-main">
-          <h3 class="teacher-name">${escapeHtml(teacher.name)}</h3>
-          <p class="teacher-subject">${escapeHtml(teacher.badgeText)}</p>
-          <p class="teacher-bio">${escapeHtml(teacher.bio)}</p>
-        </div>
-        <div class="teacher-side">
-          <div>
-            <p class="cert-label">${escapeHtml(t.teachersCertHeader)} (${escapeHtml(t.teachersCertHint)})</p>
-            <div class="certs">${certsHtml}</div>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm teacher-enroll" onclick="openTeacherEnroll(${teacher.id})">${escapeHtml(t.teachersCardBtn)}</button>
-        </div>
+        <div class="teacher-photo">${photoHtml}</div>
+        <h3 class="teacher-name">${escapeHtml(teacher.name)}</h3>
+        <p class="teacher-subject"><mark>${escapeHtml(teacher.badgeText)}</mark></p>
+        <p class="teacher-bio">${escapeHtml(teacher.bio)}</p>
+        <div class="certs" aria-label="${escapeHtml(t.teachersCertHeader)}">${certsHtml}</div>
+        <button type="button" class="text-link teacher-enroll" onclick="openTeacherEnroll(${teacher.id})">${escapeHtml(t.teachersCardBtn)}</button>
       </li>
     `;
   }).join("");
@@ -635,6 +635,45 @@ function setupPhoneMask(input) {
   });
 }
 
+// --- COURSE TABS (notebook dividers) ---
+function selectCourseTab(slug, focus = false) {
+  const tabs = document.querySelectorAll(".course-tab");
+  tabs.forEach(tab => {
+    const isActive = tab.id === `tab-${slug}`;
+    tab.setAttribute("aria-selected", isActive ? "true" : "false");
+    tab.tabIndex = isActive ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    if (panel) panel.hidden = !isActive;
+    if (isActive && focus) tab.focus();
+  });
+}
+
+function setupCourseTabs() {
+  const tabs = Array.from(document.querySelectorAll(".course-tab"));
+  if (!tabs.length) return;
+  const slugOf = tab => tab.id.replace("tab-", "");
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectCourseTab(slugOf(tab)));
+    tab.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === "Home") next = tabs[0];
+      if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        selectCourseTab(slugOf(next), true);
+      }
+    });
+  });
+
+  // Subject tabs in the hero open the matching course
+  document.querySelectorAll("[data-course-tab]").forEach(link => {
+    link.addEventListener("click", () => selectCourseTab(link.getAttribute("data-course-tab")));
+  });
+}
+
 // --- EXPOSE GLOBALS FOR INLINE ONCLICK HANDLERS ---
 window.renderTeachers = renderTeachers;
 window.loadMoreTeachers = loadMoreTeachers;
@@ -675,6 +714,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // 2. Initialize Language from storage or device system language (default to eng if not ru or uz)
   const initialLang = detectDefaultLanguage();
   setLanguage(initialLang);
+
+  // Course tabs
+  setupCourseTabs();
 
   // 3. Setup Phone Masks
   setupPhoneMask(document.getElementById("contact-phone"));

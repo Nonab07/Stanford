@@ -259,9 +259,9 @@
       </div>
 
       <nav class="tabs wrap" aria-label="Courses">
-        <a href="#courses" class="tab" data-i18n="c1Title">Английский язык</a>
-        <a href="#courses" class="tab" data-i18n="c3Title">Математика</a>
-        <a href="#courses" class="tab" data-i18n="c2Title">Биология и Химия</a>
+        <a href="#courses" class="tab" data-course-tab="english" data-i18n="c1Title">Английский язык</a>
+        <a href="#courses" class="tab" data-course-tab="math" data-i18n="c3Title">Математика</a>
+        <a href="#courses" class="tab" data-course-tab="biochem" data-i18n="c2Title">Биология и Химия</a>
       </nav>
     </section>
 
@@ -273,6 +273,11 @@
         <div class="about-intro">
           <h2 class="section-title" data-i18n="aboutTitle">Как устроены занятия</h2>
           <p class="section-lead" data-i18n="aboutDesc">Мы готовим к конкретному экзамену и следим за прогрессом каждого ученика.</p>
+          <ul class="facts sticky">
+            <li><strong>100%</strong> <span data-i18n="aboutStatTeachers">Сертифицированные педагоги</span></li>
+            <li><strong>24/7</strong> <span data-i18n="aboutStatSupport">Кураторская поддержка</span></li>
+            <li><strong>Mock Exam</strong> <span data-i18n="aboutStatMock">Пробные тесты каждую субботу</span></li>
+          </ul>
         </div>
 
         <div class="about-body">
@@ -295,76 +300,77 @@
             </div>
           </dl>
 
-          <ul class="facts">
-            <li><strong>100%</strong> <span data-i18n="aboutStatTeachers">Сертифицированные педагоги</span></li>
-            <li><strong>24/7</strong> <span data-i18n="aboutStatSupport">Кураторская поддержка</span></li>
-            <li><strong>Mock Exam</strong> <span data-i18n="aboutStatMock">Пробные тесты каждую субботу</span></li>
-          </ul>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         КУРСЫ: таблица, как расписание
+         КУРСЫ: закладки-разделители, как в тетради
          ========================================================================= -->
-    <section id="courses" class="section section-alt">
+    <section id="courses" class="section">
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title" data-i18n="coursesTitle">Курсы</h2>
           <p class="section-lead" data-i18n="coursesDesc">Интенсивные авторские программы, адаптированные под форматы современных международных и вступительных экзаменов.</p>
         </div>
 
-        <div class="course-list">
-          <article class="course">
+        <div class="course-book">
+          <div class="course-tabs" role="tablist" aria-label="Courses">
+            <button type="button" role="tab" id="tab-english" class="course-tab" aria-controls="panel-english" aria-selected="true" data-i18n="c1Title">Английский язык</button>
+            <button type="button" role="tab" id="tab-math" class="course-tab" aria-controls="panel-math" aria-selected="false" tabindex="-1" data-i18n="c3Title">Математика</button>
+            <button type="button" role="tab" id="tab-biochem" class="course-tab" aria-controls="panel-biochem" aria-selected="false" tabindex="-1" data-i18n="c2Title">Биология и Химия</button>
+          </div>
+
+          <div id="panel-english" class="course-panel" role="tabpanel" aria-labelledby="tab-english" tabindex="0">
             <div class="course-main">
               <p class="course-track" data-i18n="c1Track">IELTS & General</p>
-              <h3 class="course-title" data-i18n="c1Title">Английский язык</h3>
-              <p class="course-desc" data-i18n="c1Desc">Комплексная подготовка от уровня Beginner до Advanced (C1).</p>
+              <h3 class="course-title"><span data-i18n="c1Title">Английский язык</span></h3>
+              <p class="course-desc" data-i18n="c1Desc">Комплексная подготовка от уровня Beginner до Advanced (C1) и таргетированный интенсив по сдаче IELTS на 7.5+. Разговорные клубы с носителями языка, тренинг Academic Writing и аудирования.</p>
+              <button type="button" class="btn btn-primary" onclick="openEnrollModal('English', 'Course: English Language')"><span data-i18n="coursesCardBtn">Записаться на курс</span></button>
             </div>
-            <dl class="course-facts">
-              <div><dt data-i18n="c1FormatLabel">Формат:</dt><dd data-i18n="c1FormatVal">Офлайн или Онлайн (до 6 чел.)</dd></div>
-              <div><dt data-i18n="c1DurLabel">Длительность:</dt><dd data-i18n="c1DurVal">3 – 9 месяцев</dd></div>
-              <div><dt data-i18n="c1ScoreLabel">Mock Test:</dt><dd data-i18n="c1ScoreVal">Бесплатно каждую субботу</dd></div>
-            </dl>
-            <div class="course-action">
-              <button type="button" class="btn btn-outline" onclick="openEnrollModal('English', 'Course: English Language')"><span data-i18n="coursesCardBtn">Записаться на курс</span></button>
+            <div class="course-side">
+              <svg class="course-doodle" viewBox="0 0 160 110" aria-hidden="true"><path d="M14 18h104a10 10 0 0 1 10 10v40a10 10 0 0 1-10 10H60l-24 20 4-20H14A10 10 0 0 1 4 68V28a10 10 0 0 1 10-10z" /><text x="24" y="58">Hello! Salom!</text></svg>
+              <dl class="course-facts">
+                <div><dt data-i18n="c1FormatLabel">Формат:</dt><dd data-i18n="c1FormatVal">Офлайн или Онлайн (до 6 чел.)</dd></div>
+                <div><dt data-i18n="c1DurLabel">Длительность:</dt><dd data-i18n="c1DurVal">3 – 9 месяцев (3 р/нед по 90 мин)</dd></div>
+                <div><dt data-i18n="c1ScoreLabel">Mock Test:</dt><dd data-i18n="c1ScoreVal">Бесплатно каждую субботу</dd></div>
+              </dl>
             </div>
-          </article>
+          </div>
 
-          <article class="course">
-            <div class="course-main">
-              <p class="course-track" data-i18n="c2Track">Медицинский трек</p>
-              <h3 class="course-title">
-                <span data-i18n="c2Title">Биология и Химия</span>
-                <span class="hand-tag" data-i18n="c2TopChoice">выбирают чаще всего</span>
-              </h3>
-              <p class="course-desc" data-i18n="c2Desc">Специализированная программа для будущих врачей.</p>
-            </div>
-            <dl class="course-facts">
-              <div><dt data-i18n="c2FormatLabel">Формат:</dt><dd data-i18n="c2FormatVal">Офлайн практикум в лаборатории</dd></div>
-              <div><dt data-i18n="c2DurLabel">Длительность:</dt><dd data-i18n="c2DurVal">6 – 12 месяцев (4 р/нед)</dd></div>
-              <div><dt data-i18n="c2ScoreLabel">Результат:</dt><dd data-i18n="c2ScoreVal">94% поступления на грант</dd></div>
-            </dl>
-            <div class="course-action">
-              <button type="button" class="btn btn-outline" onclick="openEnrollModal('BioChem', 'Course: Biology & Chemistry')"><span data-i18n="coursesCardBtn">Записаться на курс</span></button>
-            </div>
-          </article>
-
-          <article class="course">
+          <div id="panel-math" class="course-panel" role="tabpanel" aria-labelledby="tab-math" tabindex="0" hidden>
             <div class="course-main">
               <p class="course-track" data-i18n="c3Track">SAT & Вступительные</p>
-              <h3 class="course-title" data-i18n="c3Title">Математика</h3>
-              <p class="course-desc" data-i18n="c3Desc">Профильная математика высшего уровня сложности.</p>
+              <h3 class="course-title"><span data-i18n="c3Title">Математика</span></h3>
+              <p class="course-desc" data-i18n="c3Desc">Профильная математика высшего уровня сложности: параметры, стереометрия, комбинаторика, теория вероятностей, подготовка к SAT Math и внутренним экзаменам технических университетов (NU, МФТИ, ВШЭ).</p>
+              <button type="button" class="btn btn-primary" onclick="openEnrollModal('Math', 'Course: Mathematics')"><span data-i18n="coursesCardBtn">Записаться на курс</span></button>
             </div>
-            <dl class="course-facts">
-              <div><dt data-i18n="c3FormatLabel">Формат:</dt><dd data-i18n="c3FormatVal">Офлайн или Онлайн интенсив</dd></div>
-              <div><dt data-i18n="c3DurLabel">Длительность:</dt><dd data-i18n="c3DurVal">4 – 8 месяцев</dd></div>
-              <div><dt data-i18n="c3ScoreLabel">Средний балл:</dt><dd data-i18n="c3ScoreVal">SAT Math 760+</dd></div>
-            </dl>
-            <div class="course-action">
-              <button type="button" class="btn btn-outline" onclick="openEnrollModal('Math', 'Course: Mathematics')"><span data-i18n="coursesCardBtn">Записаться на курс</span></button>
+            <div class="course-side">
+              <svg class="course-doodle" viewBox="0 0 160 110" aria-hidden="true"><path d="M10 92h140M30 104V6" /><path d="M146 88l6 4-6 4M26 10l4-6 4 6" /><path d="M44 16c14 92 52 92 66 0" /><text x="112" y="40">y = x²</text></svg>
+              <dl class="course-facts">
+                <div><dt data-i18n="c3FormatLabel">Формат:</dt><dd data-i18n="c3FormatVal">Офлайн или Онлайн интенсив</dd></div>
+                <div><dt data-i18n="c3DurLabel">Длительность:</dt><dd data-i18n="c3DurVal">4 – 8 месяцев (3 р/нед по 90 мин)</dd></div>
+                <div><dt data-i18n="c3ScoreLabel">Средний балл:</dt><dd data-i18n="c3ScoreVal">SAT Math 760+ / ЕНТ 48+</dd></div>
+              </dl>
             </div>
-          </article>
+          </div>
+
+          <div id="panel-biochem" class="course-panel" role="tabpanel" aria-labelledby="tab-biochem" tabindex="0" hidden>
+            <div class="course-main">
+              <p class="course-track" data-i18n="c2Track">Медицинский трек</p>
+              <h3 class="course-title"><span data-i18n="c2Title">Биология и Химия</span><span class="hand-tag" data-i18n="c2TopChoice">выбирают чаще всего</span></h3>
+              <p class="course-desc" data-i18n="c2Desc">Специализированная программа для будущих врачей, биохимиков и фармацевтов. Глубокое понимание анатомии, генетики, органической химии, решение сложных расчетных задач и лабораторные практикумы.</p>
+              <button type="button" class="btn btn-primary" onclick="openEnrollModal('BioChem', 'Course: Biology & Chemistry')"><span data-i18n="coursesCardBtn">Записаться на курс</span></button>
+            </div>
+            <div class="course-side">
+              <svg class="course-doodle" viewBox="0 0 160 110" aria-hidden="true"><path d="M20 6c40 20 40 30 0 50s-40 30 0 50M60 6c-40 20-40 30 0 50s40 30 0 50" /><path d="M24 18h32M30 31h20M30 81h20M24 94h32" /><path d="M118 30l24 14v28l-24 14-24-14V44z" /><path d="M118 40l15 9v18l-15 9-15-9V49z" /></svg>
+              <dl class="course-facts">
+                <div><dt data-i18n="c2FormatLabel">Формат:</dt><dd data-i18n="c2FormatVal">Офлайн практикум в лаборатории</dd></div>
+                <div><dt data-i18n="c2DurLabel">Длительность:</dt><dd data-i18n="c2DurVal">6 – 12 месяцев (4 р/нед)</dd></div>
+                <div><dt data-i18n="c2ScoreLabel">Результат:</dt><dd data-i18n="c2ScoreVal">94% поступления на грант</dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
