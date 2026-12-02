@@ -439,7 +439,7 @@ html.dark .hero .btn-ink:hover { background: var(--accent-hover); }
   transform: translateX(-50%) rotate(2deg);
 }
 html.dark .page { box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.9); }
-html.dark .page::before { background: rgba(255, 255, 255, 0.35); }
+html.dark .page::before, html.dark .facts.sticky::before { background: var(--tape); }
 .page :focus-visible { outline-color: #000; }
 
 /* All text sits on the 14px grid: line-heights and spacing are multiples of it */
@@ -516,7 +516,7 @@ html.dark .page::before { background: rgba(255, 255, 255, 0.35); }
 }
 .tab:nth-child(2) { background: #000; color: #FFF; }
 .tab:nth-child(3) { background: #DDE1E6; color: #000; }
-html.dark .tab:nth-child(2) { background: #F2F0EB; color: #000; }
+html.dark .tab:nth-child(2) { background: #000; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
 .tab:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Sections ---------- */
