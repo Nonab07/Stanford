@@ -14,6 +14,7 @@
   --ink-2: #45474D;
   --ink-3: #6E7076;
   --rule: #D7DADF;
+  --line-strong: #000000;  /* frames and section rules: black pen on paper */
   --accent: #FEBC08;        /* logo yellow */
   --accent-hover: #FFCB3D;
   --on-accent: #000000;
@@ -43,6 +44,7 @@ html.dark {
   --ink-2: #C2C0BA;
   --ink-3: #94928D;
   --rule: #343A3F;
+  --line-strong: rgba(242, 240, 235, 0.24);  /* soft chalk on the board */
   --accent: #FEBC08;
   --accent-hover: #FFCB3D;
   --on-accent: #000000;
@@ -172,8 +174,8 @@ html.dark .btn-primary:hover { background: var(--accent-hover); }
 .btn-ink { background: #000; color: var(--accent); }
 .btn-ink:hover { background: #1F1F1F; }
 .btn:disabled { opacity: 0.7; cursor: progress; }
-.btn-outline { border: 1.5px solid var(--ink); color: var(--ink); }
-.btn-outline:hover { background: var(--ink); color: var(--paper); }
+.btn-outline { border: 1.5px solid var(--line-strong); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .btn-lg { min-height: 56px; padding: 14px 26px; font-size: 1.0625rem; }
 .btn-sm { min-height: 40px; padding: 8px 16px; font-size: 0.9375rem; }
 .btn-block { width: 100%; }
@@ -372,7 +374,7 @@ html.dark .btn-primary:hover { background: var(--accent-hover); }
   background-size: 22px 22px;
   color: var(--ink);
   padding: 56px 0 0;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--line-strong);
   overflow: hidden;
 }
 /* red margin line of an exercise book, running down the whole page */
@@ -579,7 +581,7 @@ html.dark .tab:nth-child(2) { background: #000; color: var(--ink); box-shadow: i
 .course-tab {
   flex: none;
   padding: 12px 20px 10px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--line-strong);
   border-bottom: 0;
   border-radius: 8px 8px 0 0;
   font-weight: 600;
@@ -593,7 +595,7 @@ html.dark .tab:nth-child(2) { background: #000; color: var(--ink); box-shadow: i
 .course-tab[aria-selected="true"] { color: #000; background: var(--accent); z-index: 1; }
 
 .course-panel {
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--line-strong);
   background-color: var(--paper);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
@@ -701,7 +703,7 @@ html.dark .teacher-photo { background-color: #1A1E21; }
 .load-more { margin-top: 40px; display: flex; justify-content: center; }
 
 /* Alumni — entries with the score written in the margin */
-.stories { display: grid; gap: 0 48px; border-top: 1.5px solid var(--ink); }
+.stories { display: grid; gap: 0 48px; border-top: 1.5px solid var(--line-strong); }
 .story { position: relative; padding: 28px 0 28px 96px; border-bottom: 1px solid var(--rule); min-height: 140px; }
 .story-score {
   position: absolute;
@@ -714,7 +716,7 @@ html.dark .teacher-photo { background-color: #1A1E21; }
   line-height: 1;
   text-align: center;
   padding: 14px 4px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--line-strong);
   border-radius: 50%;
   transform: rotate(-6deg);
 }
@@ -732,7 +734,7 @@ html.dark .story-meta span { color: var(--ink); }
   grid-template-columns: 1fr 1fr;
   gap: 28px 20px;
   padding: 32px 20px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--line-strong);
 }
 .sheet {
   position: relative;
@@ -761,7 +763,7 @@ html.dark .story-meta span { color: var(--ink); }
 
 /* Contacts */
 .contacts-grid { display: grid; gap: 48px; }
-.contact-list { margin-top: 32px; border-top: 1.5px solid var(--ink); }
+.contact-list { margin-top: 32px; border-top: 1.5px solid var(--line-strong); }
 .contact-list > div { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .contact-list dt { font-size: 0.8125rem; color: var(--ink-3); }
 .contact-list dd { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -885,7 +887,7 @@ html.dark .story-meta span { color: var(--ink); }
 .modal-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .modal-kicker { font-size: 0.875rem; font-weight: 700; color: var(--mark); margin-bottom: 6px; padding-right: 40px; }
 .modal-title { font-size: 1.5rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; padding-right: 40px; margin-bottom: 6px; }
-.modal-facts { margin: 20px 0 24px; border-top: 1.5px solid var(--ink); }
+.modal-facts { margin: 20px 0 24px; border-top: 1.5px solid var(--line-strong); }
 .modal-facts > div { padding: 12px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px; }
 .modal-facts dt { font-size: 0.8125rem; color: var(--ink-3); }
 .modal-facts dd { font-weight: 600; }
