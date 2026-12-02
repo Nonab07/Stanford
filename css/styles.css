@@ -232,6 +232,7 @@ html.dark .btn-primary:hover { background: var(--accent-hover); }
 
 .desktop-nav { display: none; gap: 28px; }
 .desktop-nav a {
+  white-space: nowrap;
   font-size: 0.9375rem;
   font-weight: 500;
   color: #C9C7C2;
@@ -761,6 +762,122 @@ html.dark .story-meta span { color: var(--ink); }
 .sheet-title { margin-top: 8px; font-weight: 700; font-size: 0.9375rem; line-height: 1.3; }
 .sheet-sub { font-size: 0.8125rem; color: var(--ink-2); }
 
+/* Progress graph — drawn in pen on squared paper */
+.progress {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 56px;
+}
+.progress-text .muted { margin-top: 10px; max-width: 46ch; }
+.progress-chart {
+  margin: 0;
+  background-color: var(--card);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid var(--rule);
+  box-shadow: var(--sheet-shadow);
+  padding: 12px 8px 4px;
+  transform: rotate(-0.6deg);
+}
+.progress-chart svg { width: 100%; height: auto; overflow: visible; }
+.progress-chart .axis-line { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.progress-chart .goal-line { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 6 6; }
+.progress-chart .axis { font-family: var(--font); font-size: 14px; fill: var(--ink-3); }
+.progress-chart .hand { font-family: var(--hand); font-size: 24px; font-weight: 700; fill: var(--ink); }
+.progress-chart .goal-label { fill: var(--ink-2); }
+.progress-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.progress-chart .pt { fill: var(--card); stroke: var(--ink); stroke-width: 2.4; }
+.final-ring { fill: none; stroke: var(--accent); stroke-width: 4; transform-box: fill-box; transform-origin: center; transform: rotate(-12deg); }
+
+/* The line is drawn once, when the graph scrolls into view (JS adds .is-drawing) */
+.progress-chart.will-draw .progress-line { stroke-dashoffset: 1; }
+.progress-chart.will-draw .pt, .progress-chart.will-draw .final-ring { opacity: 0; }
+.progress-chart.is-drawing .progress-line { animation: draw-line 1.6s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
+.progress-chart.is-drawing .pt { animation: pop-in 0.25s ease-out forwards; animation-delay: calc(var(--i) * 0.28s + 0.1s); }
+.progress-chart.is-drawing .final-ring { animation: pop-in 0.3s 1.7s ease-out forwards; }
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+@keyframes pop-in { to { opacity: 1; } }
+
+/* Parents — a page of a school diary */
+.diary {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  box-shadow: var(--sheet-shadow);
+  padding: 8px 0 24px;
+  max-width: 960px;
+}
+.diary::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  right: 40px;
+  width: 96px;
+  height: 26px;
+  background: var(--tape);
+  transform: rotate(3deg);
+}
+.diary-table { width: 100%; border-collapse: collapse; }
+.diary-table thead th {
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 12px 20px 10px;
+  border-bottom: 1.5px solid var(--line-strong);
+}
+.diary-table tbody th,
+.diary-table tbody td {
+  text-align: left;
+  vertical-align: top;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--grid-strong, var(--rule));
+}
+.diary-table tbody th { font-weight: 700; width: 36%; }
+.diary-table tbody td { color: var(--ink-2); }
+/* the vertical column rule of a diary page */
+.diary-table th + th,
+.diary-table th + td { border-left: 1.5px solid var(--margin-line); }
+.diary-sign {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 18px 20px 0;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+.signature { width: 140px; height: 44px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Paper plane that carries a sent form away */
+.paper-plane {
+  position: fixed;
+  z-index: 85;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  pointer-events: none;
+  animation: plane-fly 1.4s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+.paper-plane svg { width: 100%; height: 100%; fill: var(--card); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+@keyframes plane-fly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.6); opacity: 0; }
+  12% { transform: translate(0, -10px) rotate(-8deg) scale(1); opacity: 1; }
+  45% { transform: translate(18vw, -14vh) rotate(-18deg) scale(1); opacity: 1; }
+  100% { transform: translate(70vw, -80vh) rotate(-30deg) scale(0.7); opacity: 0; }
+}
+
 /* Contacts */
 .contacts-grid { display: grid; gap: 48px; }
 .contact-list { margin-top: 32px; border-top: 1.5px solid var(--line-strong); }
@@ -914,6 +1031,14 @@ html.dark .story-meta span { color: var(--ink); }
 .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
 /* ---------- Breakpoints ---------- */
+@media (max-width: 640px) {
+  .diary-table, .diary-table tbody, .diary-table tr, .diary-table th, .diary-table td { display: block; width: auto; }
+  .diary-table thead { display: none; }
+  .diary-table tbody tr { padding: 14px 18px; border-bottom: 1px solid var(--rule); }
+  .diary-table tbody th, .diary-table tbody td { padding: 0; border: 0; }
+  .diary-table tbody td { margin-top: 4px; }
+}
+
 @media (max-width: 480px) {
   :root { --gutter: 16px; }
   .hero { padding-top: 40px; }
@@ -944,10 +1069,11 @@ html.dark .story-meta span { color: var(--ink); }
   .journal { grid-template-columns: repeat(3, 1fr); }
   .sheets { grid-template-columns: repeat(4, 1fr); padding: 36px 32px; }
   .contacts-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .progress { grid-template-columns: 1fr 1.5fr; gap: 56px; }
   .footer-row { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .desktop-nav { display: flex; }
   .menu-btn { display: none; }
 }

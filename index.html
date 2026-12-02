@@ -138,6 +138,7 @@
         <a href="#courses" data-i18n="navCourses">Курсы</a>
         <a href="#teachers" data-i18n="navTeachers">Преподаватели</a>
         <a href="#alumni" data-i18n="navAlumni">Выпускники</a>
+        <a href="#parents" data-i18n="navParents">Родителям</a>
         <a href="#contacts" data-i18n="navContacts">Контакты</a>
       </nav>
 
@@ -185,6 +186,7 @@
         <a href="#courses" class="mobile-nav-link" data-i18n="navCourses">Курсы</a>
         <a href="#teachers" class="mobile-nav-link" data-i18n="navTeachers">Преподаватели</a>
         <a href="#alumni" class="mobile-nav-link" data-i18n="navAlumni">Выпускники</a>
+        <a href="#parents" class="mobile-nav-link" data-i18n="navParents">Родителям</a>
         <a href="#contacts" class="mobile-nav-link" data-i18n="navContacts">Контакты</a>
       </nav>
 
@@ -408,6 +410,27 @@
           <p class="section-lead" data-i18n="alumniDesc">Студенты, поступившие на гранты и сдавшие экзамены на высокие баллы.</p>
         </div>
 
+        <div class="progress">
+          <div class="progress-text">
+            <h3 class="sub-title" data-i18n="progressTitle">Как растёт балл</h3>
+            <p class="muted" data-i18n="progressDesc">Оценка за Writing у Алишера по месяцам: пробный тест каждую субботу показывает, что уже получается, а что нужно подтянуть.</p>
+          </div>
+          <figure class="progress-chart">
+            <svg viewBox="0 0 520 314" role="img" aria-label="IELTS Writing: 6.0 → 6.5 → 6.5 → 7.0 → 7.0 → 7.5">
+              <path class="axis-line" d="M58 20V255H500" />
+              <path class="goal-line" d="M58 75H500" />
+              <text class="hand goal-label" x="420" y="65" text-anchor="end"><tspan data-i18n="progressGoal">цель</tspan> 7.5</text>
+              <text class="axis" x="44" y="215" text-anchor="end">6.0</text><text class="axis" x="44" y="170" text-anchor="end">6.5</text><text class="axis" x="44" y="125" text-anchor="end">7.0</text><text class="axis" x="44" y="80" text-anchor="end">7.5</text><text class="axis" x="44" y="35" text-anchor="end">8.0</text>
+              <text class="axis" x="70" y="282" text-anchor="middle">0</text><text class="axis" x="152" y="282" text-anchor="middle">1</text><text class="axis" x="234" y="282" text-anchor="middle">2</text><text class="axis" x="316" y="282" text-anchor="middle">3</text><text class="axis" x="398" y="282" text-anchor="middle">4</text><text class="axis" x="480" y="282" text-anchor="middle">5</text>
+              <text class="axis axis-title" x="275" y="306" text-anchor="middle" data-i18n="progressAxisX">месяц</text>
+              <polyline class="progress-line" pathLength="1" points="70,210 152,165 234,165 316,120 398,120 480,75" />
+              <circle class="pt" cx="70" cy="210" r="4.5" style="--i:0" /><circle class="pt" cx="152" cy="165" r="4.5" style="--i:1" /><circle class="pt" cx="234" cy="165" r="4.5" style="--i:2" /><circle class="pt" cx="316" cy="120" r="4.5" style="--i:3" /><circle class="pt" cx="398" cy="120" r="4.5" style="--i:4" /><circle class="pt" cx="480" cy="75" r="4.5" style="--i:5" />
+              <text class="hand" x="80" y="238"><tspan data-i18n="progressStart">старт</tspan> 6.0</text>
+              <ellipse class="final-ring" cx="480" cy="75" rx="20" ry="15" />
+            </svg>
+          </figure>
+        </div>
+
         <div class="stories">
           <article class="story">
             <p class="story-score">IELTS 8.0</p>
@@ -471,6 +494,55 @@
               <span class="sheet-sub" data-i18n="res4Sub">Вступительный экзамен NU</span>
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         РОДИТЕЛЯМ: страница школьного дневника
+         ========================================================================= -->
+    <section id="parents" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="diaryTitle">Дневник для родителей</h2>
+          <p class="section-lead" data-i18n="diaryDesc">Ответы на вопросы, которые родители задают чаще всего.</p>
+        </div>
+
+        <div class="diary">
+          <table class="diary-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="diaryColQ">Вопрос</th>
+                <th scope="col" data-i18n="diaryColA">Ответ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="faq1Q">Сколько учеников в группе?</th>
+                <td data-i18n="faq1A">Не больше 6 человек, чтобы преподаватель успевал проверить работу каждого.</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="faq2Q">Как часто проходят занятия?</th>
+                <td data-i18n="faq2A">Английский и математика — 3 раза в неделю по 90 минут, биология и химия — 4 раза в неделю.</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="faq3Q">Можно заниматься онлайн?</th>
+                <td data-i18n="faq3A">Английский и математика — офлайн или онлайн. Биология и химия — только офлайн, в лаборатории.</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="faq4Q">Как я узнаю об успехах ребёнка?</th>
+                <td data-i18n="faq4A">Каждую субботу — пробный тест, после него мы рассказываем родителям о результатах.</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="faq5Q">Сколько стоит обучение?</th>
+                <td data-i18n="faq5A">Стоимость зависит от курса — уточните по телефону +998 (90) 840-20-40. Пробный урок бесплатный.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="diary-sign">
+            <span data-i18n="diarySign">Подпись родителя</span>
+            <svg class="signature" viewBox="0 0 160 50" aria-hidden="true"><path d="M6 34c10-22 18-26 20-14s-6 22 2 16 14-26 20-18-2 20 6 14 10-14 16-10 4 12 12 8 18-12 30-10 22 2 40-4" /></svg>
+          </p>
         </div>
       </div>
     </section>
@@ -560,6 +632,7 @@
         <a href="#courses" data-i18n="navCourses">Курсы</a>
         <a href="#teachers" data-i18n="navTeachers">Преподаватели</a>
         <a href="#alumni" data-i18n="navAlumni">Выпускники</a>
+        <a href="#parents" data-i18n="navParents">Родителям</a>
         <a href="#contacts" data-i18n="navContacts">Контакты</a>
       </nav>
       <a class="footer-phone" href="tel:+998908402040">+998 (90) 840-20-40</a>

@@ -674,6 +674,40 @@ function setupCourseTabs() {
   });
 }
 
+// --- PROGRESS GRAPH: draw the line once when it scrolls into view ---
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function setupProgressDraw() {
+  const chart = document.querySelector(".progress-chart");
+  if (!chart || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+  chart.classList.add("will-draw");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        chart.classList.add("is-drawing");
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.45 });
+  observer.observe(chart);
+}
+
+// --- PAPER PLANE: a sent form flies away from its submit button ---
+function flyPaperPlane(fromEl) {
+  if (!fromEl || prefersReducedMotion()) return;
+  const rect = fromEl.getBoundingClientRect();
+  const plane = document.createElement("div");
+  plane.className = "paper-plane";
+  plane.setAttribute("aria-hidden", "true");
+  plane.style.left = `${rect.left + rect.width / 2}px`;
+  plane.style.top = `${rect.top + rect.height / 2}px`;
+  plane.innerHTML = `<svg viewBox="0 0 64 64"><path d="M4 30 60 6 44 56 30 38Z" /><path d="M60 6 30 38 26 52 36 42" /></svg>`;
+  document.body.appendChild(plane);
+  plane.addEventListener("animationend", () => plane.remove());
+}
+
 // --- EXPOSE GLOBALS FOR INLINE ONCLICK HANDLERS ---
 window.renderTeachers = renderTeachers;
 window.loadMoreTeachers = loadMoreTeachers;
@@ -715,8 +749,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const initialLang = detectDefaultLanguage();
   setLanguage(initialLang);
 
-  // Course tabs
+  // Course tabs and progress graph
   setupCourseTabs();
+  setupProgressDraw();
 
   // 3. Setup Phone Masks
   setupPhoneMask(document.getElementById("contact-phone"));
@@ -739,7 +774,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 6. ScrollSpy - Active Navigation Link
   const navLinks = document.querySelectorAll("#desktop-nav a");
-  const sections = ["hero", "about", "courses", "teachers", "alumni", "contacts"];
+  const sections = ["hero", "about", "courses", "teachers", "alumni", "parents", "contacts"];
 
   function updateScrollSpy() {
     let currentSection = "hero";
@@ -827,6 +862,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
+        flyPaperPlane(submitBtn);
         enrollForm.reset();
         closeEnrollModal();
         showToast(t.formSuccessToast);
@@ -852,6 +888,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
+        flyPaperPlane(submitBtn);
         contactForm.reset();
         showToast(t.quickSuccessToast);
       }, 700);
