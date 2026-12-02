@@ -8,6 +8,7 @@
 :root {
   --paper: #FFFFFF;
   --surface: #F4F5F6;
+  --card: #FFFFFF;
   --grid: #E3E8EE;
   --ink: #000000;
   --ink-2: #45474D;
@@ -19,6 +20,7 @@
   --mark: #7A5A00;          /* yellow-family colour for small text on paper (contrast ≥ 4.5:1) */
   --highlight: rgba(254, 188, 8, 0.75);
   --margin-line: rgba(214, 48, 49, 0.55);
+  --tape: rgba(254, 188, 8, 0.55);
   --focus: #000000;
   --sheet-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 10px 24px -14px rgba(0, 0, 0, 0.35);
 
@@ -33,23 +35,48 @@
 }
 
 html.dark {
-  --paper: #000000;
-  --surface: #0F0F0F;
-  --grid: rgba(255, 255, 255, 0.06);
+  --paper: #15181A;         /* school board: charcoal slate, not flat black */
+  --surface: #1B1F22;
+  --card: #22272B;          /* things lying on the board: cards, sheets, forms */
+  --grid: rgba(255, 255, 255, 0.045);
   --ink: #F2F0EB;           /* chalk */
-  --ink-2: #B9B7B2;
-  --ink-3: #8C8A86;
-  --rule: #2B2B2B;
+  --ink-2: #C2C0BA;
+  --ink-3: #94928D;
+  --rule: #343A3F;
   --accent: #FEBC08;
   --accent-hover: #FFCB3D;
   --on-accent: #000000;
   --mark: #FEBC08;
-  --highlight: rgba(254, 188, 8, 0.32);
-  --margin-line: rgba(254, 188, 8, 0.35);
+  --highlight: #FEBC08;
+  --margin-line: rgba(254, 188, 8, 0.45);
+  --tape: rgba(242, 240, 235, 0.22);
   --focus: #FEBC08;
-  --sheet-shadow: 0 0 0 1px #2B2B2B;
+  --sheet-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 30px -18px rgba(0, 0, 0, 0.8);
   color-scheme: dark;
 }
+
+/* Chalk dust over the whole board */
+html.dark body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* On the dark board, highlighter marks become yellow chalk instead of a muddy fill */
+html.dark .text-link { background: none; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+html.dark .text-link:hover { background: none; color: var(--accent); }
+html.dark .teacher-subject mark { background: none; color: var(--accent); padding: 0; }
+html.dark .hand-tag { background: none; color: var(--accent); }
+html.dark .story-meta span { background: none; color: var(--accent); border: 1px solid rgba(254, 188, 8, 0.6); }
+html.dark .story-score { border-color: var(--accent); color: var(--accent); }
+html.dark .tab:nth-child(3) { background: #3A4045; color: var(--ink); }
+html.dark .course-tab { background: var(--surface); }
+html.dark .course-tab[aria-selected="true"] { background: var(--accent); color: #000; }
+html.dark .course-doodle { stroke: var(--ink); opacity: 0.7; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -247,7 +274,7 @@ html.dark .btn-primary:hover { background: var(--accent-hover); }
   top: calc(100% + 6px);
   min-width: 168px;
   padding: 6px;
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--rule);
   border-radius: 8px;
   box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.3);
@@ -607,7 +634,7 @@ html.dark .tab:nth-child(2) { background: #F2F0EB; color: #000; }
 }
 .course-doodle text { font-family: var(--hand); font-size: 22px; fill: var(--ink); stroke: none; }
 .course-facts {
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--rule);
   padding: 4px 18px;
 }
@@ -620,7 +647,7 @@ html.dark .tab:nth-child(2) { background: #F2F0EB; color: #000; }
 .journal { display: grid; gap: 44px 28px; padding-top: 14px; }
 .teacher {
   position: relative;
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--rule);
   box-shadow: var(--sheet-shadow);
   padding: 18px 18px 22px;
@@ -634,7 +661,7 @@ html.dark .tab:nth-child(2) { background: #F2F0EB; color: #000; }
   left: 50%;
   width: 96px;
   height: 26px;
-  background: rgba(254, 188, 8, 0.55);
+  background: var(--tape);
   transform: translateX(-50%) rotate(-2deg);
 }
 .teacher:nth-child(3n+1) { transform: rotate(-0.8deg); }
@@ -652,6 +679,7 @@ html.dark .tab:nth-child(2) { background: #F2F0EB; color: #000; }
   overflow: hidden;
   margin-bottom: 16px;
 }
+html.dark .teacher-photo { background-color: #1A1E21; }
 .teacher-photo img { width: 100%; height: 100%; object-fit: cover; }
 .photo-initials { font-family: var(--hand); font-weight: 700; font-size: 4.5rem; line-height: 1; color: var(--ink-3); transform: rotate(-4deg); }
 .teacher-name { font-size: 1.3125rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
@@ -666,7 +694,7 @@ html.dark .tab:nth-child(2) { background: #F2F0EB; color: #000; }
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--card);
 }
 .cert:hover { border-color: var(--ink); }
 .teacher-enroll { align-self: flex-start; margin-top: 18px; font-size: 0.9375rem; }
@@ -713,7 +741,7 @@ html.dark .story-meta span { color: var(--ink); }
   align-items: flex-start;
   gap: 2px;
   padding: 18px 16px 20px;
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--rule);
   box-shadow: var(--sheet-shadow);
   text-align: left;
@@ -747,13 +775,13 @@ html.dark .story-meta span { color: var(--ink); }
   left: 28px;
   width: 96px;
   height: 26px;
-  background: rgba(254, 188, 8, 0.55);
+  background: var(--tape);
   transform: rotate(-3deg);
 }
 .form-sheet {
   position: relative;
   align-self: start;
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--rule);
   box-shadow: var(--sheet-shadow);
   padding: 28px 22px;
@@ -834,7 +862,7 @@ html.dark .story-meta span { color: var(--ink); }
   max-width: 520px;
   max-height: calc(100vh - 32px);
   overflow-y: auto;
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--rule);
   border-radius: 4px;
   padding: 32px 24px 28px;
