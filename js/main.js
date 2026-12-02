@@ -64,85 +64,34 @@ function renderTeachers() {
   const teachersToDisplay = teachersList.slice(0, teachersVisibleCount);
   const t = (window.translations && window.translations[currentLang]) || window.translations.ru;
 
-  container.innerHTML = teachersToDisplay.map((teacher, index) => {
+  container.innerHTML = teachersToDisplay.map((teacher) => {
+    const initials = teacher.name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part.charAt(0).toUpperCase())
+      .join("");
+
     const certsHtml = teacher.certificates.map((cert, certIdx) => `
-      <button 
-        type="button" 
-        onclick="openTeacherCertificate(${teacher.id}, ${certIdx})"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-amber-50 dark:bg-[#1A1A1A] text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-[#FFB800]/25 hover:border-[#FFB800] hover:bg-amber-100 dark:hover:bg-[#222222] transition-all cursor-pointer group/cert shadow-xs"
-        title="${escapeHtml(t.teachersCertHint)}"
-      >
-        <svg class="w-3.5 h-3.5 text-[#FF6B00] dark:text-[#FFB800] group-hover/cert:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-        <span>${escapeHtml(cert.badge)}</span>
-      </button>
+      <button type="button" class="cert" onclick="openTeacherCertificate(${teacher.id}, ${certIdx})" title="${escapeHtml(t.teachersCertHint)}">${escapeHtml(cert.badge)}</button>
     `).join("");
 
     return `
-      <div class="bg-white dark:bg-[#141414] rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00]/70 dark:hover:border-[#FF6B00]/60 transition-all duration-300 flex flex-col justify-between group hover:shadow-[0_12px_35px_-10px_rgba(255,107,0,0.22)] shadow-sm dark:shadow-none animate-fade-in" style="animation-delay: ${(index % 3) * 80}ms">
-        <div>
-          <!-- Teacher Photo with Geometric Frame & Badge -->
-          <div class="relative mb-5 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 group-hover:border-[#FF6B00]/40 transition-colors">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
-              <img 
-                src="${teacher.photo}" 
-                alt="${teacher.name}" 
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 filter grayscale-[10%] group-hover:grayscale-0"
-                loading="lazy"
-              />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/40 dark:from-[#141414] via-transparent to-transparent opacity-60"></div>
-            
-            <div class="absolute bottom-3 right-3">
-              <span class="text-[11px] font-mono text-white dark:text-neutral-400 bg-black/75 px-2 py-0.5 rounded border border-neutral-700/60 dark:border-neutral-800 backdrop-blur-sm">
-                ID 0${teacher.id}
-              </span>
-            </div>
-          </div>
-
-          <!-- Subject + Experience Orange-Yellow Badge -->
-          <div class="mb-3">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-[#FFB800]/15 text-[#B45309] dark:text-[#FFB800] border border-[#FFB800]/30 shadow-xs">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#FF6B00]"></span>
-              <span>${escapeHtml(teacher.badgeText)}</span>
-            </span>
-          </div>
-
-          <!-- Full Name -->
-          <h3 class="text-xl sm:text-2xl font-bold font-display text-neutral-900 dark:text-white mb-2 group-hover:text-[#FF6B00] transition-colors">
-            ${escapeHtml(teacher.name)}
-          </h3>
-
-          <!-- Bio -->
-          <p class="text-neutral-600 dark:text-[#A3A3A3] text-sm leading-relaxed mb-6 line-clamp-3">
-            ${escapeHtml(teacher.bio)}
-          </p>
+      <li class="teacher">
+        <span class="teacher-initials" aria-hidden="true">${escapeHtml(initials)}</span>
+        <div class="teacher-main">
+          <h3 class="teacher-name">${escapeHtml(teacher.name)}</h3>
+          <p class="teacher-subject">${escapeHtml(teacher.badgeText)}</p>
+          <p class="teacher-bio">${escapeHtml(teacher.bio)}</p>
         </div>
-
-        <!-- Credentials & Action -->
-        <div class="pt-4 border-t border-neutral-200 dark:border-neutral-800/80">
-          <div class="text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold mb-2.5 flex items-center justify-between">
-            <span>${escapeHtml(t.teachersCertHeader)}</span>
-            <span class="text-neutral-400 dark:text-neutral-500 text-[10px]">${escapeHtml(t.teachersCertHint)}</span>
+        <div class="teacher-side">
+          <div>
+            <p class="cert-label">${escapeHtml(t.teachersCertHeader)} (${escapeHtml(t.teachersCertHint)})</p>
+            <div class="certs">${certsHtml}</div>
           </div>
-
-          <div class="flex flex-wrap gap-1.5 mb-5">
-            ${certsHtml}
-          </div>
-
-          <button 
-            type="button" 
-            onclick="openTeacherEnroll(${teacher.id})"
-            class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-neutral-100 dark:bg-[#1A1A1A] text-neutral-900 dark:text-white border border-neutral-300 dark:border-neutral-700/80 hover:border-[#FF6B00] hover:bg-[#FF6B00] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn cursor-pointer"
-          >
-            <span>${escapeHtml(t.teachersCardBtn)}</span>
-            <svg class="w-4 h-4 text-[#FF6B00] group-hover/btn:text-white group-hover/btn:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </button>
+          <button type="button" class="btn btn-outline btn-sm teacher-enroll" onclick="openTeacherEnroll(${teacher.id})">${escapeHtml(t.teachersCardBtn)}</button>
         </div>
-      </div>
+      </li>
     `;
   }).join("");
 
@@ -318,40 +267,14 @@ function updateLanguageUI(lang) {
   const mobCodeEl = document.getElementById("mobile-active-lang");
   if (mobCodeEl) mobCodeEl.textContent = upper;
 
-  // Desktop slidebar options (slide-down menu)
-  document.querySelectorAll("[data-slide-btn]").forEach(btn => {
-    const btnLang = btn.getAttribute("data-slide-btn");
-    const checkEl = btn.querySelector(".desk-check");
-    if (btnLang === lang) {
-      btn.className = "w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] dark:text-[#FF6B00] border border-[#FF6B00]/30 text-xs font-bold transition-all cursor-pointer text-left select-none";
-      if (checkEl) checkEl.classList.remove("hidden");
-    } else {
-      btn.className = "w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-[#1A1A1A] hover:text-neutral-900 dark:hover:text-white border border-transparent text-xs font-semibold transition-all cursor-pointer text-left select-none";
-      if (checkEl) checkEl.classList.add("hidden");
-    }
-  });
-
-  // Mobile slidebar options
-  document.querySelectorAll("[data-mob-slide-btn]").forEach(btn => {
-    const btnLang = btn.getAttribute("data-mob-slide-btn");
-    const checkEl = btn.querySelector(".mob-check");
-    if (btnLang === lang) {
-      btn.className = "lang-mob-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30 font-bold transition-all cursor-pointer text-left shadow-xs";
-      if (checkEl) checkEl.classList.remove("hidden");
-    } else {
-      btn.className = "lang-mob-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-[#1A1A1A] font-semibold transition-all cursor-pointer text-left border border-transparent";
-      if (checkEl) checkEl.classList.add("hidden");
-    }
-  });
-
-  // Legacy buttons if present
-  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
-    const btnLang = btn.getAttribute("data-lang-btn");
-    if (btnLang === lang) {
-      btn.className = "px-2.5 py-1 rounded-lg bg-[#FF6B00] text-white shadow-xs cursor-pointer font-bold";
-    } else {
-      btn.className = "px-2.5 py-1 rounded-lg text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer font-bold";
-    }
+  // Language menu options (desktop and mobile)
+  document.querySelectorAll("[data-slide-btn], [data-mob-slide-btn]").forEach(btn => {
+    const btnLang = btn.getAttribute("data-slide-btn") || btn.getAttribute("data-mob-slide-btn");
+    const isActive = btnLang === lang;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-current", isActive ? "true" : "false");
+    const checkEl = btn.querySelector(".desk-check, .mob-check");
+    if (checkEl) checkEl.classList.toggle("hidden", !isActive);
   });
 }
 
@@ -486,37 +409,24 @@ function toggleTheme() {
 }
 
 function updateThemeIcons(isDark) {
-  const sunSvg = `
-    <svg class="w-5 h-5 text-[#FFB800] transition-transform duration-300 hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-    </svg>
-  `;
-  const moonSvg = `
-    <svg class="w-5 h-5 text-neutral-700 transition-transform duration-300 hover:-rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-    </svg>
-  `;
+  const sunSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>`;
+  const moonSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6a8.5 8.5 0 1 0 11.8 11.8z" /></svg>`;
 
   const t = (window.translations && window.translations[currentLang]) || window.translations.ru;
+  const label = isDark ? t.themeLight : t.themeDark;
+  const icon = isDark ? sunSvg : moonSvg;
   const desktopBtn = document.getElementById("theme-toggle-btn");
   const mobileBtn = document.getElementById("mobile-theme-toggle-btn");
 
   if (desktopBtn) {
-    desktopBtn.innerHTML = isDark ? sunSvg : moonSvg;
-    desktopBtn.setAttribute("title", isDark ? t.themeLight : t.themeDark);
-    desktopBtn.setAttribute("aria-label", isDark ? t.themeLight : t.themeDark);
+    desktopBtn.innerHTML = icon;
+    desktopBtn.setAttribute("title", label);
+    desktopBtn.setAttribute("aria-label", label);
   }
 
   if (mobileBtn) {
-    mobileBtn.innerHTML = `
-      <div class="flex items-center gap-2.5">
-        ${isDark ? sunSvg : moonSvg}
-        <span class="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
-          ${isDark ? t.themeLight : t.themeDark}
-        </span>
-      </div>
-    `;
-    mobileBtn.setAttribute("aria-label", isDark ? t.themeLight : t.themeDark);
+    mobileBtn.innerHTML = `<span>${escapeHtml(label)}</span>${icon}`;
+    mobileBtn.setAttribute("aria-label", label);
   }
 }
 
@@ -664,12 +574,11 @@ function showToast(message) {
   if (!toast || !textEl) return;
 
   textEl.textContent = message;
-  toast.classList.remove("translate-y-24", "opacity-0");
-  toast.classList.add("translate-y-0", "opacity-100");
+  toast.classList.add("show");
 
-  setTimeout(() => {
-    toast.classList.remove("translate-y-0", "opacity-100");
-    toast.classList.add("translate-y-24", "opacity-0");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
   }, 4500);
 }
 
@@ -786,18 +695,6 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", closeMobileMenu);
   });
 
-  // 5. Header background shadow on scroll
-  const header = document.getElementById("main-header");
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 30) {
-      header.classList.add("bg-white/95", "dark:bg-[#0A0A0A]/95", "backdrop-blur-md", "border-b", "border-neutral-200", "dark:border-neutral-800/80", "shadow-md", "dark:shadow-2xl");
-      header.classList.remove("bg-white/80", "dark:bg-[#0A0A0A]/80");
-    } else {
-      header.classList.remove("bg-white/95", "dark:bg-[#0A0A0A]/95", "shadow-md", "dark:shadow-2xl");
-      header.classList.add("bg-white/80", "dark:bg-[#0A0A0A]/80");
-    }
-  });
-
   // 6. ScrollSpy - Active Navigation Link
   const navLinks = document.querySelectorAll("#desktop-nav a");
   const sections = ["hero", "about", "courses", "teachers", "alumni", "contacts"];
@@ -826,13 +723,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     navLinks.forEach(link => {
       const href = link.getAttribute("href")?.replace("#", "");
-      if (href === currentSection) {
-        link.classList.add("text-[#FF6B00]", "font-bold");
-        link.classList.remove("text-neutral-600", "dark:text-neutral-300");
-      } else {
-        link.classList.remove("text-[#FF6B00]", "font-bold");
-        link.classList.add("text-neutral-600", "dark:text-neutral-300");
-      }
+      link.classList.toggle("is-active", href === currentSection);
     });
   }
 
@@ -887,10 +778,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       submitBtn.disabled = true;
       submitBtn.innerHTML = `
-        <svg class="animate-spin h-5 w-5 text-white inline-block mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-        </svg>
+        <span class="spinner" aria-hidden="true"></span>
         ${escapeHtml(t.formSubmitting)}
       `;
 
@@ -915,10 +803,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       submitBtn.disabled = true;
       submitBtn.innerHTML = `
-        <svg class="animate-spin h-5 w-5 text-white inline-block mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-        </svg>
+        <span class="spinner" aria-hidden="true"></span>
         ${escapeHtml(t.formSubmitting)}
       `;
 

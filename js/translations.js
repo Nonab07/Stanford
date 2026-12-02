@@ -9,6 +9,15 @@ const translations = {
     centerSubtitle: "Учебный центр",
     pageTitle: "Учебный центр STANFORD в Бекабаде | Курсы английского языка, IELTS, математики",
     pageDescription: "Учебный центр STANFORD в Бекабаде. Качественные курсы английского языка, подготовка к IELTS, углубленная математика, биология и химия для поступления в вузы. Бесплатный пробный урок!",
+    mapLinkLabel: "Открыть на карте",
+    trialHours: "Ежедневно 08:30–21:00",
+    trialStep3: "Составим план подготовки до экзамена",
+    trialStep2: "Вы проходите настоящее занятие в группе",
+    trialStep1: "Проверим уровень: короткий тест и беседа",
+    trialNote: "бесплатно",
+    trialTitle: "Пробный урок",
+    heroMargin: "группы до 6 человек",
+    heroTitle: "Подготовка к IELTS, SAT и вступительным экзаменам в Бекабаде",
     navHome: "Главная",
     navAbout: "О нас",
     navCourses: "Курсы",
@@ -24,9 +33,9 @@ const translations = {
     // Hero
     heroBadge: "Набор на новый академический семестр открыт",
     heroTitlePrefix: "Твой путь в мировые вузы начинается в",
-    heroOffer: "Премиальный учебный центр подготовки абитуриентов и школьников. Углубленный <span class=\"text-neutral-900 dark:text-white font-medium\">английский язык (IELTS)</span>, фундаментальная <span class=\"text-neutral-900 dark:text-white font-medium\">биология и химия</span> для медицинских вузов, а также профильная <span class=\"text-neutral-900 dark:text-white font-medium\">математика</span>.",
+    heroOffer: "Английский, математика, биология и химия для школьников и абитуриентов. Занимаемся в группах до 6 человек, чтобы преподаватель видел работу каждого.",
     heroCtaPrimary: "Записаться на бесплатный пробный урок",
-    heroCtaSecondary: "Ознакомиться с курсами",
+    heroCtaSecondary: "Посмотреть курсы",
     heroStat1Label: "Поступление на грант и бюджет",
     heroStat2Label: "Успешных выпускников центра",
     heroStat3Label: "Средний результат IELTS",
@@ -35,8 +44,8 @@ const translations = {
 
     // About
     aboutBadge: "ОБ УЧЕБНОМ ЦЕНТРЕ",
-    aboutTitle: "Фундаментальный подход. <br /><span class=\"text-gradient-orange\">Измеримый результат.</span>",
-    aboutDesc: "Учебный центр «Stanford» основан преподавателями ведущих международных вузов с единой миссией: дать каждому студенту сильную академическую базу и уверенность при сдаче сложнейших международных и вступительных экзаменов.",
+    aboutTitle: "Как устроены занятия",
+    aboutDesc: "Мы готовим к конкретному экзамену и следим за прогрессом каждого ученика: небольшие группы, пробные тесты по субботам и регулярная обратная связь родителям.",
     aboutFeature1Title: "Мини-группы до 6 человек",
     aboutFeature1Desc: "Индивидуальный трекинг успеваемости каждого ученика, регулярные срезы знаний и обратная связь родителям.",
     aboutFeature2Title: "Авторские методики и лаборатории",
@@ -51,7 +60,7 @@ const translations = {
 
     // Courses
     coursesBadge: "ПРОГРАММЫ ОБУЧЕНИЯ",
-    coursesTitle: "Курсы для достижения <span class=\"text-gradient-orange\">максимальных баллов</span>",
+    coursesTitle: "Курсы",
     coursesDesc: "Интенсивные авторские программы, адаптированные под форматы современных международных и вступительных экзаменов.",
     coursesCardBtn: "Записаться на курс",
     
@@ -67,7 +76,7 @@ const translations = {
     c1ScoreVal: "Бесплатно каждую субботу",
 
     // Course 2
-    c2TopChoice: "Топ выбор абитуриентов",
+    c2TopChoice: "выбирают чаще всего",
     c2Track: "Медицинский трек",
     c2Title: "Биология и Химия",
     c2Desc: "Специализированная программа для будущих врачей, биохимиков и фармацевтов. Глубокое понимание анатомии, генетики, органической химии, решение сложных расчетных задач и лабораторные практикумы.",
@@ -92,17 +101,17 @@ const translations = {
 
     // Teachers
     teachersBadge: "ЭКСПЕРТНЫЙ СОСТАВ",
-    teachersTitle: "Преподаватели <span class=\"text-gradient-orange\">Stanford</span>",
+    teachersTitle: "Преподаватели",
     teachersDesc: "Наставники с международными сертификатами CELTA, PhD и личными рекордами 8.5 по IELTS и 800 по SAT Math.",
     teachersCountInfo: "Показано {shown} из {total} преподавателей",
     teachersBtnLoadMore: "Показать еще",
     teachersCertHeader: "Сертификаты и регалии",
-    teachersCertHint: "клик для инфо",
+    teachersCertHint: "нажмите, чтобы посмотреть",
     teachersCardBtn: "Записаться на занятие",
 
     // Alumni
     alumniBadge: "ИСТОРИИ УСПЕХА",
-    alumniTitle: "Гордость центра: <span class=\"text-gradient-orange\">наши выпускники</span>",
+    alumniTitle: "Выпускники",
     alumniDesc: "Реальные студенты, поступившие на гранты в ведущие университеты мира и сдавшие экзамены на высшие баллы.",
     alumniGrantLabel: "Грант",
     
@@ -132,7 +141,7 @@ const translations = {
 
     // Work Results / Proofs
     resultsBadge: "Официальные подтверждения",
-    resultsTitle: "Примеры работ и подтвержденные результаты",
+    resultsTitle: "Результаты экзаменов",
     resultsDesc: "Нажмите на сертификат для просмотра детального отчета",
     res1Title: "IELTS Academic: 8.5",
     res1Sub: "Скан официального бланка TRF",
@@ -145,7 +154,7 @@ const translations = {
 
     // Contacts
     contactsBadge: "СВЯЗЬ С НАМИ",
-    contactsTitle: "Контакты и локация в Бекабаде <span class=\"text-gradient-orange\">Stanford</span>",
+    contactsTitle: "Как нас найти",
     contactsDesc: "Приглашаем вас на персональную консультацию и тестирование текущего уровня в учебном центре Stanford в Бекабаде.",
     contactAddressLabel: "Адрес учебного центра",
     contactAddressVal: "г. Бекабад, Ташкентская область, Узбекистан",
@@ -216,6 +225,15 @@ const translations = {
     centerSubtitle: "Educational Center",
     pageTitle: "STANFORD Educational Center in Bekabad | English, IELTS, Math Courses",
     pageDescription: "Leading educational center STANFORD in Bekabad. High-yield IELTS preparation, advanced English, Mathematics, Biology & Chemistry courses.",
+    mapLinkLabel: "Open in maps",
+    trialHours: "Daily 08:30–21:00",
+    trialStep3: "We draw up a study plan up to your exam",
+    trialStep2: "You join a real lesson with a group",
+    trialStep1: "We check your level with a short test and a conversation",
+    trialNote: "free",
+    trialTitle: "Trial lesson",
+    heroMargin: "groups of up to 6",
+    heroTitle: "IELTS, SAT and university entrance exam prep in Bekabad",
     navHome: "Home",
     navAbout: "About",
     navCourses: "Courses",
@@ -231,9 +249,9 @@ const translations = {
     // Hero
     heroBadge: "Admission for the new academic semester is now open",
     heroTitlePrefix: "Your journey to world-class universities begins at",
-    heroOffer: "A premier academic preparatory center for university applicants and high school students. Advanced <span class=\"text-neutral-900 dark:text-white font-medium\">English (IELTS)</span>, fundamental <span class=\"text-neutral-900 dark:text-white font-medium\">Biology & Chemistry</span> for medical tracks, and specialized <span class=\"text-neutral-900 dark:text-white font-medium\">Mathematics</span>.",
+    heroOffer: "English, maths, biology and chemistry for school students and university applicants. Groups of up to 6, so the teacher sees every student's work.",
     heroCtaPrimary: "Book a Free Trial Lesson",
-    heroCtaSecondary: "Explore Courses",
+    heroCtaSecondary: "See courses",
     heroStat1Label: "Admitted on full grants & scholarships",
     heroStat2Label: "Successful graduates of the center",
     heroStat3Label: "Average IELTS Band Score",
@@ -242,8 +260,8 @@ const translations = {
 
     // About
     aboutBadge: "ABOUT THE ACADEMY",
-    aboutTitle: "Fundamental Rigor. <br /><span class=\"text-gradient-orange\">Measurable Results.</span>",
-    aboutDesc: "Stanford Educational Center was established by faculty members from top global institutions with a singular purpose: empowering students with deep conceptual mastery and unshakable confidence for international and entrance examinations.",
+    aboutTitle: "How lessons work",
+    aboutDesc: "We prepare students for a specific exam and track each student's progress: small groups, mock tests on Saturdays and regular feedback to parents.",
     aboutFeature1Title: "Mini-groups up to 6 students",
     aboutFeature1Desc: "Personalized progress tracking for every student, periodic diagnostic assessments, and detailed reporting to parents.",
     aboutFeature2Title: "Proprietary methods & laboratories",
@@ -258,7 +276,7 @@ const translations = {
 
     // Courses
     coursesBadge: "ACADEMIC PROGRAMS",
-    coursesTitle: "Curricula Engineered for <span class=\"text-gradient-orange\">Maximum Scores</span>",
+    coursesTitle: "Courses",
     coursesDesc: "Intensive proprietary syllabus calibrated to the demands of contemporary international admissions tests.",
     coursesCardBtn: "Enroll in Program",
     
@@ -274,7 +292,7 @@ const translations = {
     c1ScoreVal: "Complimentary every Saturday",
 
     // Course 2
-    c2TopChoice: "Top Applicant Choice",
+    c2TopChoice: "most popular",
     c2Track: "Pre-Med Track",
     c2Title: "Biology & Chemistry",
     c2Desc: "Specialized preparatory track for future physicians, biomedical researchers, and pharmacologists. Advanced anatomy, human genetics, organic chemistry, problem-solving clinics, and lab practicums.",
@@ -299,17 +317,17 @@ const translations = {
 
     // Teachers
     teachersBadge: "EXPERT FACULTY",
-    teachersTitle: "Stanford <span class=\"text-gradient-orange\">Faculty Mentors</span>",
+    teachersTitle: "Teachers",
     teachersDesc: "Instructors with international CELTA, DELTA, and PhD credentials, personal scores of IELTS 8.5 and SAT Math 800.",
     teachersCountInfo: "Showing {shown} of {total} faculty members",
     teachersBtnLoadMore: "Show more",
     teachersCertHeader: "Credentials & Honors",
-    teachersCertHint: "click for details",
+    teachersCertHint: "tap to view",
     teachersCardBtn: "Book Lesson with Instructor",
 
     // Alumni
     alumniBadge: "SUCCESS STORIES",
-    alumniTitle: "Pride of the Academy: <span class=\"text-gradient-orange\">Our Alumni</span>",
+    alumniTitle: "Alumni",
     alumniDesc: "Actual students admitted on major grants to top-tier international universities with outstanding scorecards.",
     alumniGrantLabel: "Grant",
 
@@ -339,7 +357,7 @@ const translations = {
 
     // Work Results / Proofs
     resultsBadge: "Official Verifications",
-    resultsTitle: "Work Artifacts & Verified Scorecards",
+    resultsTitle: "Exam results",
     resultsDesc: "Click on any document to inspect the authenticated evaluation report",
     res1Title: "IELTS Academic: 8.5",
     res1Sub: "Official Test Report Form (TRF)",
@@ -352,7 +370,7 @@ const translations = {
 
     // Contacts
     contactsBadge: "CONNECT WITH US",
-    contactsTitle: "Bekabad Center <span class=\"text-gradient-orange\">Location</span>",
+    contactsTitle: "How to find us",
     contactsDesc: "We invite you for an academic consultation and diagnostic placement evaluation at Stanford Center in Bekabad.",
     contactAddressLabel: "Campus Address",
     contactAddressVal: "Bekabad city, Tashkent Region, Uzbekistan",
@@ -423,6 +441,15 @@ const translations = {
     centerSubtitle: "O'quv markazi",
     pageTitle: "STANFORD o'quv markazi Bekobod | Ingliz tili, IELTS, matematika va DTM kurslari",
     pageDescription: "Bekoboddagi yetakchi STANFORD o'quv markazi. Ingliz tili, IELTS, tibbiyot uchun biologiya-kimyo va oliy o'quv yurtlariga kirish uchun matematika kurslari.",
+    mapLinkLabel: "Xaritada ochish",
+    trialHours: "Har kuni 08:30–21:00",
+    trialStep3: "Imtihongacha tayyorgarlik rejasini tuzamiz",
+    trialStep2: "Guruhda haqiqiy darsda qatnashasiz",
+    trialStep1: "Qisqa test va suhbat orqali darajangizni aniqlaymiz",
+    trialNote: "bepul",
+    trialTitle: "Sinov darsi",
+    heroMargin: "guruhda 6 kishigacha",
+    heroTitle: "Bekobodda IELTS, SAT va kirish imtihonlariga tayyorgarlik",
     navHome: "Bosh sahifa",
     navAbout: "Biz haqimizda",
     navCourses: "Kurslar",
@@ -438,9 +465,9 @@ const translations = {
     // Hero
     heroBadge: "Yangi akademik semestr uchun qabul ochiq",
     heroTitlePrefix: "Jahonning nufuzli oliygohlariga yo'lingiz",
-    heroOffer: "Abituriyentlar va maktab o'quvchilari uchun premium o'quv markazi. Chuqurlashtirilgan <span class=\"text-neutral-900 dark:text-white font-medium\">ingliz tili (IELTS)</span>, tibbiyot oliygohlari uchun fundamental <span class=\"text-neutral-900 dark:text-white font-medium\">biologiya va kimyo</span>, hamda ixtisoslashtirilgan <span class=\"text-neutral-900 dark:text-white font-medium\">matematika</span>.",
+    heroOffer: "Maktab o'quvchilari va abituriyentlar uchun ingliz tili, matematika, biologiya va kimyo. Guruhlarda 6 kishigacha, shuning uchun ustoz har bir o'quvchining ishini ko'radi.",
     heroCtaPrimary: "Bepul sinov darsiga yozilish",
-    heroCtaSecondary: "Kurslar bilan tanishish",
+    heroCtaSecondary: "Kurslarni ko'rish",
     heroStat1Label: "Davlat granti va budjetga kirish",
     heroStat2Label: "Muvaffaqiyatli bitiruvchilar soni",
     heroStat3Label: "O'rtacha IELTS natijasi",
@@ -449,8 +476,8 @@ const translations = {
 
     // About
     aboutBadge: "O'QUV MARKAZI HAQIDA",
-    aboutTitle: "Fundamental yondashuv. <br /><span class=\"text-gradient-orange\">Aniq natija.</span>",
-    aboutDesc: "«Stanford» o'quv markazi xalqaro nufuzli oliy o'quv yurtlari ustozlari tomonidan yagona maqsad bilan tashkil etilgan: har bir talabaga kuchli akademik bilim poydevori va murakkab imtihonlarda yuqori ishonch bag'ishlash.",
+    aboutTitle: "Darslar qanday o'tadi",
+    aboutDesc: "Biz aniq imtihonga tayyorlaymiz va har bir o'quvchining natijasini kuzatamiz: kichik guruhlar, shanba kunlari sinov testlari va ota-onalarga muntazam hisobot.",
     aboutFeature1Title: "6 nafargacha mini-guruhlar",
     aboutFeature1Desc: "Har bir o'quvchining shaxsiy rivojlanish monitoringi, haftalik bilim nazorati va ota-onalar bilan muntazam hisobot.",
     aboutFeature2Title: "Mualliflik metodikasi va laboratoriyalar",
@@ -465,7 +492,7 @@ const translations = {
 
     // Courses
     coursesBadge: "O'QUV DASTURLARI",
-    coursesTitle: "Maksimal ballarga erishish uchun <span class=\"text-gradient-orange\">kurslar</span>",
+    coursesTitle: "Kurslar",
     coursesDesc: "Zamonaviy xalqaro va kirish imtihonlari talablariga to'liq moslashtirilgan intensiv mualliflik dasturlari.",
     coursesCardBtn: "Kursga yozilish",
     
@@ -481,7 +508,7 @@ const translations = {
     c1ScoreVal: "Har shanba mutlaqo bepul",
 
     // Course 2
-    c2TopChoice: "Abituriyentlar tanlovi",
+    c2TopChoice: "eng ko'p tanlanadi",
     c2Track: "Tibbiyot yo'nalishi",
     c2Title: "Biologiya va Kimyo",
     c2Desc: "Bo'lajak shifokorlar, bioximiklar va farmatsevtlar uchun maxsus tayyorgarlik dasturi. Anatomiya, genetika, organik kimyo, murakkab hisob-kitob masalalari va laboratoriya mashg'ulotlari.",
@@ -506,17 +533,17 @@ const translations = {
 
     // Teachers
     teachersBadge: "EKSPERT O'QITUVCHILAR",
-    teachersTitle: "Stanford <span class=\"text-gradient-orange\">ustozlari</span>",
+    teachersTitle: "Ustozlar",
     teachersDesc: "Xalqaro CELTA, PhD darajalariga ega, shaxsiy ko'rsatkichlari IELTS 8.5 va SAT Math 800 bo'lgan tajribali ustozlar.",
     teachersCountInfo: "{total} ustozdan {shown} tasi ko'rsatilmoqda",
     teachersBtnLoadMore: "Ko'proq ko'rsatish",
     teachersCertHeader: "Sertifikatlar va yutuqlar",
-    teachersCertHint: "batafsil ma'lumot",
+    teachersCertHint: "ko'rish uchun bosing",
     teachersCardBtn: "Ustozga darsga yozilish",
 
     // Alumni
     alumniBadge: "MUVAFFAQIYAT HIKOYALARI",
-    alumniTitle: "Markazimiz faxri: <span class=\"text-gradient-orange\">bitiruvchilarimiz</span>",
+    alumniTitle: "Bitiruvchilar",
     alumniDesc: "Dunyoning yetakchi universitetlariga grant asosida qabul qilingan va eng yuqori ball to'plagan haqiqiy talabalar.",
     alumniGrantLabel: "Grant",
 
@@ -546,7 +573,7 @@ const translations = {
 
     // Work Results / Proofs
     resultsBadge: "Rasmiy tasdiqlar",
-    resultsTitle: "Bitiruvchilar natijalari va sertifikatlar",
+    resultsTitle: "Imtihon natijalari",
     resultsDesc: "Batafsil hisobotni ko'rish uchun sertifikat ustiga bosing",
     res1Title: "IELTS Academic: 8.5",
     res1Sub: "Rasmiy TRF sertifikati",
@@ -559,7 +586,7 @@ const translations = {
 
     // Contacts
     contactsBadge: "BIZ BILAN ALOQA",
-    contactsTitle: "Bekoboddagi manzil va <span class=\"text-gradient-orange\">aloqa</span>",
+    contactsTitle: "Bizni qanday topish mumkin",
     contactsDesc: "Sizni Bekoboddagi Stanford o'quv markazimizda shaxsiy konsultatsiya va bilim darajasini aniqlash testiga taklif qilamiz.",
     contactAddressLabel: "O'quv markazi manzili",
     contactAddressVal: "Bekobod shahri, Toshkent viloyati, O'zbekiston",
