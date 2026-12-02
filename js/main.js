@@ -12,6 +12,21 @@ let teachersVisibleCount = 3;
 const teachersStep = 3;
 
 // Helper: Escape HTML strings
+// Safe localStorage access: storage may be blocked (Safari with cookies blocked, in-app browsers)
+function safeGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (e) {
+    return null;
+  }
+}
+
+function safeSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch (e) {}
+}
+
 function escapeHtml(str) {
   if (!str) return "";
   return String(str)
@@ -171,9 +186,39 @@ function updateTeachersControlsUI() {
 }
 
 // --- INTERNATIONALIZATION (i18n) ENGINE ---
+// Language explicitly set in the URL (?lang=ru|en|uz), or null
+function getUrlLang() {
+  try {
+    const lang = new URLSearchParams(window.location.search).get("lang");
+    return ["ru", "en", "uz"].includes(lang) ? lang : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+// Keeps SEO tags in sync with the active language version
+function updateSeoForLang(lang) {
+  const locales = { ru: "ru_RU", en: "en_US", uz: "uz_UZ" };
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if (ogLocale) ogLocale.setAttribute("content", locales[lang]);
+
+  // Each ?lang= version is canonical to itself; the root page stays canonical to "/"
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) {
+    const url = new URL(canonical.getAttribute("href"));
+    if (getUrlLang()) url.searchParams.set("lang", lang);
+    else url.searchParams.delete("lang");
+    canonical.setAttribute("href", url.toString());
+  }
+}
+
 function detectDefaultLanguage() {
+  // 0. Language version from the URL has priority
+  const urlLang = getUrlLang();
+  if (urlLang) return urlLang;
+
   // 1. Check user previously saved choice
-  const savedLang = localStorage.getItem("stanford_lang");
+  const savedLang = safeGet("stanford_lang");
   if (savedLang && ["ru", "en", "uz"].includes(savedLang)) {
     return savedLang;
   }
@@ -249,6 +294,17 @@ function applyTranslations(lang) {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", dict.pageDescription);
   }
+  // Social tags mirror the same title/description (single source: translations.js)
+  const seoTags = {
+    'meta[property="og:title"]': dict.pageTitle,
+    'meta[name="twitter:title"]': dict.pageTitle,
+    'meta[property="og:description"]': dict.pageDescription,
+    'meta[name="twitter:description"]': dict.pageDescription
+  };
+  Object.entries(seoTags).forEach(([selector, value]) => {
+    const el = document.querySelector(selector);
+    if (el && value) el.setAttribute("content", value);
+  });
 }
 
 function updateLanguageUI(lang) {
@@ -324,7 +380,7 @@ function toggleLangSlidebar(e) {
 
 function selectLanguageWithSlidebar(lang, e) {
   if (e) e.stopPropagation();
-  setLanguage(lang);
+  setLanguage(lang, true);
 
   // Smooth collapse after selection
   setTimeout(() => {
@@ -363,7 +419,7 @@ function toggleMobileLangSlidebar() {
 }
 
 function selectMobileLangAndCollapse(lang) {
-  setLanguage(lang);
+  setLanguage(lang, true);
   const badge = document.getElementById("mobile-active-lang");
   if (badge) {
     badge.classList.remove("badge-pop");
@@ -380,20 +436,29 @@ function selectMobileLangAndCollapse(lang) {
   }, 190);
 }
 
-function setLanguage(lang) {
+function setLanguage(lang, fromUser = false) {
   if (!["ru", "en", "uz"].includes(lang)) lang = "en";
   currentLang = lang;
-  localStorage.setItem("stanford_lang", lang);
   document.documentElement.setAttribute("lang", lang);
 
+  // Only a manual choice is remembered; auto-detected language keeps following the device.
+  // A manual switch also updates the address so the link opens the same language version
+  if (fromUser) safeSet("stanford_lang", lang);
+  if (fromUser && window.history && window.history.replaceState) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", lang);
+    window.history.replaceState(null, "", url);
+  }
+
   applyTranslations(lang);
+  updateSeoForLang(lang);
   renderTeachers();
   updateLanguageUI(lang);
 }
 
 // --- THEME SWITCHER (LIGHT / DARK) WITH SYSTEM THEME AUTO-DETECTION ---
 function getPreferredTheme() {
-  const saved = localStorage.getItem("stanford_theme");
+  const saved = safeGet("stanford_theme");
   if (saved === "dark" || saved === "light") return saved;
   // Automatically detect theme based on system preference
   if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -410,7 +475,7 @@ function applyTheme(theme, save = false) {
     document.documentElement.classList.remove("dark");
   }
   if (save) {
-    localStorage.setItem("stanford_theme", theme);
+    safeSet("stanford_theme", theme);
   }
   updateThemeIcons(isDark);
 }
@@ -692,7 +757,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // System Theme Listener (updates dynamically if user hasn't explicitly set a custom theme in storage)
   if (window.matchMedia) {
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-      if (!localStorage.getItem("stanford_theme")) {
+      if (!safeGet("stanford_theme")) {
         applyTheme(e.matches ? "dark" : "light", false);
       }
     });
@@ -864,11 +929,6 @@ document.addEventListener("DOMContentLoaded", () => {
         showToast(t.quickSuccessToast);
       }, 700);
     });
-  }
-
-  // 10. Lucide icons init if loaded
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
   }
 
   // 11. Close desktop language slidebar when clicking outside
