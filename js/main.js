@@ -667,11 +667,6 @@ function setupCourseTabs() {
       }
     });
   });
-
-  // Subject tabs in the hero open the matching course
-  document.querySelectorAll("[data-course-tab]").forEach(link => {
-    link.addEventListener("click", () => selectCourseTab(link.getAttribute("data-course-tab")));
-  });
 }
 
 // --- PROGRESS GRAPH: draw the line once when it scrolls into view ---
