@@ -447,3 +447,21 @@ html.dark .map-surface {
   opacity: 1;
   transform: translateY(0);
 }
+
+#course-track{--gap:24px;display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px 0;overscroll-behavior-x:contain}
+#course-track::-webkit-scrollbar{display:none}
+#course-track>.border-gradient-card{min-width:0;scroll-snap-align:start;overflow-wrap:anywhere}
+#course-track .justify-between{gap:8px}
+#course-track .space-y-3 .justify-between>span:last-child{text-align:right}
+@media(min-width:768px){#course-track{grid-auto-columns:calc((100% - var(--gap))/2)}}
+@media(min-width:1100px){#course-track{grid-auto-columns:calc((100% - 2 * var(--gap))/3)}}
+@media(max-width:420px){#course-track>.border-gradient-card{padding:20px}}
+#course-track.flowing{overflow:clip;scroll-snap-type:none;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
+#course-track.flowing:active{cursor:grabbing}
+#course-track.flowing>.border-gradient-card{
+  will-change:translate;
+  transition-property:transform,box-shadow,border-color,background-color;
+}
+
+
+

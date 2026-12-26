@@ -19,16 +19,16 @@
   <!-- OpenGraph / Social Media -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://stanford-edu.uz/" />
-  <meta property="og:title" content="Учебный центр STANFORD в Бекабаде | Курсы IELTS и поступление в вузы" />
-  <meta property="og:description" content="Премиальный учебный центр в Бекабаде: английский язык, IELTS, математика, биология и химия." />
+  <meta property="og:title" content="Учебный центр STANFORD в Бекабаде | Курсы английского языка, IELTS, математики" />
+  <meta property="og:description" content="Учебный центр STANFORD в Бекабаде. Качественные курсы английского языка, подготовка к IELTS, углубленная математика, биология и химия для поступления в вузы. Бесплатный пробный урок!" />
   <meta property="og:site_name" content="STANFORD Educational Center Bekabad" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:locale:alternate" content="uz_UZ" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Учебный центр STANFORD в Бекабаде" />
-  <meta name="twitter:description" content="Курсы английского языка, IELTS, математики, биологии и химии в Бекабаде." />
+  <meta name="twitter:title" content="Учебный центр STANFORD в Бекабаде | Курсы английского языка, IELTS, математики" />
+  <meta name="twitter:description" content="Учебный центр STANFORD в Бекабаде. Качественные курсы английского языка, подготовка к IELTS, углубленная математика, биология и химия для поступления в вузы. Бесплатный пробный урок!" />
 
   <!-- Schema.org Structured Data (JSON-LD) for Local Business & Educational Organization -->
   <script type="application/ld+json">
@@ -80,7 +80,12 @@
       } catch (e) {}
 
       // 2. Language initialization (Device system language with fallback to 'en')
-      let lang = localStorage.getItem('stanford_lang');
+      // URL parameter (?lang=ru|en|uz) has priority: it defines the language version for search engines
+      let lang = null;
+      try { lang = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+      if (!lang || !['ru', 'en', 'uz'].includes(lang)) {
+        try { lang = localStorage.getItem('stanford_lang'); } catch (e) { lang = null; }
+      }
       if (!lang || !['ru', 'en', 'uz'].includes(lang)) {
         const browserLangs = navigator.languages ? [...navigator.languages] : [navigator.language || ''];
         lang = 'en'; // default if system is neither ru nor uz
@@ -101,7 +106,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A0A0A'/><circle cx='16' cy='16' r='10' fill='%23FF6B00'/><text x='16' y='21' font-size='14' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%230A0A0A'>S</text></svg>">
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -128,8 +133,6 @@
     }
   </script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Styles -->
   <link rel="stylesheet" href="css/styles.css" />
@@ -518,40 +521,10 @@
               <span data-i18n="aboutBadge">ОБ УЧЕБНОМ ЦЕНТРЕ</span>
             </div>
             
-            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-neutral-950 dark:text-white leading-tight" data-i18n="aboutTitle">
-              Фундаментальный подход. <br />
-              <span class="text-gradient-orange">Измеримый результат.</span>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-neutral-950 dark:text-white leading-tight" data-i18n="aboutTitle">Учебный центр<br /><span class="text-gradient-orange">в Бекабаде</span></span>
             </h2>
 
-            <p class="text-neutral-600 dark:text-[#A3A3A3] text-base leading-relaxed" data-i18n="aboutDesc">
-              Учебный центр «Stanford» основан преподавателями ведущих международных вузов с единой миссией: дать каждому студенту сильную академическую базу и уверенность при сдаче сложнейших международных и вступительных экзаменов.
-            </p>
-
-            <div class="space-y-4 pt-2">
-              <div class="flex items-start gap-4 p-4 rounded-xl bg-white dark:bg-[#141414] border border-neutral-200 dark:border-neutral-800 shadow-xs dark:shadow-none">
-                <div class="w-10 h-10 rounded-lg bg-[#FF6B00]/10 text-[#FF6B00] flex items-center justify-center shrink-0 border border-[#FF6B00]/20">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="text-neutral-900 dark:text-white font-bold text-sm mb-1" data-i18n="aboutFeature1Title">Мини-группы до 6 человек</h4>
-                  <p class="text-xs text-neutral-600 dark:text-[#A3A3A3] leading-relaxed" data-i18n="aboutFeature1Desc">Индивидуальный трекинг успеваемости каждого ученика, регулярные срезы знаний и обратная связь родителям.</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-4 p-4 rounded-xl bg-white dark:bg-[#141414] border border-neutral-200 dark:border-neutral-800 shadow-xs dark:shadow-none">
-                <div class="w-10 h-10 rounded-lg bg-[#FFB800]/15 text-[#B45309] dark:text-[#FFB800] flex items-center justify-center shrink-0 border border-[#FFB800]/30">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="text-neutral-900 dark:text-white font-bold text-sm mb-1" data-i18n="aboutFeature2Title">Авторские методики и лаборатории</h4>
-                  <p class="text-xs text-neutral-600 dark:text-[#A3A3A3] leading-relaxed" data-i18n="aboutFeature2Desc">Практические опыты по химии и биологии, разбор реальных заданий IELTS и олимпиадных задач прошлых лет.</p>
-                </div>
-              </div>
-            </div>
+            <p class="text-neutral-600 dark:text-[#A3A3A3] text-base leading-relaxed" data-i18n="aboutDesc">В Stanford мы помогаем школьникам разобраться в сложных темах и подготовиться к экзаменам. У нас можно изучать английский язык, математику, биологию и химию.</p>
           </div>
 
           <!-- Visual Showcase Card -->
@@ -562,31 +535,27 @@
               
               <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div class="space-y-2">
-                  <span class="text-xs font-semibold text-[#FF6B00] uppercase tracking-wider" data-i18n="aboutMissionBadge">Наша миссия</span>
-                  <p class="text-neutral-900 dark:text-white font-bold text-lg leading-snug" data-i18n="aboutMissionText">
-                    Сформировать критическое мышление и вывести абитуриентов в топ 1% мировых рейтингов.
-                  </p>
+                  <span class="text-xs font-semibold text-[#FF6B00] uppercase tracking-wider" data-i18n="aboutMissionBadge">На занятиях</span>
+                  <p class="text-neutral-900 dark:text-white font-bold text-lg leading-snug" data-i18n="aboutMissionText">Объясняем тему на примерах, а затем вместе решаем задания.</p>
                 </div>
 
                 <div class="space-y-2">
-                  <span class="text-xs font-semibold text-[#B45309] dark:text-[#FFB800] uppercase tracking-wider" data-i18n="aboutEnvBadge">Образовательная среда</span>
-                  <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed" data-i18n="aboutEnvText">
-                    Современные лектории, коворкинг для самостоятельной подготовки, доступ к закрытой цифровой библиотеке Stanford 24/7.
-                  </p>
+                  <span class="text-xs font-semibold text-[#B45309] dark:text-[#FFB800] uppercase tracking-wider" data-i18n="aboutEnvBadge">Перед экзаменом</span>
+                  <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed" data-i18n="aboutEnvText">Разбираем формат экзамена и даём пробные тесты. После теста обсуждаем ошибки и решаем, что стоит повторить.</p>
                 </div>
 
                 <div class="sm:col-span-2 pt-6 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-3 gap-4 text-center">
                   <div>
-                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-neutral-900 dark:text-white">100%</div>
-                    <div class="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 mt-1" data-i18n="aboutStatTeachers">Сертифицированные педагоги</div>
+                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-neutral-900 dark:text-white">01</div>
+                    <div class="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 mt-1" data-i18n="aboutStatTeachers">Разбор темы</div>
                   </div>
                   <div>
-                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-[#FF6B00]">24/7</div>
-                    <div class="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 mt-1" data-i18n="aboutStatSupport">Кураторская поддержка</div>
+                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-[#FF6B00]">02</div>
+                    <div class="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 mt-1" data-i18n="aboutStatSupport">Практика</div>
                   </div>
                   <div>
-                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-[#D97706] dark:text-[#FFB800]">Mock Exam</div>
-                    <div class="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 mt-1" data-i18n="aboutStatMock">Пробные тесты каждую субботу</div>
+                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-[#D97706] dark:text-[#FFB800]">03</div>
+                    <div class="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 mt-1" data-i18n="aboutStatMock">Работа над ошибками</div>
                   </div>
                 </div>
               </div>
@@ -595,13 +564,13 @@
 
         </div>
 
-        <!-- SECTION 2.2: КУРСЫ (СЕТКА ИЗ 3 КАРТОЧЕК С ТОНКОЙ ОРАНЖЕВОЙ ОБВОДКОЙ ПРИ НАВЕДЕНИИ) -->
+        <!-- SECTION 2.2: КУРСЫ -->
         <div id="courses" class="pt-8 scroll-mt-24">
-          <div class="text-center max-w-3xl mx-auto mb-16">
+          <div class="text-center max-w-3xl mx-auto mb-6">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold bg-[#FF6B00]/10 text-[#FF6B00] border border-[#FF6B00]/20 mb-3">
               <span data-i18n="coursesBadge">ПРОГРАММЫ ОБУЧЕНИЯ</span>
             </div>
-            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-neutral-950 dark:text-white mb-4" data-i18n="coursesTitle">
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-neutral-950 dark:text-white mb-4" id="course-title" data-i18n="coursesTitle">
               Курсы для достижения <span class="text-gradient-orange">максимальных баллов</span>
             </h2>
             <p class="text-neutral-600 dark:text-[#A3A3A3] text-base" data-i18n="coursesDesc">
@@ -609,8 +578,7 @@
             </p>
           </div>
 
-          <!-- Grid of 3 Course Cards -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div id="course-track" role="region" aria-labelledby="course-title" tabindex="0">
             
             <!-- COURSE 1: АНГЛИЙСКИЙ ЯЗЫК -->
             <div class="border-gradient-card bg-white dark:bg-[#141414] rounded-2xl p-7 flex flex-col justify-between group border border-neutral-200 dark:border-neutral-800/80 shadow-sm dark:shadow-none">
@@ -638,16 +606,12 @@
                 <!-- Program Details List -->
                 <div class="space-y-3 mb-8 pt-4 border-t border-neutral-200 dark:border-neutral-800 text-xs text-neutral-700 dark:text-neutral-300">
                   <div class="flex items-center justify-between">
-                    <span class="text-neutral-500 font-medium" data-i18n="c1FormatLabel">Формат:</span>
-                    <span class="font-semibold text-neutral-900 dark:text-white" data-i18n="c1FormatVal">Офлайн или Онлайн (до 6 чел.)</span>
-                  </div>
-                  <div class="flex items-center justify-between">
                     <span class="text-neutral-500 font-medium" data-i18n="c1DurLabel">Длительность:</span>
                     <span class="font-semibold text-neutral-900 dark:text-white" data-i18n="c1DurVal">3 – 9 месяцев (3 р/нед по 90 мин)</span>
                   </div>
                   <div class="flex items-center justify-between">
-                    <span class="text-neutral-500 font-medium" data-i18n="c1ScoreLabel">Mock Test:</span>
-                    <span class="font-semibold text-[#D97706] dark:text-[#FFB800]" data-i18n="c1ScoreVal">Бесплатно каждую субботу</span>
+                    <span class="text-neutral-500 font-medium" data-i18n="c1ScoreLabel">Результат:</span>
+                    <span class="font-semibold text-[#D97706] dark:text-[#FFB800]" data-i18n="c1ScoreVal">B2 и выше</span>
                   </div>
                 </div>
               </div>
@@ -696,16 +660,12 @@
                 <!-- Program Details List -->
                 <div class="space-y-3 mb-8 pt-4 border-t border-neutral-200 dark:border-neutral-800 text-xs text-neutral-700 dark:text-neutral-300">
                   <div class="flex items-center justify-between">
-                    <span class="text-neutral-500 font-medium" data-i18n="c2FormatLabel">Формат:</span>
-                    <span class="font-semibold text-neutral-900 dark:text-white" data-i18n="c2FormatVal">Офлайн практикум в лаборатории</span>
-                  </div>
-                  <div class="flex items-center justify-between">
                     <span class="text-neutral-500 font-medium" data-i18n="c2DurLabel">Длительность:</span>
                     <span class="font-semibold text-neutral-900 dark:text-white" data-i18n="c2DurVal">6 – 12 месяцев (4 р/нед)</span>
                   </div>
                   <div class="flex items-center justify-between">
                     <span class="text-neutral-500 font-medium" data-i18n="c2ScoreLabel">Результат:</span>
-                    <span class="font-semibold text-[#FF6B00]" data-i18n="c2ScoreVal">94% поступления на грант</span>
+                    <span class="font-semibold text-[#FF6B00]" data-i18n="c2ScoreVal">B и выше</span>
                   </div>
                 </div>
               </div>
@@ -749,16 +709,12 @@
                 <!-- Program Details List -->
                 <div class="space-y-3 mb-8 pt-4 border-t border-neutral-200 dark:border-neutral-800 text-xs text-neutral-700 dark:text-neutral-300">
                   <div class="flex items-center justify-between">
-                    <span class="text-neutral-500 font-medium" data-i18n="c3FormatLabel">Формат:</span>
-                    <span class="font-semibold text-neutral-900 dark:text-white" data-i18n="c3FormatVal">Офлайн или Онлайн интенсив</span>
-                  </div>
-                  <div class="flex items-center justify-between">
                     <span class="text-neutral-500 font-medium" data-i18n="c3DurLabel">Длительность:</span>
                     <span class="font-semibold text-neutral-900 dark:text-white" data-i18n="c3DurVal">4 – 8 месяцев (3 р/нед по 90 мин)</span>
                   </div>
                   <div class="flex items-center justify-between">
                     <span class="text-neutral-500 font-medium" data-i18n="c3ScoreLabel">Средний балл:</span>
-                    <span class="font-semibold text-[#D97706] dark:text-[#FFB800]" data-i18n="c3ScoreVal">SAT Math 760+ / ЕНТ 48+</span>
+                    <span class="font-semibold text-[#D97706] dark:text-[#FFB800]" data-i18n="c3ScoreVal">SAT 1200+</span>
                   </div>
                 </div>
               </div>
@@ -767,6 +723,49 @@
               <button 
                 type="button" 
                 onclick="openEnrollModal('Math', 'Course: Mathematics')"
+                class="w-full py-3.5 px-5 rounded-xl font-bold text-sm bg-neutral-100 dark:bg-[#1A1A1A] text-neutral-900 dark:text-white border border-neutral-300 dark:border-neutral-800 hover:border-[#FF6B00] hover:bg-[#FF6B00] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+              >
+                <span data-i18n="coursesCardBtn">Записаться на курс</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- COURSE 4: ИСТОРИЯ -->
+            <div class="border-gradient-card bg-white dark:bg-[#141414] rounded-2xl p-7 flex flex-col justify-between group border border-neutral-200 dark:border-neutral-800/80 shadow-sm dark:shadow-none">
+              <div>
+                <!-- Top Badge & Icon -->
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-12 h-12 rounded-xl bg-[#FF6B00]/10 text-[#FF6B00] border border-[#FF6B00]/30 flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF6B00] group-hover:text-white transition-all duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9l9-6 9 6H3zm2 3v6m5-6v6m4-6v6m5-6v6M3 21h18" />
+                    </svg>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30" data-i18n="c4Track">Гуманитарные науки</span>
+                </div>
+
+                <h3 class="text-2xl font-display font-bold text-neutral-900 dark:text-white mb-3 group-hover:text-[#FF6B00] transition-colors" data-i18n="c4Title">История</h3>
+
+                <p class="text-neutral-600 dark:text-[#A3A3A3] text-sm leading-relaxed mb-6" data-i18n="c4Desc">Изучаем важные события, разбираем их причины и последствия. Учимся работать с картами и выстраивать события по порядку.</p>
+
+                <!-- Program Details List -->
+                <div class="space-y-3 mb-8 pt-4 border-t border-neutral-200 dark:border-neutral-800 text-xs text-neutral-700 dark:text-neutral-300">
+                  <div class="flex items-center justify-between">
+                    <span class="text-neutral-500 font-medium" data-i18n="c4DurLabel">Длительность:</span>
+                    <span class="font-semibold text-neutral-900 dark:text-white" data-i18n="c4DurVal">2–4 месяца</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-neutral-500 font-medium" data-i18n="c4ScoreLabel">Результат:</span>
+                    <span class="font-semibold text-[#D97706] dark:text-[#FFB800]" data-i18n="c4ScoreVal">Сертификат B и выше</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Button -->
+              <button 
+                type="button" 
+                onclick="openEnrollModal('History')"
                 class="w-full py-3.5 px-5 rounded-xl font-bold text-sm bg-neutral-100 dark:bg-[#1A1A1A] text-neutral-900 dark:text-white border border-neutral-300 dark:border-neutral-800 hover:border-[#FF6B00] hover:bg-[#FF6B00] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 shadow-xs cursor-pointer"
               >
                 <span data-i18n="coursesCardBtn">Записаться на курс</span>
@@ -797,9 +796,6 @@
             <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-neutral-950 dark:text-white" data-i18n="teachersTitle">
               Преподаватели <span class="text-gradient-orange">Stanford</span>
             </h2>
-            <p class="text-neutral-600 dark:text-[#A3A3A3] text-base mt-2 max-w-xl" data-i18n="teachersDesc">
-              Наставники с международными сертификатами CELTA, PhD и личными рекордами 8.5 по IELTS и 800 по SAT Math.
-            </p>
           </div>
 
           <div id="teachers-page-info" class="mt-4 md:mt-0 text-xs text-neutral-500 dark:text-neutral-400 font-medium">
@@ -837,133 +833,13 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold bg-[#FF6B00]/10 text-[#FF6B00] border border-[#FF6B00]/20 mb-3">
             <span data-i18n="alumniBadge">ИСТОРИИ УСПЕХА</span>
           </div>
           <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-neutral-950 dark:text-white mb-4" data-i18n="alumniTitle">
             Гордость центра: <span class="text-gradient-orange">наши выпускники</span>
           </h2>
-          <p class="text-neutral-600 dark:text-[#A3A3A3] text-base" data-i18n="alumniDesc">
-            Реальные студенты, поступившие на гранты в ведущие университеты мира и сдавшие экзамены на высшие баллы.
-          </p>
-        </div>
-
-        <!-- 4 Alumni Cards Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          
-          <!-- Alumni 1 -->
-          <div class="bg-white dark:bg-[#141414] rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00]/70 dark:hover:border-[#FF6B00]/50 transition-all group flex flex-col justify-between shadow-sm dark:shadow-none">
-            <div>
-              <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 border border-neutral-200 dark:border-neutral-800 group-hover:border-[#FF6B00]/30 transition-colors">
-                <img 
-                  src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=500&q=80" 
-                  alt="Alumni 1"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter grayscale-[10%]" 
-                  loading="lazy"
-                />
-                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md text-[11px] font-bold text-[#FFB800] border border-[#FFB800]/40">
-                  IELTS 8.0
-                </div>
-              </div>
-
-              <h4 class="text-lg font-bold text-neutral-900 dark:text-white mb-1 group-hover:text-[#FF6B00] transition-colors" data-i18n="a1Name">Алишер Сейткалиев</h4>
-              <p class="text-xs text-[#FF6B00] font-semibold mb-3" data-i18n="a1Uni">University of Toronto (Канада)</p>
-              <p class="text-xs text-neutral-600 dark:text-[#A3A3A3] leading-relaxed" data-i18n="a1Quote">
-                «Занимался на курсе IELTS у Александра Громова. За 5 месяцев поднял Writing с 6.0 до 7.5 и сдал общий экзамен на 8.0. Поступил на факультет Computer Science с грантом.»
-              </p>
-            </div>
-            
-            <div class="mt-4 pt-3 border-t border-neutral-200 dark:border-neutral-800/80 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
-              <span data-i18n="a1Major">Специальность: CS</span>
-              <span class="text-neutral-900 dark:text-white font-medium" data-i18n="a1Grant">Грант $42,000</span>
-            </div>
-          </div>
-
-          <!-- Alumni 2 -->
-          <div class="bg-white dark:bg-[#141414] rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 hover:border-[#FFB800]/70 dark:hover:border-[#FFB800]/50 transition-all group flex flex-col justify-between shadow-sm dark:shadow-none">
-            <div>
-              <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 border border-neutral-200 dark:border-neutral-800 group-hover:border-[#FFB800]/30 transition-colors">
-                <img 
-                  src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80" 
-                  alt="Alumni 2"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter grayscale-[10%]" 
-                  loading="lazy"
-                />
-                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md text-[11px] font-bold text-[#FF6B00] border border-[#FF6B00]/40">
-                  189 баллов
-                </div>
-              </div>
-
-              <h4 class="text-lg font-bold text-neutral-900 dark:text-white mb-1 group-hover:text-[#FF6B00] transition-colors" data-i18n="a2Name">Камилла Валиева</h4>
-              <p class="text-xs text-[#B45309] dark:text-[#FFB800] font-semibold mb-3" data-i18n="a2Uni">Медицинская Академия (Бюджет)</p>
-              <p class="text-xs text-neutral-600 dark:text-[#A3A3A3] leading-relaxed" data-i18n="a2Quote">
-                «Благодаря курсу биологии и химии в Stanford я систематизировала знания и отработала лабораторные тесты. 189 баллов позволили выбрать лучший медицинский вуз на полный грант.»
-              </p>
-            </div>
-            
-            <div class="mt-4 pt-3 border-t border-neutral-200 dark:border-neutral-800/80 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
-              <span data-i18n="a2Major">Лечебное дело</span>
-              <span class="text-neutral-900 dark:text-white font-medium" data-i18n="a2Grant">100% Бюджет</span>
-            </div>
-          </div>
-
-          <!-- Alumni 3 -->
-          <div class="bg-white dark:bg-[#141414] rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00]/70 dark:hover:border-[#FF6B00]/50 transition-all group flex flex-col justify-between shadow-sm dark:shadow-none">
-            <div>
-              <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 border border-neutral-200 dark:border-neutral-800 group-hover:border-[#FF6B00]/30 transition-colors">
-                <img 
-                  src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80" 
-                  alt="Alumni 3"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter grayscale-[10%]" 
-                  loading="lazy"
-                />
-                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md text-[11px] font-bold text-[#FFB800] border border-[#FFB800]/40">
-                  SAT 1520 / Math 800
-                </div>
-              </div>
-
-              <h4 class="text-lg font-bold text-neutral-900 dark:text-white mb-1 group-hover:text-[#FF6B00] transition-colors" data-i18n="a3Name">Арман Жумабеков</h4>
-              <p class="text-xs text-[#FF6B00] font-semibold mb-3" data-i18n="a3Uni">KAIST (Южная Корея)</p>
-              <p class="text-xs text-neutral-600 dark:text-[#A3A3A3] leading-relaxed" data-i18n="a3Quote">
-                «Математика в Stanford перевернула мое представление о решении задач. Сдал SAT Math на абсолютный максимум 800 баллов и прошел на полную стипендию в технологический институт KAIST.»
-              </p>
-            </div>
-            
-            <div class="mt-4 pt-3 border-t border-neutral-200 dark:border-neutral-800/80 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
-              <span data-i18n="a3Major">Mechanical Eng.</span>
-              <span class="text-neutral-900 dark:text-white font-medium" data-i18n="a3Grant">Full Scholarship</span>
-            </div>
-          </div>
-
-          <!-- Alumni 4 -->
-          <div class="bg-white dark:bg-[#141414] rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 hover:border-[#FFB800]/70 dark:hover:border-[#FFB800]/50 transition-all group flex flex-col justify-between shadow-sm dark:shadow-none">
-            <div>
-              <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-5 border border-neutral-200 dark:border-neutral-800 group-hover:border-[#FFB800]/30 transition-colors">
-                <img 
-                  src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80" 
-                  alt="Alumni 4"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter grayscale-[10%]" 
-                  loading="lazy"
-                />
-                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md text-[11px] font-bold text-[#FF6B00] border border-[#FF6B00]/40">
-                  IELTS 8.5
-                </div>
-              </div>
-
-              <h4 class="text-lg font-bold text-neutral-900 dark:text-white mb-1 group-hover:text-[#FF6B00] transition-colors" data-i18n="a4Name">Диана Ким</h4>
-              <p class="text-xs text-[#B45309] dark:text-[#FFB800] font-semibold mb-3" data-i18n="a4Uni">Erasmus University Rotterdam</p>
-              <p class="text-xs text-neutral-600 dark:text-[#A3A3A3] leading-relaxed" data-i18n="a4Quote">
-                «Невероятная атмосфера и поддержка кураторов. Подготовилась к Academic Speaking и сдала IELTS на феноменальные 8.5! Сейчас учусь в Нидерландах на программе International Business.»
-              </p>
-            </div>
-            
-            <div class="mt-4 pt-3 border-t border-neutral-200 dark:border-neutral-800/80 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
-              <span data-i18n="a4Major">Economics</span>
-              <span class="text-neutral-900 dark:text-white font-medium" data-i18n="a4Grant">Вступила на бюджет</span>
-            </div>
-          </div>
-
         </div>
 
         <!-- =========================================================================
@@ -972,162 +848,78 @@
         <div class="pt-10">
           <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
             <div>
-              <span class="text-xs font-semibold text-[#FF6B00] uppercase tracking-wider" data-i18n="resultsBadge">Официальные подтверждения</span>
-              <h3 class="font-display text-2xl sm:text-3xl font-black text-neutral-950 dark:text-white mt-1" data-i18n="resultsTitle">
-                Примеры работ и подтвержденные результаты
-              </h3>
+              <span class="text-xs font-semibold text-[#FF6B00] uppercase tracking-wider" data-i18n="resultsBadge">Выпускники</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-black text-neutral-950 dark:text-white mt-1" data-i18n="resultsTitle">Результаты экзаменов</h3>
             </div>
-            <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-2 md:mt-0" data-i18n="resultsDesc">
-              Нажмите на сертификат для просмотра детального отчета
-            </p>
+            <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-2 md:mt-0" data-i18n="resultsDesc">Нажмите на карточку, чтобы посмотреть результат</p>
           </div>
 
           <!-- Visual Certificates Showcase Grid -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             
-            <!-- Result Item 1 -->
-            <div 
-              onclick="openResultLightbox('Diana Kim', 'IELTS Academic Official Test Report Form', 'Overall Band Score: 8.5', 'British Council & IDP Education', 'IELTS', 'Listening: 9.0 | Reading: 9.0 | Speaking: 8.0 | Writing: 8.0')"
-              class="bg-white dark:bg-[#141414] rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00] transition-all cursor-pointer group hover:-translate-y-1 shadow-sm dark:shadow-none"
-            >
-              <div class="aspect-[16/10] bg-neutral-100 dark:bg-[#0E0E0E] rounded-xl border border-neutral-200 dark:border-neutral-800 p-4 relative overflow-hidden mb-4 group-hover:border-[#FF6B00]/40 transition-colors flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">OFFICIAL TRF SCAN</span>
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                </div>
-
-                <div class="text-center py-2">
-                  <div class="text-2xl font-black text-gradient-orange font-display">8.5 BAND</div>
-                  <div class="text-[11px] text-neutral-600 dark:text-neutral-400 font-medium">IELTS Academic Test</div>
-                </div>
-
-                <div class="flex items-center justify-between text-[10px] text-neutral-500 border-t border-neutral-200 dark:border-neutral-800 pt-1.5">
-                  <span>Candidate: Diana K.</span>
-                  <span>Verified: Yes</span>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <h5 class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-[#FF6B00] transition-colors" data-i18n="res1Title">IELTS Academic: 8.5</h5>
-                  <p class="text-xs text-neutral-500 dark:text-neutral-400" data-i18n="res1Sub">Скан официального бланка TRF</p>
-                </div>
+            <button type="button" onclick="openResultLightbox(1)" class="text-left bg-white dark:bg-[#141414] rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00] transition-all cursor-pointer group hover:-translate-y-1">
+              <span class="aspect-[16/10] bg-neutral-100 dark:bg-[#0E0E0E] rounded-xl border border-neutral-200 dark:border-neutral-800 mb-4 flex flex-col items-center justify-center gap-2">
+                <span class="text-4xl font-black text-gradient-orange font-display" data-i18n="res1Grade">A</span>
+                <span class="text-sm text-neutral-600 dark:text-neutral-400 font-medium" data-i18n="res1Title">Математика</span>
+              </span>
+              <span class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-[#FF6B00] transition-colors" data-i18n="res1Sub">Abdumalikov Sardor</span>
                 <span class="p-2 rounded-lg bg-neutral-100 dark:bg-[#1F1F1F] text-[#FF6B00] group-hover:bg-[#FF6B00] group-hover:text-white transition-colors">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                   </svg>
                 </span>
-              </div>
-            </div>
+              </span>
+            </button>
 
-            <!-- Result Item 2 -->
-            <div 
-              onclick="openResultLightbox('Arman Zhumabekov', 'College Board SAT Official Score Report', 'Total Score: 1520 / 1600 (Math: 800)', 'College Board USA', 'SAT Exam', 'Math Section: 800 (99th percentile) | Reading & Writing: 720')"
-              class="bg-white dark:bg-[#141414] rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 hover:border-[#FFB800] transition-all cursor-pointer group hover:-translate-y-1 shadow-sm dark:shadow-none"
-            >
-              <div class="aspect-[16/10] bg-neutral-100 dark:bg-[#0E0E0E] rounded-xl border border-neutral-200 dark:border-neutral-800 p-4 relative overflow-hidden mb-4 group-hover:border-[#FFB800]/40 transition-colors flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">SAT SCORE REPORT</span>
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                </div>
-
-                <div class="text-center py-2">
-                  <div class="text-2xl font-black text-[#D97706] dark:text-[#FFB800] font-display">1520 / 1600</div>
-                  <div class="text-[11px] text-neutral-600 dark:text-neutral-400 font-medium">Math 800 • Top 1% Worldwide</div>
-                </div>
-
-                <div class="flex items-center justify-between text-[10px] text-neutral-500 border-t border-neutral-200 dark:border-neutral-800 pt-1.5">
-                  <span>Candidate: Arman Z.</span>
-                  <span>Verified: Yes</span>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <h5 class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-[#FF6B00] transition-colors" data-i18n="res2Title">SAT Math: 800/800</h5>
-                  <p class="text-xs text-neutral-500 dark:text-neutral-400" data-i18n="res2Sub">Scorecard College Board</p>
-                </div>
-                <span class="p-2 rounded-lg bg-neutral-100 dark:bg-[#1F1F1F] text-[#D97706] dark:text-[#FFB800] group-hover:bg-[#FFB800] group-hover:text-black transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                </span>
-              </div>
-            </div>
-
-            <!-- Result Item 3 -->
-            <div 
-              onclick="openResultLightbox('Kamilla Valiyeva', 'Diploma of National Olympiad in Biology', '1st Place Diploma (I Degree)', 'Ministry of Education & Science', 'Olympiad', 'Award-winning cell biology and genetics Olympiad problem breakdown: 98/100')"
-              class="bg-white dark:bg-[#141414] rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00] transition-all cursor-pointer group hover:-translate-y-1 shadow-sm dark:shadow-none"
-            >
-              <div class="aspect-[16/10] bg-neutral-100 dark:bg-[#0E0E0E] rounded-xl border border-neutral-200 dark:border-neutral-800 p-4 relative overflow-hidden mb-4 group-hover:border-[#FF6B00]/40 transition-colors flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">OLYMPIAD DIPLOMA</span>
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                </div>
-
-                <div class="text-center py-2">
-                  <div class="text-2xl font-black text-gradient-orange font-display">I СТЕПЕНЬ</div>
-                  <div class="text-[11px] text-neutral-600 dark:text-neutral-400 font-medium">Biology & Chemistry</div>
-                </div>
-
-                <div class="flex items-center justify-between text-[10px] text-neutral-500 border-t border-neutral-200 dark:border-neutral-800 pt-1.5">
-                  <span>Winner: Kamilla V.</span>
-                  <span>Gold Medal</span>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <h5 class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-[#FF6B00] transition-colors" data-i18n="res3Title">Диплом олимпиады I ст.</h5>
-                  <p class="text-xs text-neutral-500 dark:text-neutral-400" data-i18n="res3Sub">Биология и биохимия</p>
-                </div>
+            <button type="button" onclick="openResultLightbox(2)" class="text-left bg-white dark:bg-[#141414] rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00] transition-all cursor-pointer group hover:-translate-y-1">
+              <span class="aspect-[16/10] bg-neutral-100 dark:bg-[#0E0E0E] rounded-xl border border-neutral-200 dark:border-neutral-800 mb-4 flex flex-col items-center justify-center gap-2">
+                <span class="text-4xl font-black text-gradient-orange font-display" data-i18n="res2Grade">A</span>
+                <span class="text-sm text-neutral-600 dark:text-neutral-400 font-medium" data-i18n="res2Title">История</span>
+              </span>
+              <span class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-[#FF6B00] transition-colors" data-i18n="res2Sub">Qobuljonov Soxibjon</span>
                 <span class="p-2 rounded-lg bg-neutral-100 dark:bg-[#1F1F1F] text-[#FF6B00] group-hover:bg-[#FF6B00] group-hover:text-white transition-colors">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                   </svg>
                 </span>
-              </div>
-            </div>
+              </span>
+            </button>
 
-            <!-- Result Item 4 -->
-            <div 
-              onclick="openResultLightbox('Daulet Nazarbayev', 'Nazarbayev University Entrance Test (NUET)', 'Score: 100 / 100 points', 'Nazarbayev University', 'NUET Math', 'Perfect mathematical and analytical score in calculus and spatial stereometry')"
-              class="bg-white dark:bg-[#141414] rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 hover:border-[#FFB800] transition-all cursor-pointer group hover:-translate-y-1 shadow-sm dark:shadow-none"
-            >
-              <div class="aspect-[16/10] bg-neutral-100 dark:bg-[#0E0E0E] rounded-xl border border-neutral-200 dark:border-neutral-800 p-4 relative overflow-hidden mb-4 group-hover:border-[#FFB800]/40 transition-colors flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">NUET EXAM RESULT</span>
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                </div>
-
-                <div class="text-center py-2">
-                  <div class="text-2xl font-black text-[#D97706] dark:text-[#FFB800] font-display">100 / 100</div>
-                  <div class="text-[11px] text-neutral-600 dark:text-neutral-400 font-medium">Math Entrance Perfect Score</div>
-                </div>
-
-                <div class="flex items-center justify-between text-[10px] text-neutral-500 border-t border-neutral-200 dark:border-neutral-800 pt-1.5">
-                  <span>Candidate: Daulet N.</span>
-                  <span>100% Scholarship</span>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <h5 class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-[#FF6B00] transition-colors" data-i18n="res4Title">NUET Math: 100/100</h5>
-                  <p class="text-xs text-neutral-500 dark:text-neutral-400" data-i18n="res4Sub">Вступительный экзамен NU</p>
-                </div>
-                <span class="p-2 rounded-lg bg-neutral-100 dark:bg-[#1F1F1F] text-[#D97706] dark:text-[#FFB800] group-hover:bg-[#FFB800] group-hover:text-black transition-colors">
+            <button type="button" onclick="openResultLightbox(3)" class="text-left bg-white dark:bg-[#141414] rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00] transition-all cursor-pointer group hover:-translate-y-1">
+              <span class="aspect-[16/10] bg-neutral-100 dark:bg-[#0E0E0E] rounded-xl border border-neutral-200 dark:border-neutral-800 mb-4 flex flex-col items-center justify-center gap-2">
+                <span class="text-4xl font-black text-gradient-orange font-display" data-i18n="res3Grade">A</span>
+                <span class="text-sm text-neutral-600 dark:text-neutral-400 font-medium" data-i18n="res3Title">Химия</span>
+              </span>
+              <span class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-[#FF6B00] transition-colors" data-i18n="res3Sub">Xudoynazarova Barno</span>
+                <span class="p-2 rounded-lg bg-neutral-100 dark:bg-[#1F1F1F] text-[#FF6B00] group-hover:bg-[#FF6B00] group-hover:text-white transition-colors">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                   </svg>
                 </span>
-              </div>
-            </div>
+              </span>
+            </button>
+
+            <button type="button" onclick="openResultLightbox(4)" class="text-left bg-white dark:bg-[#141414] rounded-2xl p-5 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00] transition-all cursor-pointer group hover:-translate-y-1">
+              <span class="aspect-[16/10] bg-neutral-100 dark:bg-[#0E0E0E] rounded-xl border border-neutral-200 dark:border-neutral-800 mb-4 flex flex-col items-center justify-center gap-2">
+                <span class="text-4xl font-black text-gradient-orange font-display" data-i18n="res4Grade">1410</span>
+                <span class="text-sm text-neutral-600 dark:text-neutral-400 font-medium" data-i18n="res4Title">SAT</span>
+              </span>
+              <span class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-neutral-900 dark:text-white group-hover:text-[#FF6B00] transition-colors" data-i18n="res4Sub">Sherzod Otaquziyev</span>
+                <span class="p-2 rounded-lg bg-neutral-100 dark:bg-[#1F1F1F] text-[#FF6B00] group-hover:bg-[#FF6B00] group-hover:text-white transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </span>
+              </span>
+            </button>
 
           </div>
         </div>
@@ -1209,7 +1001,7 @@
                 
                 <!-- Telegram -->
                 <a 
-                  href="https://t.me/" 
+                  href="https://t.me/stanford_bekabad" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-white dark:bg-[#141414] border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-white hover:border-[#FF6B00] hover:bg-[#FF6B00]/10 hover:text-[#FF6B00] transition-all group shadow-xs cursor-pointer"
@@ -1222,7 +1014,7 @@
 
                 <!-- Instagram -->
                 <a 
-                  href="https://instagram.com/" 
+                  href="https://www.instagram.com/stanford_learning_.center/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-white dark:bg-[#141414] border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-white hover:border-[#FFB800] hover:bg-[#FFB800]/10 hover:text-[#FF6B00] transition-all group shadow-xs cursor-pointer"
@@ -1300,6 +1092,7 @@
                     <option value="english">Английский язык (IELTS)</option>
                     <option value="biochem">Биология и Химия (Медицинский)</option>
                     <option value="math">Математика (SAT / Вступительные)</option>
+                    <option value="history" data-i18n="c4Title">История</option>
                     <option value="consult">Комплексная консультация</option>
                   </select>
                 </div>
@@ -1492,6 +1285,7 @@
             <option value="english">Английский язык & IELTS</option>
             <option value="biochem">Биология и Химия (Медицинский трек)</option>
             <option value="math">Математика (SAT / Вступительные)</option>
+            <option value="history" data-i18n="c4Title">История</option>
             <option value="general">Индивидуальный подбор программы</option>
           </select>
         </div>
@@ -1548,7 +1342,7 @@
         <span id="cert-modal-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 dark:text-[#FFB800] border border-amber-500/30 dark:border-[#FFB800]/30" data-i18n="certModalBadge">
           CERTIFIED
         </span>
-        <h4 id="cert-modal-title" class="text-xl font-bold text-neutral-900 dark:text-white mt-3 font-display">Название сертификата</h4>
+        <h4 id="cert-modal-title" class="text-xl font-bold text-neutral-900 dark:text-white mt-3 font-display"></h4>
         <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1"><span data-i18n="certModalTeacherPrefix">Преподаватель:</span> <span id="cert-modal-teacher" class="text-[#FF6B00] font-semibold">ФИО</span></p>
       </div>
 
@@ -1601,22 +1395,14 @@
         <span id="res-modal-type" class="px-2.5 py-1 rounded text-xs font-bold bg-[#FF6B00]/20 text-[#FF6B00] border border-[#FF6B00]/30 uppercase">
           RESULT REPORT
         </span>
-        <h4 id="res-modal-title" class="text-xl font-bold text-neutral-900 dark:text-white mt-3 font-display">Название сертификата</h4>
-        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5"><span data-i18n="alumniBadge">Выпускник:</span> <span id="res-modal-student" class="text-neutral-900 dark:text-white font-semibold">Имя</span></p>
+        <h4 id="res-modal-title" class="text-xl font-bold text-neutral-900 dark:text-white mt-3 font-display"></h4>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5"><span id="res-modal-student" class="text-neutral-900 dark:text-white font-semibold">Имя</span></p>
       </div>
 
       <div class="bg-neutral-50 dark:bg-[#0A0A0A] p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 space-y-3 text-xs mb-6">
-        <div class="flex justify-between items-center pb-2 border-b border-neutral-200 dark:border-neutral-800">
+        <div class="flex justify-between items-center ">
           <span class="text-neutral-500" data-i18n="resultModalScoreLabel">Результат / Оценка:</span>
           <span id="res-modal-score" class="font-bold text-base text-gradient-orange">Score</span>
-        </div>
-        <div class="flex justify-between items-center">
-          <span class="text-neutral-500" data-i18n="resultModalBoardLabel">Экзаменационная комиссия:</span>
-          <span id="res-modal-inst" class="font-medium text-neutral-900 dark:text-white">Board</span>
-        </div>
-        <div class="pt-2 text-neutral-700 dark:text-neutral-300 leading-relaxed border-t border-neutral-200 dark:border-neutral-800">
-          <span class="text-neutral-500 block mb-1" data-i18n="resultModalDetailLabel">Детализация баллов:</span>
-          <p id="res-modal-note" class="text-neutral-800 dark:text-neutral-300 font-mono text-[11px] bg-white dark:bg-neutral-900 p-2.5 rounded-lg border border-neutral-200 dark:border-neutral-800">Note</p>
         </div>
       </div>
 

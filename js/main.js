@@ -12,6 +12,21 @@ let teachersVisibleCount = 3;
 const teachersStep = 3;
 
 // Helper: Escape HTML strings
+// Safe localStorage access: storage may be blocked (Safari with cookies blocked, in-app browsers)
+function safeGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (e) {
+    return null;
+  }
+}
+
+function safeSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch (e) {}
+}
+
 function escapeHtml(str) {
   if (!str) return "";
   return String(str)
@@ -50,32 +65,14 @@ function renderTeachers() {
   const t = (window.translations && window.translations[currentLang]) || window.translations.ru;
 
   container.innerHTML = teachersToDisplay.map((teacher, index) => {
-    const certsHtml = teacher.certificates.map((cert, certIdx) => `
-      <button 
-        type="button" 
-        onclick="openTeacherCertificate(${teacher.id}, ${certIdx})"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-amber-50 dark:bg-[#1A1A1A] text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-[#FFB800]/25 hover:border-[#FFB800] hover:bg-amber-100 dark:hover:bg-[#222222] transition-all cursor-pointer group/cert shadow-xs"
-        title="${escapeHtml(t.teachersCertHint)}"
-      >
-        <svg class="w-3.5 h-3.5 text-[#FF6B00] dark:text-[#FFB800] group-hover/cert:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-        <span>${escapeHtml(cert.badge)}</span>
-      </button>
-    `).join("");
-
     return `
       <div class="bg-white dark:bg-[#141414] rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00]/70 dark:hover:border-[#FF6B00]/60 transition-all duration-300 flex flex-col justify-between group hover:shadow-[0_12px_35px_-10px_rgba(255,107,0,0.22)] shadow-sm dark:shadow-none animate-fade-in" style="animation-delay: ${(index % 3) * 80}ms">
         <div>
           <!-- Teacher Photo with Geometric Frame & Badge -->
           <div class="relative mb-5 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 group-hover:border-[#FF6B00]/40 transition-colors">
             <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
-              <img 
-                src="${teacher.photo}" 
-                alt="${teacher.name}" 
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 filter grayscale-[10%] group-hover:grayscale-0"
-                loading="lazy"
-              />
+              ${teacher.photo ? `<img src="${escapeHtml(teacher.photo)}" alt="${escapeHtml(teacher.name)}" class="w-full h-full object-cover" loading="lazy" />` :
+                `<div aria-hidden="true" class="flex items-center justify-center w-full h-full font-display font-bold" style="background:radial-gradient(ellipse at 50% 38%,#50270e,#181410 75%);color:#ffac53;font-size:clamp(3rem,6vw,5rem);letter-spacing:.04em">${escapeHtml(teacher.initials)}</div>`}
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/40 dark:from-[#141414] via-transparent to-transparent opacity-60"></div>
             
@@ -99,23 +96,10 @@ function renderTeachers() {
             ${escapeHtml(teacher.name)}
           </h3>
 
-          <!-- Bio -->
-          <p class="text-neutral-600 dark:text-[#A3A3A3] text-sm leading-relaxed mb-6 line-clamp-3">
-            ${escapeHtml(teacher.bio)}
-          </p>
         </div>
 
-        <!-- Credentials & Action -->
+        <!-- Teacher enrollment -->
         <div class="pt-4 border-t border-neutral-200 dark:border-neutral-800/80">
-          <div class="text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold mb-2.5 flex items-center justify-between">
-            <span>${escapeHtml(t.teachersCertHeader)}</span>
-            <span class="text-neutral-400 dark:text-neutral-500 text-[10px]">${escapeHtml(t.teachersCertHint)}</span>
-          </div>
-
-          <div class="flex flex-wrap gap-1.5 mb-5">
-            ${certsHtml}
-          </div>
-
           <button 
             type="button" 
             onclick="openTeacherEnroll(${teacher.id})"
@@ -171,9 +155,39 @@ function updateTeachersControlsUI() {
 }
 
 // --- INTERNATIONALIZATION (i18n) ENGINE ---
+// Language explicitly set in the URL (?lang=ru|en|uz), or null
+function getUrlLang() {
+  try {
+    const lang = new URLSearchParams(window.location.search).get("lang");
+    return ["ru", "en", "uz"].includes(lang) ? lang : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+// Keeps SEO tags in sync with the active language version
+function updateSeoForLang(lang) {
+  const locales = { ru: "ru_RU", en: "en_US", uz: "uz_UZ" };
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if (ogLocale) ogLocale.setAttribute("content", locales[lang]);
+
+  // Each ?lang= version is canonical to itself; the root page stays canonical to "/"
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) {
+    const url = new URL(canonical.getAttribute("href"));
+    if (getUrlLang()) url.searchParams.set("lang", lang);
+    else url.searchParams.delete("lang");
+    canonical.setAttribute("href", url.toString());
+  }
+}
+
 function detectDefaultLanguage() {
+  // 0. Language version from the URL has priority
+  const urlLang = getUrlLang();
+  if (urlLang) return urlLang;
+
   // 1. Check user previously saved choice
-  const savedLang = localStorage.getItem("stanford_lang");
+  const savedLang = safeGet("stanford_lang");
   if (savedLang && ["ru", "en", "uz"].includes(savedLang)) {
     return savedLang;
   }
@@ -249,6 +263,17 @@ function applyTranslations(lang) {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", dict.pageDescription);
   }
+  // Social tags mirror the same title/description (single source: translations.js)
+  const seoTags = {
+    'meta[property="og:title"]': dict.pageTitle,
+    'meta[name="twitter:title"]': dict.pageTitle,
+    'meta[property="og:description"]': dict.pageDescription,
+    'meta[name="twitter:description"]': dict.pageDescription
+  };
+  Object.entries(seoTags).forEach(([selector, value]) => {
+    const el = document.querySelector(selector);
+    if (el && value) el.setAttribute("content", value);
+  });
 }
 
 function updateLanguageUI(lang) {
@@ -324,7 +349,7 @@ function toggleLangSlidebar(e) {
 
 function selectLanguageWithSlidebar(lang, e) {
   if (e) e.stopPropagation();
-  setLanguage(lang);
+  setLanguage(lang, true);
 
   // Smooth collapse after selection
   setTimeout(() => {
@@ -363,7 +388,7 @@ function toggleMobileLangSlidebar() {
 }
 
 function selectMobileLangAndCollapse(lang) {
-  setLanguage(lang);
+  setLanguage(lang, true);
   const badge = document.getElementById("mobile-active-lang");
   if (badge) {
     badge.classList.remove("badge-pop");
@@ -380,20 +405,29 @@ function selectMobileLangAndCollapse(lang) {
   }, 190);
 }
 
-function setLanguage(lang) {
+function setLanguage(lang, fromUser = false) {
   if (!["ru", "en", "uz"].includes(lang)) lang = "en";
   currentLang = lang;
-  localStorage.setItem("stanford_lang", lang);
   document.documentElement.setAttribute("lang", lang);
 
+  // Only a manual choice is remembered; auto-detected language keeps following the device.
+  // A manual switch also updates the address so the link opens the same language version
+  if (fromUser) safeSet("stanford_lang", lang);
+  if (fromUser && window.history && window.history.replaceState) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", lang);
+    window.history.replaceState(null, "", url);
+  }
+
   applyTranslations(lang);
+  updateSeoForLang(lang);
   renderTeachers();
   updateLanguageUI(lang);
 }
 
 // --- THEME SWITCHER (LIGHT / DARK) WITH SYSTEM THEME AUTO-DETECTION ---
 function getPreferredTheme() {
-  const saved = localStorage.getItem("stanford_theme");
+  const saved = safeGet("stanford_theme");
   if (saved === "dark" || saved === "light") return saved;
   // Automatically detect theme based on system preference
   if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -410,7 +444,7 @@ function applyTheme(theme, save = false) {
     document.documentElement.classList.remove("dark");
   }
   if (save) {
-    localStorage.setItem("stanford_theme", theme);
+    safeSet("stanford_theme", theme);
   }
   updateThemeIcons(isDark);
 }
@@ -469,7 +503,7 @@ function openTeacherEnroll(teacherId) {
   const teacher = teachersList.find(t => t.id === teacherId);
   const t = (window.translations && window.translations[currentLang]) || window.translations.ru;
   if (!teacher) return;
-  openEnrollModal(teacher.subject, `${t.teachersCardBtn}: ${teacher.name}`);
+  openEnrollModal(teacher.course, `${t.teachersCardBtn}: ${teacher.name}`);
 }
 
 function openCertificateDetail(teacherName, certName, issuer, year, badge) {
@@ -497,16 +531,15 @@ function closeCertificateModal() {
 }
 
 // --- WORK RESULT / STUDENT CERTIFICATE LIGHTBOX ---
-function openResultLightbox(studentName, title, score, institution, examType, note) {
+function openResultLightbox(index) {
   const modal = document.getElementById("result-modal");
-  if (!modal) return;
-
-  document.getElementById("res-modal-student").textContent = studentName;
-  document.getElementById("res-modal-title").textContent = title;
-  document.getElementById("res-modal-score").textContent = score;
-  document.getElementById("res-modal-inst").textContent = institution;
-  document.getElementById("res-modal-type").textContent = examType;
-  document.getElementById("res-modal-note").textContent = note;
+  const t = window.translations[currentLang] || window.translations.ru;
+  const key = "res" + index;
+  if (!modal || !t[key + "Title"]) return;
+  document.getElementById("res-modal-student").textContent = t[key + "Sub"];
+  document.getElementById("res-modal-title").textContent = t[key + "Title"];
+  document.getElementById("res-modal-score").textContent = t[key + "Grade"];
+  document.getElementById("res-modal-type").textContent = t.resultsTitle;
 
   modal.classList.add("active");
   document.body.classList.add("overflow-hidden");
@@ -533,6 +566,8 @@ function openEnrollModal(preferredCourse = "", extraComment = "") {
       selectEl.value = "biochem";
     } else if (val.includes("матем") || val.includes("sat") || val.includes("math")) {
       selectEl.value = "math";
+    } else if (val === "history") {
+      selectEl.value = "history";
     } else {
       selectEl.value = "general";
     }
@@ -692,7 +727,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // System Theme Listener (updates dynamically if user hasn't explicitly set a custom theme in storage)
   if (window.matchMedia) {
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-      if (!localStorage.getItem("stanford_theme")) {
+      if (!safeGet("stanford_theme")) {
         applyTheme(e.matches ? "dark" : "light", false);
       }
     });
@@ -866,11 +901,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 10. Lucide icons init if loaded
-  if (window.lucide && typeof window.lucide.createIcons === "function") {
-    window.lucide.createIcons();
-  }
-
   // 11. Close desktop language slidebar when clicking outside
   document.addEventListener("click", (e) => {
     const slidebarWrapper = document.getElementById("lang-slidebar-wrapper");
@@ -887,3 +917,90 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+
+(() => {
+  const track = document.getElementById('course-track');
+  const cards = Array.from(track.children);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (cards.length < 2 || !CSS.supports('translate','1px')) return;
+  const speed = 32; // CSS pixels per second
+  let stride = 0, offset = 0, last = null, frame = 0, drag = null;
+  let mouseOver = false;
+  const wrap = x => ((x % cards.length) + cards.length) % cards.length;
+  function paint() {
+    if (!stride || reduced.matches) return;
+    cards.forEach((card, i) => {
+      // Wrap only in the gap beyond the visible edge.
+      const slot = wrap(i + offset + 1) - 1;
+      card.style.translate = ((slot - i) * stride) + 'px';
+    });
+  }
+  function measure() {
+    const width = cards[0].getBoundingClientRect().width;
+    stride = width + parseFloat(getComputedStyle(track).columnGap);
+    paint();
+  }
+  function tick(now) {
+    if (last !== null && stride > 0) {
+      offset = wrap(offset - Math.min(now - last, 64) * speed / (1000 * stride));
+      paint();
+    }
+    last = now;
+    frame = requestAnimationFrame(tick);
+  }
+  function resume() {
+    cancelAnimationFrame(frame);
+    last = null;
+    if (!document.hidden && !reduced.matches && !drag && !mouseOver && !track.matches(':focus-visible') && !track.querySelector(':focus-visible'))
+      frame = requestAnimationFrame(tick);
+  }
+  function setup() {
+    track.classList.toggle('flowing', !reduced.matches);
+    cards.forEach(card => card.style.removeProperty('translate'));
+    track.scrollLeft = 0;
+    measure();
+    resume();
+  }
+  function hover(event) {
+    if (event.pointerType !== 'mouse') return;
+    mouseOver = event.type === 'pointerenter';
+    resume();
+  }
+  track.addEventListener('pointerenter', hover);
+  track.addEventListener('pointerleave', hover);
+  track.addEventListener('pointerdown', e => {
+    if (reduced.matches || e.target.closest('button') || !e.isPrimary || e.button !== 0) return;
+    drag = {id:e.pointerId, x:e.clientX, start:offset};
+    track.setPointerCapture(e.pointerId);
+    resume();
+  });
+  track.addEventListener('pointermove', e => {
+    if (!drag || drag.id !== e.pointerId || !stride) return;
+    offset = wrap(drag.start + (e.clientX - drag.x) / stride);
+    paint();
+  });
+  track.addEventListener('lostpointercapture', () => {drag = null; resume();});
+  track.addEventListener('focusin', e => {
+    if (reduced.matches) return;
+    const index = cards.findIndex(card => card.contains(e.target));
+    if (index >= 0 && e.target.matches(':focus-visible')) {
+      offset = wrap(-index);
+      paint();
+    }
+    resume();
+  });
+  track.addEventListener('focusout', () => queueMicrotask(resume));
+  track.addEventListener('keydown', e => {
+    if (reduced.matches || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    const index = cards.findIndex(card => card.contains(e.target));
+    if (index >= 0) cards[wrap(index + step)].querySelector('button').focus({preventScroll:true});
+    else { offset = wrap(Math.round(offset) - step); paint(); }
+  });
+  document.addEventListener('visibilitychange', resume);
+  reduced.addEventListener('change', setup);
+  new ResizeObserver(measure).observe(track);
+  setup();
+})();
