@@ -64,34 +64,54 @@ function renderTeachers() {
   const teachersToDisplay = teachersList.slice(0, teachersVisibleCount);
   const t = (window.translations && window.translations[currentLang]) || window.translations.ru;
 
-  container.innerHTML = teachersToDisplay.map((teacher) => {
-    const initials = teacher.name
-      .replace(/^(Д-р|Dr\.?)\s+/i, "")
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map(part => part.charAt(0).toUpperCase())
-      .join("");
-
-    // Only local photos are shown (put real photos in assets/ and reference them in translations.js)
-    const hasPhoto = typeof teacher.photo === "string" && teacher.photo.startsWith("assets/");
-    const photoHtml = hasPhoto
-      ? `<img src="${escapeHtml(teacher.photo)}" alt="${escapeHtml(teacher.name)}" loading="lazy" />`
-      : `<span class="photo-initials" aria-hidden="true">${escapeHtml(initials)}</span>`;
-
-    const certsHtml = teacher.certificates.map((cert, certIdx) => `
-      <button type="button" class="cert" onclick="openTeacherCertificate(${teacher.id}, ${certIdx})" title="${escapeHtml(t.teachersCertHint)}">${escapeHtml(cert.badge)}</button>
-    `).join("");
-
+  container.innerHTML = teachersToDisplay.map((teacher, index) => {
     return `
-      <li class="teacher">
-        <div class="teacher-photo">${photoHtml}</div>
-        <h3 class="teacher-name">${escapeHtml(teacher.name)}</h3>
-        <p class="teacher-subject"><mark>${escapeHtml(teacher.badgeText)}</mark></p>
-        <p class="teacher-bio">${escapeHtml(teacher.bio)}</p>
-        <div class="certs" aria-label="${escapeHtml(t.teachersCertHeader)}">${certsHtml}</div>
-        <button type="button" class="text-link teacher-enroll" onclick="openTeacherEnroll(${teacher.id})">${escapeHtml(t.teachersCardBtn)}</button>
-      </li>
+      <div class="bg-white dark:bg-[#141414] rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 hover:border-[#FF6B00]/70 dark:hover:border-[#FF6B00]/60 transition-all duration-300 flex flex-col justify-between group hover:shadow-[0_12px_35px_-10px_rgba(255,107,0,0.22)] shadow-sm dark:shadow-none animate-fade-in" style="animation-delay: ${(index % 3) * 80}ms">
+        <div>
+          <!-- Teacher Photo with Geometric Frame & Badge -->
+          <div class="relative mb-5 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 group-hover:border-[#FF6B00]/40 transition-colors">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+              ${teacher.photo ? `<img src="${escapeHtml(teacher.photo)}" alt="${escapeHtml(teacher.name)}" class="w-full h-full object-cover" loading="lazy" />` :
+                `<div aria-hidden="true" class="flex items-center justify-center w-full h-full font-display font-bold" style="background:radial-gradient(ellipse at 50% 38%,#50270e,#181410 75%);color:#ffac53;font-size:clamp(3rem,6vw,5rem);letter-spacing:.04em">${escapeHtml(teacher.initials)}</div>`}
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 dark:from-[#141414] via-transparent to-transparent opacity-60"></div>
+            
+            <div class="absolute bottom-3 right-3">
+              <span class="text-[11px] font-mono text-white dark:text-neutral-400 bg-black/75 px-2 py-0.5 rounded border border-neutral-700/60 dark:border-neutral-800 backdrop-blur-sm">
+                ID 0${teacher.id}
+              </span>
+            </div>
+          </div>
+
+          <!-- Subject + Experience Orange-Yellow Badge -->
+          <div class="mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-[#FFB800]/15 text-[#B45309] dark:text-[#FFB800] border border-[#FFB800]/30 shadow-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FF6B00]"></span>
+              <span>${escapeHtml(teacher.badgeText)}</span>
+            </span>
+          </div>
+
+          <!-- Full Name -->
+          <h3 class="text-xl sm:text-2xl font-bold font-display text-neutral-900 dark:text-white mb-2 group-hover:text-[#FF6B00] transition-colors">
+            ${escapeHtml(teacher.name)}
+          </h3>
+
+        </div>
+
+        <!-- Teacher enrollment -->
+        <div class="pt-4 border-t border-neutral-200 dark:border-neutral-800/80">
+          <button 
+            type="button" 
+            onclick="openTeacherEnroll(${teacher.id})"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-neutral-100 dark:bg-[#1A1A1A] text-neutral-900 dark:text-white border border-neutral-300 dark:border-neutral-700/80 hover:border-[#FF6B00] hover:bg-[#FF6B00] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn cursor-pointer"
+          >
+            <span>${escapeHtml(t.teachersCardBtn)}</span>
+            <svg class="w-4 h-4 text-[#FF6B00] group-hover/btn:text-white group-hover/btn:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
     `;
   }).join("");
 
@@ -267,14 +287,40 @@ function updateLanguageUI(lang) {
   const mobCodeEl = document.getElementById("mobile-active-lang");
   if (mobCodeEl) mobCodeEl.textContent = upper;
 
-  // Language menu options (desktop and mobile)
-  document.querySelectorAll("[data-slide-btn], [data-mob-slide-btn]").forEach(btn => {
-    const btnLang = btn.getAttribute("data-slide-btn") || btn.getAttribute("data-mob-slide-btn");
-    const isActive = btnLang === lang;
-    btn.classList.toggle("is-active", isActive);
-    btn.setAttribute("aria-current", isActive ? "true" : "false");
-    const checkEl = btn.querySelector(".desk-check, .mob-check");
-    if (checkEl) checkEl.classList.toggle("hidden", !isActive);
+  // Desktop slidebar options (slide-down menu)
+  document.querySelectorAll("[data-slide-btn]").forEach(btn => {
+    const btnLang = btn.getAttribute("data-slide-btn");
+    const checkEl = btn.querySelector(".desk-check");
+    if (btnLang === lang) {
+      btn.className = "w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] dark:text-[#FF6B00] border border-[#FF6B00]/30 text-xs font-bold transition-all cursor-pointer text-left select-none";
+      if (checkEl) checkEl.classList.remove("hidden");
+    } else {
+      btn.className = "w-full flex items-center justify-between px-3 py-2 rounded-xl text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-[#1A1A1A] hover:text-neutral-900 dark:hover:text-white border border-transparent text-xs font-semibold transition-all cursor-pointer text-left select-none";
+      if (checkEl) checkEl.classList.add("hidden");
+    }
+  });
+
+  // Mobile slidebar options
+  document.querySelectorAll("[data-mob-slide-btn]").forEach(btn => {
+    const btnLang = btn.getAttribute("data-mob-slide-btn");
+    const checkEl = btn.querySelector(".mob-check");
+    if (btnLang === lang) {
+      btn.className = "lang-mob-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30 font-bold transition-all cursor-pointer text-left shadow-xs";
+      if (checkEl) checkEl.classList.remove("hidden");
+    } else {
+      btn.className = "lang-mob-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-[#1A1A1A] font-semibold transition-all cursor-pointer text-left border border-transparent";
+      if (checkEl) checkEl.classList.add("hidden");
+    }
+  });
+
+  // Legacy buttons if present
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    const btnLang = btn.getAttribute("data-lang-btn");
+    if (btnLang === lang) {
+      btn.className = "px-2.5 py-1 rounded-lg bg-[#FF6B00] text-white shadow-xs cursor-pointer font-bold";
+    } else {
+      btn.className = "px-2.5 py-1 rounded-lg text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer font-bold";
+    }
   });
 }
 
@@ -409,24 +455,37 @@ function toggleTheme() {
 }
 
 function updateThemeIcons(isDark) {
-  const sunSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>`;
-  const moonSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6a8.5 8.5 0 1 0 11.8 11.8z" /></svg>`;
+  const sunSvg = `
+    <svg class="w-5 h-5 text-[#FFB800] transition-transform duration-300 hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+    </svg>
+  `;
+  const moonSvg = `
+    <svg class="w-5 h-5 text-neutral-700 transition-transform duration-300 hover:-rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+    </svg>
+  `;
 
   const t = (window.translations && window.translations[currentLang]) || window.translations.ru;
-  const label = isDark ? t.themeLight : t.themeDark;
-  const icon = isDark ? sunSvg : moonSvg;
   const desktopBtn = document.getElementById("theme-toggle-btn");
   const mobileBtn = document.getElementById("mobile-theme-toggle-btn");
 
   if (desktopBtn) {
-    desktopBtn.innerHTML = icon;
-    desktopBtn.setAttribute("title", label);
-    desktopBtn.setAttribute("aria-label", label);
+    desktopBtn.innerHTML = isDark ? sunSvg : moonSvg;
+    desktopBtn.setAttribute("title", isDark ? t.themeLight : t.themeDark);
+    desktopBtn.setAttribute("aria-label", isDark ? t.themeLight : t.themeDark);
   }
 
   if (mobileBtn) {
-    mobileBtn.innerHTML = `<span>${escapeHtml(label)}</span>${icon}`;
-    mobileBtn.setAttribute("aria-label", label);
+    mobileBtn.innerHTML = `
+      <div class="flex items-center gap-2.5">
+        ${isDark ? sunSvg : moonSvg}
+        <span class="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+          ${isDark ? t.themeLight : t.themeDark}
+        </span>
+      </div>
+    `;
+    mobileBtn.setAttribute("aria-label", isDark ? t.themeLight : t.themeDark);
   }
 }
 
@@ -444,7 +503,7 @@ function openTeacherEnroll(teacherId) {
   const teacher = teachersList.find(t => t.id === teacherId);
   const t = (window.translations && window.translations[currentLang]) || window.translations.ru;
   if (!teacher) return;
-  openEnrollModal(teacher.subject, `${t.teachersCardBtn}: ${teacher.name}`);
+  openEnrollModal(teacher.course, `${t.teachersCardBtn}: ${teacher.name}`);
 }
 
 function openCertificateDetail(teacherName, certName, issuer, year, badge) {
@@ -472,16 +531,15 @@ function closeCertificateModal() {
 }
 
 // --- WORK RESULT / STUDENT CERTIFICATE LIGHTBOX ---
-function openResultLightbox(studentName, title, score, institution, examType, note) {
+function openResultLightbox(index) {
   const modal = document.getElementById("result-modal");
-  if (!modal) return;
-
-  document.getElementById("res-modal-student").textContent = studentName;
-  document.getElementById("res-modal-title").textContent = title;
-  document.getElementById("res-modal-score").textContent = score;
-  document.getElementById("res-modal-inst").textContent = institution;
-  document.getElementById("res-modal-type").textContent = examType;
-  document.getElementById("res-modal-note").textContent = note;
+  const t = window.translations[currentLang] || window.translations.ru;
+  const key = "res" + index;
+  if (!modal || !t[key + "Title"]) return;
+  document.getElementById("res-modal-student").textContent = t[key + "Sub"];
+  document.getElementById("res-modal-title").textContent = t[key + "Title"];
+  document.getElementById("res-modal-score").textContent = t[key + "Grade"];
+  document.getElementById("res-modal-type").textContent = t.resultsTitle;
 
   modal.classList.add("active");
   document.body.classList.add("overflow-hidden");
@@ -508,6 +566,8 @@ function openEnrollModal(preferredCourse = "", extraComment = "") {
       selectEl.value = "biochem";
     } else if (val.includes("матем") || val.includes("sat") || val.includes("math")) {
       selectEl.value = "math";
+    } else if (val === "history") {
+      selectEl.value = "history";
     } else {
       selectEl.value = "general";
     }
@@ -574,11 +634,12 @@ function showToast(message) {
   if (!toast || !textEl) return;
 
   textEl.textContent = message;
-  toast.classList.add("show");
+  toast.classList.remove("translate-y-24", "opacity-0");
+  toast.classList.add("translate-y-0", "opacity-100");
 
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => {
-    toast.classList.remove("show");
+  setTimeout(() => {
+    toast.classList.remove("translate-y-0", "opacity-100");
+    toast.classList.add("translate-y-24", "opacity-0");
   }, 4500);
 }
 
@@ -635,74 +696,6 @@ function setupPhoneMask(input) {
   });
 }
 
-// --- COURSE TABS (notebook dividers) ---
-function selectCourseTab(slug, focus = false) {
-  const tabs = document.querySelectorAll(".course-tab");
-  tabs.forEach(tab => {
-    const isActive = tab.id === `tab-${slug}`;
-    tab.setAttribute("aria-selected", isActive ? "true" : "false");
-    tab.tabIndex = isActive ? 0 : -1;
-    const panel = document.getElementById(tab.getAttribute("aria-controls"));
-    if (panel) panel.hidden = !isActive;
-    if (isActive && focus) tab.focus();
-  });
-}
-
-function setupCourseTabs() {
-  const tabs = Array.from(document.querySelectorAll(".course-tab"));
-  if (!tabs.length) return;
-  const slugOf = tab => tab.id.replace("tab-", "");
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => selectCourseTab(slugOf(tab)));
-    tab.addEventListener("keydown", (e) => {
-      let next = null;
-      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
-      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (e.key === "Home") next = tabs[0];
-      if (e.key === "End") next = tabs[tabs.length - 1];
-      if (next) {
-        e.preventDefault();
-        selectCourseTab(slugOf(next), true);
-      }
-    });
-  });
-}
-
-// --- PROGRESS GRAPH: draw the line once when it scrolls into view ---
-function prefersReducedMotion() {
-  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function setupProgressDraw() {
-  const chart = document.querySelector(".progress-chart");
-  if (!chart || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
-  chart.classList.add("will-draw");
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        chart.classList.add("is-drawing");
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.45 });
-  observer.observe(chart);
-}
-
-// --- PAPER PLANE: a sent form flies away from its submit button ---
-function flyPaperPlane(fromEl) {
-  if (!fromEl || prefersReducedMotion()) return;
-  const rect = fromEl.getBoundingClientRect();
-  const plane = document.createElement("div");
-  plane.className = "paper-plane";
-  plane.setAttribute("aria-hidden", "true");
-  plane.style.left = `${rect.left + rect.width / 2}px`;
-  plane.style.top = `${rect.top + rect.height / 2}px`;
-  plane.innerHTML = `<svg viewBox="0 0 64 64"><path d="M4 30 60 6 44 56 30 38Z" /><path d="M60 6 30 38 26 52 36 42" /></svg>`;
-  document.body.appendChild(plane);
-  plane.addEventListener("animationend", () => plane.remove());
-}
-
 // --- EXPOSE GLOBALS FOR INLINE ONCLICK HANDLERS ---
 window.renderTeachers = renderTeachers;
 window.loadMoreTeachers = loadMoreTeachers;
@@ -744,10 +737,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const initialLang = detectDefaultLanguage();
   setLanguage(initialLang);
 
-  // Course tabs and progress graph
-  setupCourseTabs();
-  setupProgressDraw();
-
   // 3. Setup Phone Masks
   setupPhoneMask(document.getElementById("contact-phone"));
   setupPhoneMask(document.getElementById("enroll-phone"));
@@ -767,9 +756,21 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", closeMobileMenu);
   });
 
+  // 5. Header background shadow on scroll
+  const header = document.getElementById("main-header");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 30) {
+      header.classList.add("bg-white/95", "dark:bg-[#0A0A0A]/95", "backdrop-blur-md", "border-b", "border-neutral-200", "dark:border-neutral-800/80", "shadow-md", "dark:shadow-2xl");
+      header.classList.remove("bg-white/80", "dark:bg-[#0A0A0A]/80");
+    } else {
+      header.classList.remove("bg-white/95", "dark:bg-[#0A0A0A]/95", "shadow-md", "dark:shadow-2xl");
+      header.classList.add("bg-white/80", "dark:bg-[#0A0A0A]/80");
+    }
+  });
+
   // 6. ScrollSpy - Active Navigation Link
   const navLinks = document.querySelectorAll("#desktop-nav a");
-  const sections = ["hero", "about", "courses", "teachers", "alumni", "parents", "contacts"];
+  const sections = ["hero", "about", "courses", "teachers", "alumni", "contacts"];
 
   function updateScrollSpy() {
     let currentSection = "hero";
@@ -795,7 +796,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     navLinks.forEach(link => {
       const href = link.getAttribute("href")?.replace("#", "");
-      link.classList.toggle("is-active", href === currentSection);
+      if (href === currentSection) {
+        link.classList.add("text-[#FF6B00]", "font-bold");
+        link.classList.remove("text-neutral-600", "dark:text-neutral-300");
+      } else {
+        link.classList.remove("text-[#FF6B00]", "font-bold");
+        link.classList.add("text-neutral-600", "dark:text-neutral-300");
+      }
     });
   }
 
@@ -850,14 +857,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       submitBtn.disabled = true;
       submitBtn.innerHTML = `
-        <span class="spinner" aria-hidden="true"></span>
+        <svg class="animate-spin h-5 w-5 text-white inline-block mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
         ${escapeHtml(t.formSubmitting)}
       `;
 
       setTimeout(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
-        flyPaperPlane(submitBtn);
         enrollForm.reset();
         closeEnrollModal();
         showToast(t.formSuccessToast);
@@ -876,14 +885,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       submitBtn.disabled = true;
       submitBtn.innerHTML = `
-        <span class="spinner" aria-hidden="true"></span>
+        <svg class="animate-spin h-5 w-5 text-white inline-block mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
         ${escapeHtml(t.formSubmitting)}
       `;
 
       setTimeout(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
-        flyPaperPlane(submitBtn);
         contactForm.reset();
         showToast(t.quickSuccessToast);
       }, 700);
@@ -906,3 +917,90 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+
+(() => {
+  const track = document.getElementById('course-track');
+  const cards = Array.from(track.children);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (cards.length < 2 || !CSS.supports('translate','1px')) return;
+  const speed = 32; // CSS pixels per second
+  let stride = 0, offset = 0, last = null, frame = 0, drag = null;
+  let mouseOver = false;
+  const wrap = x => ((x % cards.length) + cards.length) % cards.length;
+  function paint() {
+    if (!stride || reduced.matches) return;
+    cards.forEach((card, i) => {
+      // Wrap only in the gap beyond the visible edge.
+      const slot = wrap(i + offset + 1) - 1;
+      card.style.translate = ((slot - i) * stride) + 'px';
+    });
+  }
+  function measure() {
+    const width = cards[0].getBoundingClientRect().width;
+    stride = width + parseFloat(getComputedStyle(track).columnGap);
+    paint();
+  }
+  function tick(now) {
+    if (last !== null && stride > 0) {
+      offset = wrap(offset - Math.min(now - last, 64) * speed / (1000 * stride));
+      paint();
+    }
+    last = now;
+    frame = requestAnimationFrame(tick);
+  }
+  function resume() {
+    cancelAnimationFrame(frame);
+    last = null;
+    if (!document.hidden && !reduced.matches && !drag && !mouseOver && !track.matches(':focus-visible') && !track.querySelector(':focus-visible'))
+      frame = requestAnimationFrame(tick);
+  }
+  function setup() {
+    track.classList.toggle('flowing', !reduced.matches);
+    cards.forEach(card => card.style.removeProperty('translate'));
+    track.scrollLeft = 0;
+    measure();
+    resume();
+  }
+  function hover(event) {
+    if (event.pointerType !== 'mouse') return;
+    mouseOver = event.type === 'pointerenter';
+    resume();
+  }
+  track.addEventListener('pointerenter', hover);
+  track.addEventListener('pointerleave', hover);
+  track.addEventListener('pointerdown', e => {
+    if (reduced.matches || e.target.closest('button') || !e.isPrimary || e.button !== 0) return;
+    drag = {id:e.pointerId, x:e.clientX, start:offset};
+    track.setPointerCapture(e.pointerId);
+    resume();
+  });
+  track.addEventListener('pointermove', e => {
+    if (!drag || drag.id !== e.pointerId || !stride) return;
+    offset = wrap(drag.start + (e.clientX - drag.x) / stride);
+    paint();
+  });
+  track.addEventListener('lostpointercapture', () => {drag = null; resume();});
+  track.addEventListener('focusin', e => {
+    if (reduced.matches) return;
+    const index = cards.findIndex(card => card.contains(e.target));
+    if (index >= 0 && e.target.matches(':focus-visible')) {
+      offset = wrap(-index);
+      paint();
+    }
+    resume();
+  });
+  track.addEventListener('focusout', () => queueMicrotask(resume));
+  track.addEventListener('keydown', e => {
+    if (reduced.matches || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    const index = cards.findIndex(card => card.contains(e.target));
+    if (index >= 0) cards[wrap(index + step)].querySelector('button').focus({preventScroll:true});
+    else { offset = wrap(Math.round(offset) - step); paint(); }
+  });
+  document.addEventListener('visibilitychange', resume);
+  reduced.addEventListener('change', setup);
+  new ResizeObserver(measure).observe(track);
+  setup();
+})();

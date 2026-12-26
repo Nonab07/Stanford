@@ -9,37 +9,6 @@ const translations = {
     centerSubtitle: "Учебный центр",
     pageTitle: "Учебный центр STANFORD в Бекабаде | Курсы английского языка, IELTS, математики",
     pageDescription: "Учебный центр STANFORD в Бекабаде. Качественные курсы английского языка, подготовка к IELTS, углубленная математика, биология и химия для поступления в вузы. Бесплатный пробный урок!",
-    navParents: "Родителям",
-    progressTitle: "Как растёт балл",
-    progressDesc: "Оценка за Writing у Алишера по месяцам: пробный тест каждую субботу показывает, что уже получается, а что нужно подтянуть.",
-    progressAxisX: "месяц",
-    progressStart: "старт",
-    progressGoal: "цель",
-    diaryTitle: "Дневник для родителей",
-    diaryDesc: "Ответы на вопросы, которые родители задают чаще всего.",
-    diaryColQ: "Вопрос",
-    diaryColA: "Ответ",
-    faq1Q: "Сколько учеников в группе?",
-    faq1A: "Не больше 6 человек, чтобы преподаватель успевал проверить работу каждого.",
-    faq2Q: "Как часто проходят занятия?",
-    faq2A: "Английский и математика — 3 раза в неделю по 90 минут, биология и химия — 4 раза в неделю.",
-    faq3Q: "Можно заниматься онлайн?",
-    faq3A: "Английский и математика — офлайн или онлайн. Биология и химия — только офлайн, в лаборатории.",
-    faq4Q: "Как я узнаю об успехах ребёнка?",
-    faq4A: "Каждую субботу — пробный тест, после него мы рассказываем родителям о результатах.",
-    faq5Q: "Сколько стоит обучение?",
-    faq5A: "Стоимость зависит от курса — уточните по телефону +998 (90) 840-20-40. Пробный урок бесплатный.",
-    diarySign: "Подпись родителя",
-    formSentLabel: "Отправлено",
-    mapLinkLabel: "Открыть на карте",
-    trialHours: "Ежедневно 08:30–21:00",
-    trialStep3: "Составим план подготовки до экзамена",
-    trialStep2: "Вы проходите настоящее занятие в группе",
-    trialStep1: "Проверим уровень: короткий тест и беседа",
-    trialNote: "бесплатно",
-    trialTitle: "Пробный урок",
-    heroMargin: "группы до 6 человек",
-    heroTitle: "Подготовка к IELTS, SAT и вступительным экзаменам в Бекабаде",
     navHome: "Главная",
     navAbout: "О нас",
     navCourses: "Курсы",
@@ -55,9 +24,9 @@ const translations = {
     // Hero
     heroBadge: "Набор на новый академический семестр открыт",
     heroTitlePrefix: "Твой путь в мировые вузы начинается в",
-    heroOffer: "Английский, математика, биология и химия для школьников и абитуриентов. Занимаемся в группах до 6 человек, чтобы преподаватель видел работу каждого.",
+    heroOffer: "Премиальный учебный центр подготовки абитуриентов и школьников. Углубленный <span class=\"text-neutral-900 dark:text-white font-medium\">английский язык (IELTS)</span>, фундаментальная <span class=\"text-neutral-900 dark:text-white font-medium\">биология и химия</span> для медицинских вузов, а также профильная <span class=\"text-neutral-900 dark:text-white font-medium\">математика</span>.",
     heroCtaPrimary: "Записаться на бесплатный пробный урок",
-    heroCtaSecondary: "Посмотреть курсы",
+    heroCtaSecondary: "Ознакомиться с курсами",
     heroStat1Label: "Поступление на грант и бюджет",
     heroStat2Label: "Успешных выпускников центра",
     heroStat3Label: "Средний результат IELTS",
@@ -66,23 +35,19 @@ const translations = {
 
     // About
     aboutBadge: "ОБ УЧЕБНОМ ЦЕНТРЕ",
-    aboutTitle: "Как устроены занятия",
-    aboutDesc: "Мы готовим к конкретному экзамену и следим за прогрессом каждого ученика: небольшие группы, пробные тесты по субботам и регулярная обратная связь родителям.",
-    aboutFeature1Title: "Мини-группы до 6 человек",
-    aboutFeature1Desc: "Индивидуальный трекинг успеваемости каждого ученика, регулярные срезы знаний и обратная связь родителям.",
-    aboutFeature2Title: "Авторские методики и лаборатории",
-    aboutFeature2Desc: "Практические опыты по химии и биологии, разбор реальных заданий IELTS и олимпиадных задач прошлых лет.",
-    aboutMissionBadge: "Наша миссия",
-    aboutMissionText: "Сформировать критическое мышление и вывести абитуриентов в топ 1% мировых рейтингов.",
-    aboutEnvBadge: "Образовательная среда",
-    aboutEnvText: "Современные лектории, коворкинг для самостоятельной подготовки, доступ к закрытой цифровой библиотеке Stanford 24/7.",
-    aboutStatTeachers: "Сертифицированные педагоги",
-    aboutStatSupport: "Кураторская поддержка",
-    aboutStatMock: "Пробные тесты каждую субботу",
+    aboutTitle: "Учебный центр<br /><span class=\"text-gradient-orange\">в Бекабаде</span>",
+    aboutDesc: "В Stanford мы помогаем школьникам разобраться в сложных темах и подготовиться к экзаменам. У нас можно изучать английский язык, математику, биологию и химию.",
+    aboutMissionBadge: "На занятиях",
+    aboutMissionText: "Объясняем тему на примерах, а затем вместе решаем задания.",
+    aboutEnvBadge: "Перед экзаменом",
+    aboutEnvText: "Разбираем формат экзамена и даём пробные тесты. После теста обсуждаем ошибки и решаем, что стоит повторить.",
+    aboutStatTeachers: "Разбор темы",
+    aboutStatSupport: "Практика",
+    aboutStatMock: "Работа над ошибками",
 
     // Courses
     coursesBadge: "ПРОГРАММЫ ОБУЧЕНИЯ",
-    coursesTitle: "Курсы",
+    coursesTitle: "Курсы для достижения <span class=\"text-gradient-orange\">максимальных баллов</span>",
     coursesDesc: "Интенсивные авторские программы, адаптированные под форматы современных международных и вступительных экзаменов.",
     coursesCardBtn: "Записаться на курс",
     
@@ -90,50 +55,55 @@ const translations = {
     c1Track: "IELTS & General",
     c1Title: "Английский язык",
     c1Desc: "Комплексная подготовка от уровня Beginner до Advanced (C1) и таргетированный интенсив по сдаче IELTS на 7.5+. Разговорные клубы с носителями языка, тренинг Academic Writing и аудирования.",
-    c1FormatLabel: "Формат:",
-    c1FormatVal: "Офлайн или Онлайн (до 6 чел.)",
     c1DurLabel: "Длительность:",
     c1DurVal: "3 – 9 месяцев (3 р/нед по 90 мин)",
-    c1ScoreLabel: "Mock Test:",
-    c1ScoreVal: "Бесплатно каждую субботу",
+    c1ScoreLabel: "Результат:",
+    c1ScoreVal: "B2 и выше",
 
     // Course 2
-    c2TopChoice: "выбирают чаще всего",
+    c2TopChoice: "Топ выбор абитуриентов",
     c2Track: "Медицинский трек",
     c2Title: "Биология и Химия",
     c2Desc: "Специализированная программа для будущих врачей, биохимиков и фармацевтов. Глубокое понимание анатомии, генетики, органической химии, решение сложных расчетных задач и лабораторные практикумы.",
-    c2FormatLabel: "Формат:",
-    c2FormatVal: "Офлайн практикум в лаборатории",
     c2DurLabel: "Длительность:",
     c2DurVal: "6 – 12 месяцев (4 р/нед)",
     c2ScoreLabel: "Результат:",
-    c2ScoreVal: "94% поступления на грант",
+    c2ScoreVal: "B и выше",
 
     // Course 3
     c3Track: "SAT & Вступительные",
     c3Title: "Математика",
     c3Desc: "Профильная математика высшего уровня сложности: параметры, стереометрия, комбинаторика, теория вероятностей, подготовка к SAT Math и внутренним экзаменам технических университетов (NU, МФТИ, ВШЭ).",
-    c3FormatLabel: "Формат:",
-    c3FormatVal: "Офлайн или Онлайн интенсив",
     c3DurLabel: "Длительность:",
     c3DurVal: "4 – 8 месяцев (3 р/нед по 90 мин)",
     c3ScoreLabel: "Средний балл:",
-    c3ScoreVal: "SAT Math 760+ / ЕНТ 48+",
+    c3ScoreVal: "SAT 1200+",
+
+    // History
+    c4Track: "Гуманитарные науки",
+    c4Title: "История",
+    c4Desc: "Изучаем важные события, разбираем их причины и последствия. Учимся работать с картами и выстраивать события по порядку.",
+    c4DurLabel: "Длительность:",
+    c4DurVal: "2–4 месяца",
+    c4ScoreLabel: "Результат:",
+    c4ScoreVal: "Сертификат B и выше",
+    coursePrev: "Предыдущий курс",
+    courseNext: "Следующий курс",
+
 
 
     // Teachers
     teachersBadge: "ЭКСПЕРТНЫЙ СОСТАВ",
-    teachersTitle: "Преподаватели",
-    teachersDesc: "Наставники с международными сертификатами CELTA, PhD и личными рекордами 8.5 по IELTS и 800 по SAT Math.",
+    teachersTitle: "Преподаватели <span class=\"text-gradient-orange\">Stanford</span>",
     teachersCountInfo: "Показано {shown} из {total} преподавателей",
     teachersBtnLoadMore: "Показать еще",
     teachersCertHeader: "Сертификаты и регалии",
-    teachersCertHint: "нажмите, чтобы посмотреть",
+    teachersCertHint: "клик для инфо",
     teachersCardBtn: "Записаться на занятие",
 
     // Alumni
     alumniBadge: "ИСТОРИИ УСПЕХА",
-    alumniTitle: "Выпускники",
+    alumniTitle: "Гордость центра: <span class=\"text-gradient-orange\">наши выпускники</span>",
     alumniDesc: "Реальные студенты, поступившие на гранты в ведущие университеты мира и сдавшие экзамены на высшие баллы.",
     alumniGrantLabel: "Грант",
     
@@ -162,21 +132,25 @@ const translations = {
     a4Grant: "Вступила на бюджет",
 
     // Work Results / Proofs
-    resultsBadge: "Официальные подтверждения",
+    resultsBadge: "Выпускники",
     resultsTitle: "Результаты экзаменов",
-    resultsDesc: "Нажмите на сертификат для просмотра детального отчета",
-    res1Title: "IELTS Academic: 8.5",
-    res1Sub: "Скан официального бланка TRF",
-    res2Title: "SAT Math: 800/800",
-    res2Sub: "Scorecard College Board",
-    res3Title: "Диплом олимпиады I ст.",
-    res3Sub: "Биология и биохимия",
-    res4Title: "NUET Math: 100/100",
-    res4Sub: "Вступительный экзамен NU",
+    resultsDesc: "Нажмите на карточку, чтобы посмотреть результат",
+    res1Title: "Математика",
+    res1Sub: "Abdumalikov Sardor",
+    res1Grade: "A",
+    res2Title: "История",
+    res2Sub: "Qobuljonov Soxibjon",
+    res2Grade: "A",
+    res3Title: "Химия",
+    res3Sub: "Xudoynazarova Barno",
+    res3Grade: "A",
+    res4Title: "SAT",
+    res4Sub: "Sherzod Otaquziyev",
+    res4Grade: "1410",
 
     // Contacts
     contactsBadge: "СВЯЗЬ С НАМИ",
-    contactsTitle: "Как нас найти",
+    contactsTitle: "Контакты и локация в Бекабаде <span class=\"text-gradient-orange\">Stanford</span>",
     contactsDesc: "Приглашаем вас на персональную консультацию и тестирование текущего уровня в учебном центре Stanford в Бекабаде.",
     contactAddressLabel: "Адрес учебного центра",
     contactAddressVal: "г. Бекабад, Ташкентская область, Узбекистан",
@@ -247,37 +221,6 @@ const translations = {
     centerSubtitle: "Educational Center",
     pageTitle: "STANFORD Educational Center in Bekabad | English, IELTS, Math Courses",
     pageDescription: "Leading educational center STANFORD in Bekabad. High-yield IELTS preparation, advanced English, Mathematics, Biology & Chemistry courses.",
-    navParents: "For parents",
-    progressTitle: "How the score grows",
-    progressDesc: "Alisher's Writing score month by month: a mock test every Saturday shows what already works and what needs more practice.",
-    progressAxisX: "month",
-    progressStart: "start",
-    progressGoal: "goal",
-    diaryTitle: "A diary for parents",
-    diaryDesc: "Answers to the questions parents ask most often.",
-    diaryColQ: "Question",
-    diaryColA: "Answer",
-    faq1Q: "How many students are in a group?",
-    faq1A: "No more than 6, so the teacher can check every student's work.",
-    faq2Q: "How often are the lessons?",
-    faq2A: "English and maths: 3 times a week, 90 minutes each. Biology and chemistry: 4 times a week.",
-    faq3Q: "Can my child study online?",
-    faq3A: "English and maths are offline or online. Biology and chemistry are offline only, in the lab.",
-    faq4Q: "How will I know how my child is doing?",
-    faq4A: "There is a mock test every Saturday, and we share the results with parents afterwards.",
-    faq5Q: "How much does it cost?",
-    faq5A: "The price depends on the course — call +998 (90) 840-20-40 to find out. The trial lesson is free.",
-    diarySign: "Parent's signature",
-    formSentLabel: "Sent",
-    mapLinkLabel: "Open in maps",
-    trialHours: "Daily 08:30–21:00",
-    trialStep3: "We draw up a study plan up to your exam",
-    trialStep2: "You join a real lesson with a group",
-    trialStep1: "We check your level with a short test and a conversation",
-    trialNote: "free",
-    trialTitle: "Trial lesson",
-    heroMargin: "groups of up to 6",
-    heroTitle: "IELTS, SAT and university entrance exam prep in Bekabad",
     navHome: "Home",
     navAbout: "About",
     navCourses: "Courses",
@@ -293,9 +236,9 @@ const translations = {
     // Hero
     heroBadge: "Admission for the new academic semester is now open",
     heroTitlePrefix: "Your journey to world-class universities begins at",
-    heroOffer: "English, maths, biology and chemistry for school students and university applicants. Groups of up to 6, so the teacher sees every student's work.",
+    heroOffer: "A premier academic preparatory center for university applicants and high school students. Advanced <span class=\"text-neutral-900 dark:text-white font-medium\">English (IELTS)</span>, fundamental <span class=\"text-neutral-900 dark:text-white font-medium\">Biology & Chemistry</span> for medical tracks, and specialized <span class=\"text-neutral-900 dark:text-white font-medium\">Mathematics</span>.",
     heroCtaPrimary: "Book a Free Trial Lesson",
-    heroCtaSecondary: "See courses",
+    heroCtaSecondary: "Explore Courses",
     heroStat1Label: "Admitted on full grants & scholarships",
     heroStat2Label: "Successful graduates of the center",
     heroStat3Label: "Average IELTS Band Score",
@@ -304,23 +247,19 @@ const translations = {
 
     // About
     aboutBadge: "ABOUT THE ACADEMY",
-    aboutTitle: "How lessons work",
-    aboutDesc: "We prepare students for a specific exam and track each student's progress: small groups, mock tests on Saturdays and regular feedback to parents.",
-    aboutFeature1Title: "Mini-groups up to 6 students",
-    aboutFeature1Desc: "Personalized progress tracking for every student, periodic diagnostic assessments, and detailed reporting to parents.",
-    aboutFeature2Title: "Proprietary methods & laboratories",
-    aboutFeature2Desc: "Hands-on biochemical lab practicums, systematic dissection of authentic IELTS items, and Olympiad-level problems.",
-    aboutMissionBadge: "Our Mission",
-    aboutMissionText: "To nurture critical thinking and elevate students into the top 1% percentile worldwide.",
-    aboutEnvBadge: "Learning Environment",
-    aboutEnvText: "Modern lecture theaters, dedicated coworking quiet rooms, and 24/7 access to Stanford's private digital library.",
-    aboutStatTeachers: "Certified Master Teachers",
-    aboutStatSupport: "Dedicated Curator Support",
-    aboutStatMock: "Official Mock Tests Every Saturday",
+    aboutTitle: "Learning center<br /><span class=\"text-gradient-orange\">in Bekabad</span>",
+    aboutDesc: "At Stanford, we help school students work through difficult topics and prepare for exams. We teach English, math, biology and chemistry.",
+    aboutMissionBadge: "In class",
+    aboutMissionText: "We explain a topic with examples, then work through exercises together.",
+    aboutEnvBadge: "Before the exam",
+    aboutEnvText: "We go over the exam format and give practice tests. After each test, we discuss mistakes and decide what to review.",
+    aboutStatTeachers: "Explanation",
+    aboutStatSupport: "Practice",
+    aboutStatMock: "Review",
 
     // Courses
     coursesBadge: "ACADEMIC PROGRAMS",
-    coursesTitle: "Courses",
+    coursesTitle: "Curricula Engineered for <span class=\"text-gradient-orange\">Maximum Scores</span>",
     coursesDesc: "Intensive proprietary syllabus calibrated to the demands of contemporary international admissions tests.",
     coursesCardBtn: "Enroll in Program",
     
@@ -328,50 +267,55 @@ const translations = {
     c1Track: "IELTS & General",
     c1Title: "English Language",
     c1Desc: "Comprehensive pathway from Beginner to Advanced (C1) plus a targeted sprint for IELTS 7.5–8.5+. Debate clubs with native speakers, academic writing workshops, and active listening drills.",
-    c1FormatLabel: "Format:",
-    c1FormatVal: "On-campus or Online (up to 6 students)",
     c1DurLabel: "Duration:",
     c1DurVal: "3 – 9 months (3x/week, 90 mins)",
-    c1ScoreLabel: "Mock Test:",
-    c1ScoreVal: "Complimentary every Saturday",
+    c1ScoreLabel: "Result:",
+    c1ScoreVal: "B2 or higher",
 
     // Course 2
-    c2TopChoice: "most popular",
+    c2TopChoice: "Top Applicant Choice",
     c2Track: "Pre-Med Track",
     c2Title: "Biology & Chemistry",
     c2Desc: "Specialized preparatory track for future physicians, biomedical researchers, and pharmacologists. Advanced anatomy, human genetics, organic chemistry, problem-solving clinics, and lab practicums.",
-    c2FormatLabel: "Format:",
-    c2FormatVal: "Laboratory practicum on campus",
     c2DurLabel: "Duration:",
     c2DurVal: "6 – 12 months (4x/week)",
-    c2ScoreLabel: "Outcome:",
-    c2ScoreVal: "94% state scholarship admission",
+    c2ScoreLabel: "Result:",
+    c2ScoreVal: "B or higher",
 
     // Course 3
     c3Track: "SAT & Entrance",
     c3Title: "Mathematics",
     c3Desc: "Advanced high-tier mathematics: algebraic parameters, stereometry, combinatorics, probability theory, SAT Math prep, and entrance examinations for competitive STEM faculties (NU, HSE, MIPT).",
-    c3FormatLabel: "Format:",
-    c3FormatVal: "On-campus or Online intensive",
     c3DurLabel: "Duration:",
     c3DurVal: "4 – 8 months (3x/week, 90 mins)",
     c3ScoreLabel: "Average Score:",
-    c3ScoreVal: "SAT Math 760+ / Top 1%",
+    c3ScoreVal: "SAT 1200+",
+
+    // History
+    c4Track: "Humanities",
+    c4Title: "History",
+    c4Desc: "We explore key events, their causes and consequences. We use maps and timelines to understand when and where events took place.",
+    c4DurLabel: "Duration:",
+    c4DurVal: "2–4 months",
+    c4ScoreLabel: "Result:",
+    c4ScoreVal: "Certificate grade B or higher",
+    coursePrev: "Previous course",
+    courseNext: "Next course",
+
 
 
     // Teachers
     teachersBadge: "EXPERT FACULTY",
-    teachersTitle: "Teachers",
-    teachersDesc: "Instructors with international CELTA, DELTA, and PhD credentials, personal scores of IELTS 8.5 and SAT Math 800.",
+    teachersTitle: "Stanford <span class=\"text-gradient-orange\">Faculty Mentors</span>",
     teachersCountInfo: "Showing {shown} of {total} faculty members",
     teachersBtnLoadMore: "Show more",
     teachersCertHeader: "Credentials & Honors",
-    teachersCertHint: "tap to view",
+    teachersCertHint: "click for details",
     teachersCardBtn: "Book Lesson with Instructor",
 
     // Alumni
     alumniBadge: "SUCCESS STORIES",
-    alumniTitle: "Alumni",
+    alumniTitle: "Pride of the Academy: <span class=\"text-gradient-orange\">Our Alumni</span>",
     alumniDesc: "Actual students admitted on major grants to top-tier international universities with outstanding scorecards.",
     alumniGrantLabel: "Grant",
 
@@ -400,21 +344,25 @@ const translations = {
     a4Grant: "Tuition Exemption",
 
     // Work Results / Proofs
-    resultsBadge: "Official Verifications",
+    resultsBadge: "Graduates",
     resultsTitle: "Exam results",
-    resultsDesc: "Click on any document to inspect the authenticated evaluation report",
-    res1Title: "IELTS Academic: 8.5",
-    res1Sub: "Official Test Report Form (TRF)",
-    res2Title: "SAT Math: 800/800",
-    res2Sub: "College Board Official Scorecard",
-    res3Title: "Olympiad 1st Degree Diploma",
-    res3Sub: "Biology & Biochemistry",
-    res4Title: "NUET Math: 100/100",
-    res4Sub: "Nazarbayev University Entrance Test",
+    resultsDesc: "Select a card to view the result",
+    res1Title: "Mathematics",
+    res1Sub: "Abdumalikov Sardor",
+    res1Grade: "A",
+    res2Title: "History",
+    res2Sub: "Qobuljonov Soxibjon",
+    res2Grade: "A",
+    res3Title: "Chemistry",
+    res3Sub: "Xudoynazarova Barno",
+    res3Grade: "A",
+    res4Title: "SAT",
+    res4Sub: "Sherzod Otaquziyev",
+    res4Grade: "1410",
 
     // Contacts
     contactsBadge: "CONNECT WITH US",
-    contactsTitle: "How to find us",
+    contactsTitle: "Bekabad Center <span class=\"text-gradient-orange\">Location</span>",
     contactsDesc: "We invite you for an academic consultation and diagnostic placement evaluation at Stanford Center in Bekabad.",
     contactAddressLabel: "Campus Address",
     contactAddressVal: "Bekabad city, Tashkent Region, Uzbekistan",
@@ -485,37 +433,6 @@ const translations = {
     centerSubtitle: "O'quv markazi",
     pageTitle: "STANFORD o'quv markazi Bekobod | Ingliz tili, IELTS, matematika va DTM kurslari",
     pageDescription: "Bekoboddagi yetakchi STANFORD o'quv markazi. Ingliz tili, IELTS, tibbiyot uchun biologiya-kimyo va oliy o'quv yurtlariga kirish uchun matematika kurslari.",
-    navParents: "Ota-onalarga",
-    progressTitle: "Ball qanday o'sadi",
-    progressDesc: "Alisherning Writing bo'yicha bahosi oyma-oy: har shanba sinov testi nima chiqayotganini va nimani kuchaytirish kerakligini ko'rsatadi.",
-    progressAxisX: "oy",
-    progressStart: "boshlanish",
-    progressGoal: "maqsad",
-    diaryTitle: "Ota-onalar uchun kundalik",
-    diaryDesc: "Ota-onalar eng ko'p beradigan savollarga javoblar.",
-    diaryColQ: "Savol",
-    diaryColA: "Javob",
-    faq1Q: "Guruhda nechta o'quvchi bor?",
-    faq1A: "6 kishidan ko'p emas, shunda ustoz har bir o'quvchining ishini tekshira oladi.",
-    faq2Q: "Darslar qanchalik tez-tez o'tadi?",
-    faq2A: "Ingliz tili va matematika — haftasiga 3 marta 90 daqiqadan, biologiya va kimyo — haftasiga 4 marta.",
-    faq3Q: "Onlayn o'qish mumkinmi?",
-    faq3A: "Ingliz tili va matematika — oflayn yoki onlayn. Biologiya va kimyo — faqat oflayn, laboratoriyada.",
-    faq4Q: "Farzandimning natijalarini qanday bilaman?",
-    faq4A: "Har shanba sinov testi o'tkaziladi, shundan so'ng natijalarni ota-onalarga aytamiz.",
-    faq5Q: "O'qish qancha turadi?",
-    faq5A: "Narx kursga bog'liq — +998 (90) 840-20-40 raqamiga qo'ng'iroq qilib bilib oling. Sinov darsi bepul.",
-    diarySign: "Ota-ona imzosi",
-    formSentLabel: "Yuborildi",
-    mapLinkLabel: "Xaritada ochish",
-    trialHours: "Har kuni 08:30–21:00",
-    trialStep3: "Imtihongacha tayyorgarlik rejasini tuzamiz",
-    trialStep2: "Guruhda haqiqiy darsda qatnashasiz",
-    trialStep1: "Qisqa test va suhbat orqali darajangizni aniqlaymiz",
-    trialNote: "bepul",
-    trialTitle: "Sinov darsi",
-    heroMargin: "guruhda 6 kishigacha",
-    heroTitle: "Bekobodda IELTS, SAT va kirish imtihonlariga tayyorgarlik",
     navHome: "Bosh sahifa",
     navAbout: "Biz haqimizda",
     navCourses: "Kurslar",
@@ -531,9 +448,9 @@ const translations = {
     // Hero
     heroBadge: "Yangi akademik semestr uchun qabul ochiq",
     heroTitlePrefix: "Jahonning nufuzli oliygohlariga yo'lingiz",
-    heroOffer: "Maktab o'quvchilari va abituriyentlar uchun ingliz tili, matematika, biologiya va kimyo. Guruhlarda 6 kishigacha, shuning uchun ustoz har bir o'quvchining ishini ko'radi.",
+    heroOffer: "Abituriyentlar va maktab o'quvchilari uchun premium o'quv markazi. Chuqurlashtirilgan <span class=\"text-neutral-900 dark:text-white font-medium\">ingliz tili (IELTS)</span>, tibbiyot oliygohlari uchun fundamental <span class=\"text-neutral-900 dark:text-white font-medium\">biologiya va kimyo</span>, hamda ixtisoslashtirilgan <span class=\"text-neutral-900 dark:text-white font-medium\">matematika</span>.",
     heroCtaPrimary: "Bepul sinov darsiga yozilish",
-    heroCtaSecondary: "Kurslarni ko'rish",
+    heroCtaSecondary: "Kurslar bilan tanishish",
     heroStat1Label: "Davlat granti va budjetga kirish",
     heroStat2Label: "Muvaffaqiyatli bitiruvchilar soni",
     heroStat3Label: "O'rtacha IELTS natijasi",
@@ -542,23 +459,19 @@ const translations = {
 
     // About
     aboutBadge: "O'QUV MARKAZI HAQIDA",
-    aboutTitle: "Darslar qanday o'tadi",
-    aboutDesc: "Biz aniq imtihonga tayyorlaymiz va har bir o'quvchining natijasini kuzatamiz: kichik guruhlar, shanba kunlari sinov testlari va ota-onalarga muntazam hisobot.",
-    aboutFeature1Title: "6 nafargacha mini-guruhlar",
-    aboutFeature1Desc: "Har bir o'quvchining shaxsiy rivojlanish monitoringi, haftalik bilim nazorati va ota-onalar bilan muntazam hisobot.",
-    aboutFeature2Title: "Mualliflik metodikasi va laboratoriyalar",
-    aboutFeature2Desc: "Kimyo va biologiyadan amaliy tajribalar, real IELTS topshiriqlari hamda olimpiada masalalari chuqur tahlili.",
-    aboutMissionBadge: "Bizning missiyamiz",
-    aboutMissionText: "Tanqidiy fikrlashni shakllantirish va abituriyentlarni global reytingning eng kuchli 1% safiga olib chiqish.",
-    aboutEnvBadge: "Ta'lim muhiti",
-    aboutEnvText: "Zamonaviy lektoriyalar, mustaqil ta'lim uchun kovorking maydoni va Stanfordning yopiq raqamli kutubxonasiga 24/7 kirish.",
-    aboutStatTeachers: "Sertifikatlangan ustozlar",
-    aboutStatSupport: "Kuratorlik yordami",
-    aboutStatMock: "Har shanba sinov imtihonlari",
+    aboutTitle: "Bekoboddagi<br /><span class=\"text-gradient-orange\">o‘quv markazi</span>",
+    aboutDesc: "Stanford markazida o‘quvchilarga murakkab mavzularni tushunishga va imtihonlarga tayyorlanishga yordam beramiz. Bizda ingliz tili, matematika, biologiya va kimyo fanlarini o‘rganish mumkin.",
+    aboutMissionBadge: "Darsda",
+    aboutMissionText: "Mavzuni misollar orqali tushuntiramiz, so‘ng topshiriqlarni birga bajaramiz.",
+    aboutEnvBadge: "Imtihon oldidan",
+    aboutEnvText: "Imtihon tartibini tushuntiramiz va sinov testlarini o‘tkazamiz. Testdan so‘ng xatolarni tahlil qilib, qaysi mavzularni takrorlash kerakligini aniqlaymiz.",
+    aboutStatTeachers: "Mavzu izohi",
+    aboutStatSupport: "Mashqlar",
+    aboutStatMock: "Xatolar tahlili",
 
     // Courses
     coursesBadge: "O'QUV DASTURLARI",
-    coursesTitle: "Kurslar",
+    coursesTitle: "Maksimal ballarga erishish uchun <span class=\"text-gradient-orange\">kurslar</span>",
     coursesDesc: "Zamonaviy xalqaro va kirish imtihonlari talablariga to'liq moslashtirilgan intensiv mualliflik dasturlari.",
     coursesCardBtn: "Kursga yozilish",
     
@@ -566,50 +479,55 @@ const translations = {
     c1Track: "IELTS & General",
     c1Title: "Ingliz tili",
     c1Desc: "Beginner darajasidan Advanced (C1) darajagacha kompleks tayyorgarlik va IELTS 7.5+ topshirishga yo'naltirilgan intensiv. Chet ellik ustozlar bilan Speaking Club, Academic Writing va Listening mashg'ulotlari.",
-    c1FormatLabel: "Format:",
-    c1FormatVal: "Oflayn yoki Onlayn (6 kishigacha)",
     c1DurLabel: "Davomiyligi:",
     c1DurVal: "3 – 9 oy (haftasiga 3 marta 90 daq)",
-    c1ScoreLabel: "Mock Test:",
-    c1ScoreVal: "Har shanba mutlaqo bepul",
+    c1ScoreLabel: "Natija:",
+    c1ScoreVal: "B2 va undan yuqori",
 
     // Course 2
-    c2TopChoice: "eng ko'p tanlanadi",
+    c2TopChoice: "Abituriyentlar tanlovi",
     c2Track: "Tibbiyot yo'nalishi",
     c2Title: "Biologiya va Kimyo",
     c2Desc: "Bo'lajak shifokorlar, bioximiklar va farmatsevtlar uchun maxsus tayyorgarlik dasturi. Anatomiya, genetika, organik kimyo, murakkab hisob-kitob masalalari va laboratoriya mashg'ulotlari.",
-    c2FormatLabel: "Format:",
-    c2FormatVal: "Laboratoriyada oflayn amaliyot",
     c2DurLabel: "Davomiyligi:",
     c2DurVal: "6 – 12 oy (haftasiga 4 marta)",
     c2ScoreLabel: "Natija:",
-    c2ScoreVal: "94% davlat granti asosida qabul",
+    c2ScoreVal: "B va undan yuqori",
 
     // Course 3
     c3Track: "SAT & Kirish imtihonlari",
     c3Title: "Matematika",
     c3Desc: "Eng yuqori darajadagi profilli matematika: parametrlar, stereometriya, kombinatorika, ehtimollar nazariyasi, SAT Math hamda texnika oliygohlariga (NU, O'zMU, MIPT, HSE) kirish imtihonlariga tayyorlov.",
-    c3FormatLabel: "Format:",
-    c3FormatVal: "Oflayn yoki Onlayn intensiv",
     c3DurLabel: "Davomiyligi:",
     c3DurVal: "4 – 8 oy (haftasiga 3 marta 90 daq)",
     c3ScoreLabel: "O'rtacha ball:",
-    c3ScoreVal: "SAT Math 760+ / DTM 100%",
+    c3ScoreVal: "SAT 1200+",
+
+    // History
+    c4Track: "Gumanitar fanlar",
+    c4Title: "Tarix",
+    c4Desc: "Muhim tarixiy voqealar, ularning sabablari va oqibatlarini o‘rganamiz. Xaritalar bilan ishlaymiz va voqealarni vaqt tartibida joylashtiramiz.",
+    c4DurLabel: "Davomiyligi:",
+    c4DurVal: "2–4 oy",
+    c4ScoreLabel: "Natija:",
+    c4ScoreVal: "B yoki undan yuqori darajadagi sertifikat",
+    coursePrev: "Oldingi kurs",
+    courseNext: "Keyingi kurs",
+
 
 
     // Teachers
     teachersBadge: "EKSPERT O'QITUVCHILAR",
-    teachersTitle: "Ustozlar",
-    teachersDesc: "Xalqaro CELTA, PhD darajalariga ega, shaxsiy ko'rsatkichlari IELTS 8.5 va SAT Math 800 bo'lgan tajribali ustozlar.",
+    teachersTitle: "Stanford <span class=\"text-gradient-orange\">ustozlari</span>",
     teachersCountInfo: "{total} ustozdan {shown} tasi ko'rsatilmoqda",
     teachersBtnLoadMore: "Ko'proq ko'rsatish",
     teachersCertHeader: "Sertifikatlar va yutuqlar",
-    teachersCertHint: "ko'rish uchun bosing",
+    teachersCertHint: "batafsil ma'lumot",
     teachersCardBtn: "Ustozga darsga yozilish",
 
     // Alumni
     alumniBadge: "MUVAFFAQIYAT HIKOYALARI",
-    alumniTitle: "Bitiruvchilar",
+    alumniTitle: "Markazimiz faxri: <span class=\"text-gradient-orange\">bitiruvchilarimiz</span>",
     alumniDesc: "Dunyoning yetakchi universitetlariga grant asosida qabul qilingan va eng yuqori ball to'plagan haqiqiy talabalar.",
     alumniGrantLabel: "Grant",
 
@@ -638,21 +556,25 @@ const translations = {
     a4Grant: "Budjet asosida qabul",
 
     // Work Results / Proofs
-    resultsBadge: "Rasmiy tasdiqlar",
+    resultsBadge: "Bitiruvchilar",
     resultsTitle: "Imtihon natijalari",
-    resultsDesc: "Batafsil hisobotni ko'rish uchun sertifikat ustiga bosing",
-    res1Title: "IELTS Academic: 8.5",
-    res1Sub: "Rasmiy TRF sertifikati",
-    res2Title: "SAT Math: 800/800",
-    res2Sub: "College Board rasmiy hisoboti",
-    res3Title: "I darajali olimpiada diplomi",
-    res3Sub: "Biologiya va kimyo",
-    res4Title: "NUET Math: 100/100",
-    res4Sub: "NU kirish imtihoni natijasi",
+    resultsDesc: "Natijani ko‘rish uchun kartani bosing",
+    res1Title: "Matematika",
+    res1Sub: "Abdumalikov Sardor",
+    res1Grade: "A",
+    res2Title: "Tarix",
+    res2Sub: "Qobuljonov Soxibjon",
+    res2Grade: "A",
+    res3Title: "Kimyo",
+    res3Sub: "Xudoynazarova Barno",
+    res3Grade: "A",
+    res4Title: "SAT",
+    res4Sub: "Sherzod Otaquziyev",
+    res4Grade: "1410",
 
     // Contacts
     contactsBadge: "BIZ BILAN ALOQA",
-    contactsTitle: "Bizni qanday topish mumkin",
+    contactsTitle: "Bekoboddagi manzil va <span class=\"text-gradient-orange\">aloqa</span>",
     contactsDesc: "Sizni Bekoboddagi Stanford o'quv markazimizda shaxsiy konsultatsiya va bilim darajasini aniqlash testiga taklif qilamiz.",
     contactAddressLabel: "O'quv markazi manzili",
     contactAddressVal: "Bekobod shahri, Toshkent viloyati, O'zbekiston",
@@ -721,390 +643,175 @@ const translations = {
 
 // Teacher data across 3 languages
 const multilingualTeachers = {
-  ru: [
+  "ru": [
     {
-      id: 1,
-      name: "Александр Громов",
-      subject: "Английский язык",
-      experience: "Опыт 9 лет",
-      badgeText: "Английский язык • Опыт 9 лет",
-      photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-      bio: "Старший методист направления English. Подготовил более 280 студентов к сдаче IELTS на 7.5+. Регулярно проходит международные стажировки в Великобритании.",
-      certificates: [
-        { name: "IELTS Academic 8.5 (L:9.0, R:9.0)", issuer: "British Council", year: "2023", badge: "IELTS 8.5" },
-        { name: "Cambridge CELTA (Grade A)", issuer: "Cambridge Assessment English", year: "2021", badge: "CELTA Pass A" },
-        { name: "Delta Module 1 Certification", issuer: "Cambridge English", year: "2022", badge: "DELTA" }
-      ]
+      "id": 1,
+      "name": "Sulaymonov Bobur",
+      "subject": "Математика и SAT",
+      "course": "math",
+      "experience": "10+ лет опыта",
+      "badgeText": "Математика и SAT • 10+ лет опыта",
+      "initials": "SB",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 2,
-      name: "Д-р Елена Миронова",
-      subject: "Биология и Анатомия",
-      experience: "Опыт 12 лет",
-      badgeText: "Биология • Опыт 12 лет",
-      photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-      bio: "Кандидат биологических наук, доцент. Эксперт по подготовке абитуриентов в медицинские университеты и к республиканским олимпиадам.",
-      certificates: [
-        { name: "Диплом Кандидата Биологических Наук", issuer: "ВАК / АН", year: "2018", badge: "PhD Biology" },
-        { name: "Член жюри Республиканской олимпиады", issuer: "Министерство образования", year: "2021-2025", badge: "Эксперт олимпиад" },
-        { name: "Методика преподавания биомедицины", issuer: "Сеченовский Университет", year: "2023", badge: "Med Track" }
-      ]
+      "id": 2,
+      "name": "Tursunmurodova Saida",
+      "subject": "Английский язык",
+      "course": "english",
+      "experience": "5+ лет опыта",
+      "badgeText": "Английский язык • 5+ лет опыта",
+      "initials": "TS",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 3,
-      name: "Михаил Савельев",
-      subject: "Высшая Математика",
-      experience: "Опыт 8 лет",
-      badgeText: "Математика • Опыт 8 лет",
-      photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-      bio: "Выпускник механико-математического факультета, автор методики решения олимпиадных и вступительных задач. 42 ученика сдали SAT Math на 800 баллов.",
-      certificates: [
-        { name: "SAT Mathematics Subject: 800/800", issuer: "College Board USA", year: "2022", badge: "SAT Math 800" },
-        { name: "Призер Международной олимпиады (IZhO)", issuer: "IZhO Committee", year: "2019", badge: "IZhO Winner" },
-        { name: "Эксперт вступительных тестирований", issuer: "Центр Тестирования", year: "2024", badge: "Эксперт NUET/ЕНТ" }
-      ]
+      "id": 3,
+      "name": "To’lkunov Bobur",
+      "subject": "История",
+      "course": "history",
+      "experience": "2+ года опыта",
+      "badgeText": "История • 2+ года опыта",
+      "initials": "TB",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 4,
-      name: "София Андерсон",
-      subject: "Химия и Биохимия",
-      experience: "Опыт 7 лет",
-      badgeText: "Химия • Опыт 7 лет",
-      photo: "https://images.unsplash.com/photo-1580894732454-defbe4fe8a04?auto=format&fit=crop&w=600&q=80",
-      bio: "Магистр биоорганической химии. Автор интенсивного курса 'Химия с нуля до 95+ баллов за 6 месяцев'. 93% учеников поступают на бюджетные отделения.",
-      certificates: [
-        { name: "Диплом магистра химии с отличием", issuer: "КазНУ / МГУ", year: "2020", badge: "MSc Chemistry" },
-        { name: "Сертификат тренера по химии", issuer: "Менделеевская олимпиада", year: "2023", badge: "Mendeleev Trainer" },
-        { name: "Advanced Biochemistry Pedagogy", issuer: "Coursera / Johns Hopkins", year: "2022", badge: "BioChem Cert" }
-      ]
+      "id": 4,
+      "name": "Turobov Jo’shqin",
+      "subject": "Химия",
+      "course": "biochem",
+      "experience": "15+ лет опыта",
+      "badgeText": "Химия • 15+ лет опыта",
+      "initials": "TJ",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 5,
-      name: "Данияр Каримов",
-      subject: "Английский & Academic Writing",
-      experience: "Опыт 6 лет",
-      badgeText: "Английский язык • Опыт 6 лет",
-      photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
-      bio: "Специалист по академическому письму и подготовке к зарубежным университетам (Лига Плюща, Russell Group). Степень Master of Science (Edinburgh).",
-      certificates: [
-        { name: "IELTS Academic 8.5 (Writing: 8.5)", issuer: "IDP Education", year: "2023", badge: "IELTS 8.5" },
-        { name: "Master of Science in Education", issuer: "University of Edinburgh", year: "2021", badge: "Edinburgh MSc" },
-        { name: "TESOL 150-hour Advanced Certificate", issuer: "World TESOL Academy", year: "2020", badge: "TESOL 150h" }
-      ]
-    },
-    {
-      id: 6,
-      name: "Анна Белова",
-      subject: "Профильная Математика",
-      experience: "Опыт 10 лет",
-      badgeText: "Математика • Опыт 10 лет",
-      photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
-      bio: "Ведущий преподаватель вступительных программ. Специализируется на геометрии, стереометрии и параметрических уравнениях повышенной сложности.",
-      certificates: [
-        { name: "Почетный педагог естественных наук", issuer: "Ассоциация педагогов", year: "2023", badge: "Top Educator" },
-        { name: "Сертификация 'Сложные задачи стереометрии'", issuer: "Институт Развития Образования", year: "2022", badge: "Math Geometry" },
-        { name: "Подготовка победителей олимпиад", issuer: "Городской отдел образования", year: "2024", badge: "Olympiad Coach" }
-      ]
-    },
-    {
-      id: 7,
-      name: "Роберт Чен",
-      subject: "Разговорный Английский (Native)",
-      experience: "Опыт 8 лет",
-      badgeText: "Английский язык • Опыт 8 лет",
-      photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
-      bio: "Преподаватель из Ванкувера (Канада). Ведет разговорные клубы, готовит к академическим собеседованиям и визовым интервью посольств.",
-      certificates: [
-        { name: "Cambridge CELTA Pass A", issuer: "University of Cambridge", year: "2019", badge: "CELTA (Pass A)" },
-        { name: "BA in Communication & Linguistics", issuer: "University of British Columbia", year: "2017", badge: "UBC Degree" },
-        { name: "Interview Preparation Specialist", issuer: "Global Education Network", year: "2023", badge: "Interview Coach" }
-      ]
-    },
-    {
-      id: 8,
-      name: "Татьяна Волкова",
-      subject: "Генетика и Биология",
-      experience: "Опыт 11 лет",
-      badgeText: "Биология • Опыт 11 лет",
-      photo: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=600&q=80",
-      bio: "Преподаватель молекулярной биологии и генетики. Помогла поступить более 150 ученикам в ведущие медицинские вузы СНГ и Европы.",
-      certificates: [
-        { name: "Магистр молекулярной биологии", issuer: "Национальный Университет", year: "2017", badge: "MSc Genetics" },
-        { name: "Эксперт олимпиадных тестов по биохимии", issuer: "Научный комитет", year: "2022", badge: "Genetics Expert" },
-        { name: "Автор пособия 'Сборник задач по генетике'", issuer: "Издательство Stanford", year: "2024", badge: "Author 2024" }
-      ]
-    },
-    {
-      id: 9,
-      name: "Артем Романов",
-      subject: "Олимпиадная Математика & SAT",
-      experience: "Опыт 6 лет",
-      badgeText: "Математика • Опыт 6 лет",
-      photo: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80",
-      bio: "Специалист по дискретной математике, алгоритмам и олимпиадной логике. Готовит к поступлению на факультеты Computer Science и Data Science.",
-      certificates: [
-        { name: "Диплом бакалавра прикладной математики МФТИ", issuer: "МФТИ", year: "2020", badge: "MIPT Math" },
-        { name: "SAT Subject Test Math Level 2: 800/800", issuer: "College Board", year: "2021", badge: "SAT Math 800" },
-        { name: "Финалист Всероссийской олимпиады по математике", issuer: "Оргкомитет ВКОШП", year: "2023", badge: "Olympiad Finalist" }
-      ]
+      "id": 5,
+      "name": "Temirova Abera",
+      "subject": "Биология",
+      "course": "biochem",
+      "experience": "8+ лет опыта",
+      "badgeText": "Биология • 8+ лет опыта",
+      "initials": "TA",
+      "photo": "",
+      "certificates": []
     }
   ],
-
-  en: [
+  "en": [
     {
-      id: 1,
-      name: "Alexander Gromov",
-      subject: "English & IELTS Expert",
-      experience: "9 Years Experience",
-      badgeText: "English • 9 Yrs Experience",
-      photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-      bio: "Senior Academic Coordinator for English. Mentored over 280 students to IELTS 7.5+. Regularly completes advanced pedagogical training in the UK.",
-      certificates: [
-        { name: "IELTS Academic 8.5 (L:9.0, R:9.0)", issuer: "British Council", year: "2023", badge: "IELTS 8.5" },
-        { name: "Cambridge CELTA (Grade A)", issuer: "Cambridge Assessment English", year: "2021", badge: "CELTA Pass A" },
-        { name: "Delta Module 1 Certification", issuer: "Cambridge English", year: "2022", badge: "DELTA" }
-      ]
+      "id": 1,
+      "name": "Sulaymonov Bobur",
+      "subject": "Mathematics & SAT",
+      "course": "math",
+      "experience": "10+ years of experience",
+      "badgeText": "Mathematics & SAT • 10+ years of experience",
+      "initials": "SB",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 2,
-      name: "Dr. Elena Mironova",
-      subject: "Biology & Human Anatomy",
-      experience: "12 Years Experience",
-      badgeText: "Biology • 12 Yrs Experience",
-      photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-      bio: "PhD in Biological Sciences, Associate Professor. Foremost expert in prepping candidates for top medical colleges and national academic olympiads.",
-      certificates: [
-        { name: "Candidate of Biological Sciences Diploma (PhD)", issuer: "National Science Committee", year: "2018", badge: "PhD Biology" },
-        { name: "National Biology Olympiad Jury Member", issuer: "Ministry of Education", year: "2021-2025", badge: "Olympiad Judge" },
-        { name: "Biomedical Pedagogy Advanced Specialist", issuer: "Sechenov Medical University", year: "2023", badge: "Med Track" }
-      ]
+      "id": 2,
+      "name": "Tursunmurodova Saida",
+      "subject": "English",
+      "course": "english",
+      "experience": "5+ years of experience",
+      "badgeText": "English • 5+ years of experience",
+      "initials": "TS",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 3,
-      name: "Mikhail Savelyev",
-      subject: "Advanced Mathematics & SAT",
-      experience: "8 Years Experience",
-      badgeText: "Mathematics • 8 Yrs Experience",
-      photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-      bio: "Faculty of Mechanics & Mathematics honors alumnus. Author of rapid-breakdown method for entrance problems; 42 students attained perfect 800 SAT Math scores.",
-      certificates: [
-        { name: "SAT Mathematics Subject: 800/800", issuer: "College Board USA", year: "2022", badge: "SAT Math 800" },
-        { name: "International Zhautykov Olympiad Laureate", issuer: "IZhO Committee", year: "2019", badge: "IZhO Winner" },
-        { name: "University Entrance Testing Senior Evaluator", issuer: "Testing Center", year: "2024", badge: "NUET / SAT Expert" }
-      ]
+      "id": 3,
+      "name": "To’lkunov Bobur",
+      "subject": "History",
+      "course": "history",
+      "experience": "2+ years of experience",
+      "badgeText": "History • 2+ years of experience",
+      "initials": "TB",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 4,
-      name: "Sofia Anderson",
-      subject: "Chemistry & Biochemistry",
-      experience: "7 Years Experience",
-      badgeText: "Chemistry • 7 Yrs Experience",
-      photo: "https://images.unsplash.com/photo-1580894732454-defbe4fe8a04?auto=format&fit=crop&w=600&q=80",
-      bio: "MSc in Bio-organic Chemistry. Creator of intensive 'Chemistry from Fundamentals to 95+ in 6 Months'. 93% of graduates enter state-funded degree seats.",
-      certificates: [
-        { name: "Master of Science in Chemistry with Distinction", issuer: "KazNU / MSU", year: "2020", badge: "MSc Chemistry" },
-        { name: "Certified International Chemistry Olympiad Coach", issuer: "Mendeleev Olympiad", year: "2023", badge: "Mendeleev Trainer" },
-        { name: "Advanced Biochemistry Pedagogy", issuer: "Coursera / Johns Hopkins", year: "2022", badge: "BioChem Cert" }
-      ]
+      "id": 4,
+      "name": "Turobov Jo’shqin",
+      "subject": "Chemistry",
+      "course": "biochem",
+      "experience": "15+ years of experience",
+      "badgeText": "Chemistry • 15+ years of experience",
+      "initials": "TJ",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 5,
-      name: "Daniyar Karimov",
-      subject: "English & Academic Writing",
-      experience: "6 Years Experience",
-      badgeText: "English • 6 Yrs Experience",
-      photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
-      bio: "Specialist in Academic Writing and application essays for Ivy League and Russell Group universities. Holds an MSc in Education from University of Edinburgh.",
-      certificates: [
-        { name: "IELTS Academic 8.5 (Writing: 8.5)", issuer: "IDP Education", year: "2023", badge: "IELTS 8.5" },
-        { name: "Master of Science in Education", issuer: "University of Edinburgh", year: "2021", badge: "Edinburgh MSc" },
-        { name: "TESOL 150-hour Advanced Certificate", issuer: "World TESOL Academy", year: "2020", badge: "TESOL 150h" }
-      ]
-    },
-    {
-      id: 6,
-      name: "Anna Belova",
-      subject: "Specialized Mathematics",
-      experience: "10 Years Experience",
-      badgeText: "Mathematics • 10 Yrs Experience",
-      photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
-      bio: "Lead educator for university admissions. Focuses on spatial geometry, analytical trigonometry, and high-difficulty algebraic parameter systems.",
-      certificates: [
-        { name: "Distinguished Educator of Exact Sciences", issuer: "Pedagogical Association", year: "2023", badge: "Top Educator" },
-        { name: "Advanced Solid Geometry Problems Certification", issuer: "Institute of Education", year: "2022", badge: "Math Geometry" },
-        { name: "City & National Olympiad Coach Award", issuer: "Department of Education", year: "2024", badge: "Olympiad Coach" }
-      ]
-    },
-    {
-      id: 7,
-      name: "Robert Chen",
-      subject: "Conversational English (Native)",
-      experience: "8 Years Experience",
-      badgeText: "English • 8 Yrs Experience",
-      photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
-      bio: "Native speaker from Vancouver, Canada. Directs intensive speaking clubs, academic interview simulations, and visa counseling protocols.",
-      certificates: [
-        { name: "Cambridge CELTA Pass A", issuer: "University of Cambridge", year: "2019", badge: "CELTA (Pass A)" },
-        { name: "BA in Communication & Linguistics", issuer: "University of British Columbia", year: "2017", badge: "UBC Degree" },
-        { name: "Global Interview Preparation Specialist", issuer: "Global Education Network", year: "2023", badge: "Interview Coach" }
-      ]
-    },
-    {
-      id: 8,
-      name: "Tatyana Volkova",
-      subject: "Genetics & Cellular Biology",
-      experience: "11 Years Experience",
-      badgeText: "Biology • 11 Yrs Experience",
-      photo: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=600&q=80",
-      bio: "Molecular biology and genetics faculty mentor. Has guided over 150 students into premier medical and pharmacological academies in Europe and the CIS.",
-      certificates: [
-        { name: "Master of Science in Molecular Biology", issuer: "National University", year: "2017", badge: "MSc Genetics" },
-        { name: "Biochemistry Olympiad Expert Committee", issuer: "Scientific Board", year: "2022", badge: "Genetics Expert" },
-        { name: "Author of 'Advanced Genetics Problem Collection'", issuer: "Stanford Academic Press", year: "2024", badge: "Author 2024" }
-      ]
-    },
-    {
-      id: 9,
-      name: "Artem Romanov",
-      subject: "Olympiad Math & Computer Science",
-      experience: "6 Years Experience",
-      badgeText: "Mathematics • 6 Yrs Experience",
-      photo: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80",
-      bio: "Discrete math and algorithm logic coach. Trains candidates entering top CS and AI programs at MIPT, HSE, and international engineering schools.",
-      certificates: [
-        { name: "Bachelor in Applied Mathematics & Physics", issuer: "MIPT", year: "2020", badge: "MIPT Math" },
-        { name: "SAT Subject Test Math Level 2: 800/800", issuer: "College Board", year: "2021", badge: "SAT Math 800" },
-        { name: "All-Russian Team Olympiad Finalist", issuer: "VKOSH Committee", year: "2023", badge: "Olympiad Finalist" }
-      ]
+      "id": 5,
+      "name": "Temirova Abera",
+      "subject": "Biology",
+      "course": "biochem",
+      "experience": "8+ years of experience",
+      "badgeText": "Biology • 8+ years of experience",
+      "initials": "TA",
+      "photo": "",
+      "certificates": []
     }
   ],
-
-  uz: [
+  "uz": [
     {
-      id: 1,
-      name: "Aleksandr Gromov",
-      subject: "Ingliz tili & IELTS",
-      experience: "9 yillik tajriba",
-      badgeText: "Ingliz tili • 9 yillik tajriba",
-      photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-      bio: "English yo'nalishi bo'yicha bosh metodist. 280 dan ortiq talabani IELTS 7.5+ ga tayyorlagan. Buyuk Britaniyada xalqaro malaka oshirgan.",
-      certificates: [
-        { name: "IELTS Academic 8.5 (L:9.0, R:9.0)", issuer: "British Council", year: "2023", badge: "IELTS 8.5" },
-        { name: "Cambridge CELTA (Grade A)", issuer: "Cambridge Assessment English", year: "2021", badge: "CELTA Pass A" },
-        { name: "Delta Module 1 Certification", issuer: "Cambridge English", year: "2022", badge: "DELTA" }
-      ]
+      "id": 1,
+      "name": "Sulaymonov Bobur",
+      "subject": "Matematika va SAT",
+      "course": "math",
+      "experience": "10+ yillik tajriba",
+      "badgeText": "Matematika va SAT • 10+ yillik tajriba",
+      "initials": "SB",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 2,
-      name: "D-r Elena Mironova",
-      subject: "Biologiya & Anatomiya",
-      experience: "12 yillik tajriba",
-      badgeText: "Biologiya • 12 yillik tajriba",
-      photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-      bio: "Biologiya fanlari nomzodi (PhD), dotsent. Abituriyentlarni tibbiyot universitetlari hamda respublika olimpiadalariga tayyorlash bo'yicha yetakchi ekspert.",
-      certificates: [
-        { name: "Biologiya fanlari nomzodi diplomi (PhD)", issuer: "OAK / Fanlar Akademiyasi", year: "2018", badge: "PhD Biology" },
-        { name: "Respublika olimpiadasi hakamlar hay'ati a'zosi", issuer: "Ta'lim vazirligi", year: "2021-2025", badge: "Olimpiada hakam" },
-        { name: "Biotibbiyot o'qitish metodikasi", issuer: "Sechenov universiteti", year: "2023", badge: "Med Track" }
-      ]
+      "id": 2,
+      "name": "Tursunmurodova Saida",
+      "subject": "Ingliz tili",
+      "course": "english",
+      "experience": "5+ yillik tajriba",
+      "badgeText": "Ingliz tili • 5+ yillik tajriba",
+      "initials": "TS",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 3,
-      name: "Mixail Savelyev",
-      subject: "Oliy Matematika & SAT",
-      experience: "8 yillik tajriba",
-      badgeText: "Matematika • 8 yillik tajriba",
-      photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-      bio: "Mexanika-matematika fakulteti bitiruvchisi. Masalalarni tezkor yechish mualliflik metodikasi asoschisi. 42 nafar shogirdi SAT Mathdan 800 ball olgan.",
-      certificates: [
-        { name: "SAT Mathematics Subject: 800/800", issuer: "College Board USA", year: "2022", badge: "SAT Math 800" },
-        { name: "Xalqaro Jautikov olimpiadasi sovrindori", issuer: "IZhO qo'mitasi", year: "2019", badge: "IZhO sovrindori" },
-        { name: "Kirish testlari bosh eksperti", issuer: "Test Markazi", year: "2024", badge: "NUET / SAT Ekspert" }
-      ]
+      "id": 3,
+      "name": "To’lkunov Bobur",
+      "subject": "Tarix",
+      "course": "history",
+      "experience": "2+ yillik tajriba",
+      "badgeText": "Tarix • 2+ yillik tajriba",
+      "initials": "TB",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 4,
-      name: "Sofiya Anderson",
-      subject: "Kimyo & Bioximiya",
-      experience: "7 yillik tajriba",
-      badgeText: "Kimyo • 7 yillik tajriba",
-      photo: "https://images.unsplash.com/photo-1580894732454-defbe4fe8a04?auto=format&fit=crop&w=600&q=80",
-      bio: "Bioorganik kimyo bo'yicha magistr. 'Kimyo 6 oyda noldan 95+ gacha' kursi muallifi. Shogirdlarining 93% davlat grantiga qabul qilinadi.",
-      certificates: [
-        { name: "Kimyo magistri diplomi (Imtiyozli)", issuer: "QazMU / MGU", year: "2020", badge: "MSc Chemistry" },
-        { name: "Xalqaro Mendeleyev olimpiadasi murabbiyi", issuer: "Mendeleyev qo'mitasi", year: "2023", badge: "Mendeleev Trainer" },
-        { name: "Advanced Biochemistry Pedagogy", issuer: "Coursera / Johns Hopkins", year: "2022", badge: "BioChem Cert" }
-      ]
+      "id": 4,
+      "name": "Turobov Jo’shqin",
+      "subject": "Kimyo",
+      "course": "biochem",
+      "experience": "15+ yillik tajriba",
+      "badgeText": "Kimyo • 15+ yillik tajriba",
+      "initials": "TJ",
+      "photo": "",
+      "certificates": []
     },
     {
-      id: 5,
-      name: "Daniyar Karimov",
-      subject: "Ingliz tili & Academic Writing",
-      experience: "6 yillik tajriba",
-      badgeText: "Ingliz tili • 6 yillik tajriba",
-      photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
-      bio: "Akademik insho yozish va xorijiy top-universitetlar (Ivy League, Russell Group) bo'yicha mutaxassis. Edinburg Universiteti magistri.",
-      certificates: [
-        { name: "IELTS Academic 8.5 (Writing: 8.5)", issuer: "IDP Education", year: "2023", badge: "IELTS 8.5" },
-        { name: "Master of Science in Education", issuer: "University of Edinburgh", year: "2021", badge: "Edinburgh MSc" },
-        { name: "TESOL 150-hour Advanced Certificate", issuer: "World TESOL Academy", year: "2020", badge: "TESOL 150h" }
-      ]
-    },
-    {
-      id: 6,
-      name: "Anna Belova",
-      subject: "Profilli Matematika",
-      experience: "10 yillik tajriba",
-      badgeText: "Matematika • 10 yillik tajriba",
-      photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
-      bio: "Kirish imtihonlari bo'yicha yetakchi ustoz. Geometriya, fazoviy masalalar va murakkab parametrli tenglamalar mutaxassisi.",
-      certificates: [
-        { name: "Aniq fanlar bo'yicha faxriy pedagog", issuer: "Pedagoglar uyushmasi", year: "2023", badge: "Top Educator" },
-        { name: "Murakkab fazoviy geometriya sertifikati", issuer: "Ta'limni rivojlantirish instituti", year: "2022", badge: "Math Geometry" },
-        { name: "Shahar va respublika olimpiada murabbiyi", issuer: "Ta'lim boshqarmasi", year: "2024", badge: "Olympiad Coach" }
-      ]
-    },
-    {
-      id: 7,
-      name: "Robert Chen",
-      subject: "So'zlashuv Ingliz tili (Native)",
-      experience: "8 yillik tajriba",
-      badgeText: "Ingliz tili • 8 yillik tajriba",
-      photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
-      bio: "Vankuverdan (Kanada) chet ellik ustoz. Speaking klublarni boshqaradi, elchixona va xalqaro universitetlar intervyulariga tayyorlaydi.",
-      certificates: [
-        { name: "Cambridge CELTA Pass A", issuer: "University of Cambridge", year: "2019", badge: "CELTA (Pass A)" },
-        { name: "BA in Communication & Linguistics", issuer: "University of British Columbia", year: "2017", badge: "UBC Degree" },
-        { name: "Xalqaro suhbatlarga tayyorlov mutaxassisi", issuer: "Global Education Network", year: "2023", badge: "Interview Coach" }
-      ]
-    },
-    {
-      id: 8,
-      name: "Tatyana Volkova",
-      subject: "Genetika & Hujayra Biologiyasi",
-      experience: "11 yillik tajriba",
-      badgeText: "Biologiya • 11 yillik tajriba",
-      photo: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=600&q=80",
-      bio: "Molekulyar biologiya va genetika o'qituvchisi. 150 dan ortiq shogirdlariga Yevropa va MDHdagi nufuzli tibbiyot oliygohlariga kirishga yordam bergan.",
-      certificates: [
-        { name: "Molekulyar biologiya magistri", issuer: "Milliy Universitet", year: "2017", badge: "MSc Genetics" },
-        { name: "Biokimyo olimpiada eksperti", issuer: "Ilmiy Kengash", year: "2022", badge: "Genetics Expert" },
-        { name: "'Genetika masalalar to'plami' qo'llanmasi muallifi", issuer: "Stanford nashriyoti", year: "2024", badge: "Author 2024" }
-      ]
-    },
-    {
-      id: 9,
-      name: "Artyom Romanov",
-      subject: "Olimpiada Matematikasi & IT",
-      experience: "6 yillik tajriba",
-      badgeText: "Matematika • 6 yillik tajriba",
-      photo: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80",
-      bio: "Diskret matematika, algoritmlar va mantiq mutaxassisi. Talabalarni xalqaro Computer Science va Sun'iy intellekt fakultetlariga tayyorlaydi.",
-      certificates: [
-        { name: "Amaliy matematika bakalavri (MIPT)", issuer: "MIPT", year: "2020", badge: "MIPT Math" },
-        { name: "SAT Subject Test Math Level 2: 800/800", issuer: "College Board", year: "2021", badge: "SAT Math 800" },
-        { name: "Butunrossiya matematika jamoaviy olimpiadasi finalchisi", issuer: "VKOSH qo'mitasi", year: "2023", badge: "Olympiad Finalist" }
-      ]
+      "id": 5,
+      "name": "Temirova Abera",
+      "subject": "Biologiya",
+      "course": "biochem",
+      "experience": "8+ yillik tajriba",
+      "badgeText": "Biologiya • 8+ yillik tajriba",
+      "initials": "TA",
+      "photo": "",
+      "certificates": []
     }
   ]
 };
@@ -1112,3 +819,4 @@ const multilingualTeachers = {
 // Export to window
 window.translations = translations;
 window.multilingualTeachers = multilingualTeachers;
+
