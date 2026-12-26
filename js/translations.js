@@ -2,7 +2,7 @@
  * STANFORD Educational Center - Internationalization (i18n)
  * Languages: Russian (ru), English (en), Uzbek (uz)
  */
-
+.
 const translations = {
   ru: {
     // Header & Navigation

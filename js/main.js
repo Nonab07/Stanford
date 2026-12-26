@@ -6,7 +6,7 @@
 
 // Current Language State
 let currentLang = "ru";
-
+.
 // Teachers State (Load More)
 let teachersVisibleCount = 3;
 const teachersStep = 3;
