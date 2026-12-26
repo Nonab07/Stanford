@@ -10,10 +10,10 @@
   --color-amber: #D97706;
   --color-text-main: #111827;
   --color-text-muted: #6B7280;
-  color-scheme: light;
+  color-scheme: only light;
 }
 
-html.dark {
+html[data-stanford-theme="dark"] {
   --color-bg: #0A0A0A;
   --color-card: #141414;
   --color-card-hover: #1A1A1A;
@@ -22,7 +22,7 @@ html.dark {
   --color-amber: #FFB800;
   --color-text-main: #FFFFFF;
   --color-text-muted: #A3A3A3;
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 
 * {
@@ -46,7 +46,7 @@ body {
   color: #FF6B00;
 }
 
-html.dark ::selection {
+html[data-stanford-theme="dark"] ::selection {
   background: rgba(255, 107, 0, 0.35);
   color: #FFFFFF;
 }
@@ -58,14 +58,14 @@ html.dark ::selection {
 ::-webkit-scrollbar-track {
   background: #F3F4F6;
 }
-html.dark ::-webkit-scrollbar-track {
+html[data-stanford-theme="dark"] ::-webkit-scrollbar-track {
   background: #0A0A0A;
 }
 ::-webkit-scrollbar-thumb {
   background: #D1D5DB;
   border-radius: 4px;
 }
-html.dark ::-webkit-scrollbar-thumb {
+html[data-stanford-theme="dark"] ::-webkit-scrollbar-thumb {
   background: #262626;
   border-radius: 4px;
   border: 1px solid #141414;
@@ -104,7 +104,7 @@ html.dark ::-webkit-scrollbar-thumb {
   -webkit-text-fill-color: transparent;
 }
 
-html.dark .text-gradient-gold {
+html[data-stanford-theme="dark"] .text-gradient-gold {
   background: linear-gradient(135deg, #FFFFFF 30%, #FFB800 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -130,7 +130,7 @@ html.dark .text-gradient-gold {
   background-image: none;
 }
 
-html.dark .bg-grid-pattern {
+html[data-stanford-theme="dark"] .bg-grid-pattern {
   background-size: 40px 40px;
   background-image: 
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -238,7 +238,7 @@ html.dark .bg-grid-pattern {
   background-size: 24px 24px;
 }
 
-html.dark .map-surface {
+html[data-stanford-theme="dark"] .map-surface {
   background-color: #0E0E0E;
   background-image: 
     radial-gradient(rgba(255, 107, 0, 0.12) 1px, transparent 0),
@@ -465,3 +465,28 @@ html.dark .map-surface {
 
 
 
+
+html[data-stanford-theme="light"],html[data-stanford-theme="light"] body {
+  background-color:#fafafa !important;color:#171717 !important;color-scheme:only light !important;
+}
+html[data-stanford-theme="dark"],html[data-stanford-theme="dark"] body {
+  background-color:#0a0a0a !important;color:#fff !important;color-scheme:only dark !important;
+}
+
+
+.exam-grid>div{min-width:0;overflow-wrap:anywhere}
+.exam-grid dl{margin:0}
+.exam-grid.rotating{--shown:1;grid-template-columns:repeat(var(--shown),minmax(0,1fr));touch-action:pan-y pinch-zoom;user-select:none}
+.exam-grid.rotating>div{grid-row:1;grid-column:1;visibility:hidden}
+.exam-grid.rotating>div[data-visible]{visibility:visible}
+.exam-grid.rotating:focus-visible{outline:2px solid #ff6b00;outline-offset:4px}
+@media(min-width:640px){.exam-grid.rotating{--shown:2}}
+@media(min-width:960px){.exam-grid.rotating{--shown:3}}
+@media(min-width:1200px){.exam-grid.rotating{--shown:4}}
+
+
+.exam-controls{display:flex;justify-content:center;gap:14px;margin-top:24px}
+.exam-controls button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #ff791f;color:var(--color-text-main);background:var(--color-card);transition:background-color .2s,color .2s}
+.exam-controls button:hover,.exam-controls button:active{color:#19110a;background:#ff791f}
+.exam-controls button:focus-visible{outline:3px solid #ff791f;outline-offset:4px}
+.exam-controls span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}

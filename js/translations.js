@@ -27,11 +27,11 @@ const translations = {
     heroOffer: "Премиальный учебный центр подготовки абитуриентов и школьников. Углубленный <span class=\"text-neutral-900 dark:text-white font-medium\">английский язык (IELTS)</span>, фундаментальная <span class=\"text-neutral-900 dark:text-white font-medium\">биология и химия</span> для медицинских вузов, а также профильная <span class=\"text-neutral-900 dark:text-white font-medium\">математика</span>.",
     heroCtaPrimary: "Записаться на бесплатный пробный урок",
     heroCtaSecondary: "Ознакомиться с курсами",
-    heroStat1Label: "Поступление на грант и бюджет",
+    heroStat1Label: "Поступление в университет",
     heroStat2Label: "Успешных выпускников центра",
-    heroStat3Label: "Средний результат IELTS",
+    heroStat3Label: "Средний балл SAT",
     heroStat4Label: "Академического опыта и лидерства",
-    heroStat4Val: "8+ лет",
+    heroStat4Val: "6+ лет",
 
     // About
     aboutBadge: "ОБ УЧЕБНОМ ЦЕНТРЕ",
@@ -48,41 +48,41 @@ const translations = {
     // Courses
     coursesBadge: "ПРОГРАММЫ ОБУЧЕНИЯ",
     coursesTitle: "Курсы для достижения <span class=\"text-gradient-orange\">максимальных баллов</span>",
-    coursesDesc: "Интенсивные авторские программы, адаптированные под форматы современных международных и вступительных экзаменов.",
+    coursesDesc: "Выберите предмет, чтобы повторить школьную программу или подготовиться к экзамену.",
     coursesCardBtn: "Записаться на курс",
     
     // Course 1
     c1Track: "IELTS & General",
     c1Title: "Английский язык",
-    c1Desc: "Комплексная подготовка от уровня Beginner до Advanced (C1) и таргетированный интенсив по сдаче IELTS на 7.5+. Разговорные клубы с носителями языка, тренинг Academic Writing и аудирования.",
+    c1Desc: "Учимся говорить по-английски и понимать речь на слух. Читаем тексты, пишем эссе и разбираем задания IELTS.",
     c1DurLabel: "Длительность:",
-    c1DurVal: "3 – 9 месяцев (3 р/нед по 90 мин)",
+    c1DurVal: "9–12 месяцев",
     c1ScoreLabel: "Результат:",
     c1ScoreVal: "B2 и выше",
 
     // Course 2
-    c2TopChoice: "Топ выбор абитуриентов",
+    c3TopChoice: "Топ выбор абитуриентов",
     c2Track: "Медицинский трек",
     c2Title: "Биология и Химия",
-    c2Desc: "Специализированная программа для будущих врачей, биохимиков и фармацевтов. Глубокое понимание анатомии, генетики, органической химии, решение сложных расчетных задач и лабораторные практикумы.",
+    c2Desc: "Изучаем, как устроен организм человека и как наследуются признаки. На химии составляем уравнения реакций и решаем задачи.",
     c2DurLabel: "Длительность:",
-    c2DurVal: "6 – 12 месяцев (4 р/нед)",
+    c2DurVal: "6–12 месяцев",
     c2ScoreLabel: "Результат:",
     c2ScoreVal: "B и выше",
 
     // Course 3
     c3Track: "SAT & Вступительные",
     c3Title: "Математика",
-    c3Desc: "Профильная математика высшего уровня сложности: параметры, стереометрия, комбинаторика, теория вероятностей, подготовка к SAT Math и внутренним экзаменам технических университетов (NU, МФТИ, ВШЭ).",
+    c3Desc: "Повторяем алгебру и геометрию. На примерах из SAT Math и вступительных экзаменов учимся выбирать способ решения и проверять ответ.",
     c3DurLabel: "Длительность:",
-    c3DurVal: "4 – 8 месяцев (3 р/нед по 90 мин)",
+    c3DurVal: "6–12 месяцев",
     c3ScoreLabel: "Средний балл:",
     c3ScoreVal: "SAT 1200+",
 
     // History
     c4Track: "Гуманитарные науки",
     c4Title: "История",
-    c4Desc: "Изучаем важные события, разбираем их причины и последствия. Учимся работать с картами и выстраивать события по порядку.",
+    c4Desc: "Находим места событий на карте и отмечаем даты на линии времени. Обсуждаем, почему произошли эти события и что изменилось после них.",
     c4DurLabel: "Длительность:",
     c4DurVal: "2–4 месяца",
     c4ScoreLabel: "Результат:",
@@ -134,7 +134,8 @@ const translations = {
     // Work Results / Proofs
     resultsBadge: "Выпускники",
     resultsTitle: "Результаты экзаменов",
-    resultsDesc: "Нажмите на карточку, чтобы посмотреть результат",
+    examPrev: "Предыдущий результат",
+    examNext: "Следующий результат",
     res1Title: "Математика",
     res1Sub: "Abdumalikov Sardor",
     res1Grade: "A",
@@ -144,9 +145,14 @@ const translations = {
     res3Title: "Химия",
     res3Sub: "Xudoynazarova Barno",
     res3Grade: "A",
+    res3ScoreLabel: "Набранный балл",
+    res3PercentLabel: "В процентах",
+    res3LevelLabel: "Уровень сертификата",
     res4Title: "SAT",
     res4Sub: "Sherzod Otaquziyev",
     res4Grade: "1410",
+    satEnglishLabel: "Английский язык",
+    satTotalLabel: "Общий балл",
 
     // Contacts
     contactsBadge: "СВЯЗЬ С НАМИ",
@@ -156,8 +162,8 @@ const translations = {
     contactAddressVal: "г. Бекабад, Ташкентская область, Узбекистан",
     contactMetroHint: "Удобное расположение в центре города Бекабад",
     contactPhoneLabel: "Прямой телефон (звонок бесплатный)",
-    contactHours: "Ежедневно: 08:30 – 21:00",
-    contactEmailLabel: "Электронная почта",
+    contactSecondPhone: "Дополнительный телефон",
+    contactTelegramLabel: "Администратор в Telegram",
     socialsLabel: "Официальные соцсети",
 
     // Form
@@ -202,11 +208,6 @@ const translations = {
     certModalVerified: "Подтвержден",
     certModalCloseBtn: "Закрыть просмотр",
 
-    resultModalScoreLabel: "Результат / Оценка:",
-    resultModalBoardLabel: "Экзаменационная комиссия:",
-    resultModalDetailLabel: "Детализация баллов:",
-    resultModalCtaBtn: "Хочу такой же результат",
-    resultModalCloseBtn: "Закрыть",
 
     // Footer
     footerSubtitle: "Учебный центр в Бекабаде",
@@ -239,11 +240,11 @@ const translations = {
     heroOffer: "A premier academic preparatory center for university applicants and high school students. Advanced <span class=\"text-neutral-900 dark:text-white font-medium\">English (IELTS)</span>, fundamental <span class=\"text-neutral-900 dark:text-white font-medium\">Biology & Chemistry</span> for medical tracks, and specialized <span class=\"text-neutral-900 dark:text-white font-medium\">Mathematics</span>.",
     heroCtaPrimary: "Book a Free Trial Lesson",
     heroCtaSecondary: "Explore Courses",
-    heroStat1Label: "Admitted on full grants & scholarships",
+    heroStat1Label: "University admission",
     heroStat2Label: "Successful graduates of the center",
-    heroStat3Label: "Average IELTS Band Score",
+    heroStat3Label: "Average SAT score",
     heroStat4Label: "Years of academic leadership",
-    heroStat4Val: "8+ yrs",
+    heroStat4Val: "6+ yrs",
 
     // About
     aboutBadge: "ABOUT THE ACADEMY",
@@ -260,41 +261,41 @@ const translations = {
     // Courses
     coursesBadge: "ACADEMIC PROGRAMS",
     coursesTitle: "Curricula Engineered for <span class=\"text-gradient-orange\">Maximum Scores</span>",
-    coursesDesc: "Intensive proprietary syllabus calibrated to the demands of contemporary international admissions tests.",
+    coursesDesc: "Choose a subject to review what you’ve learned at school or prepare for an exam.",
     coursesCardBtn: "Enroll in Program",
     
     // Course 1
     c1Track: "IELTS & General",
     c1Title: "English Language",
-    c1Desc: "Comprehensive pathway from Beginner to Advanced (C1) plus a targeted sprint for IELTS 7.5–8.5+. Debate clubs with native speakers, academic writing workshops, and active listening drills.",
+    c1Desc: "We practise speaking and listening in English, read texts, write essays and work through IELTS tasks.",
     c1DurLabel: "Duration:",
-    c1DurVal: "3 – 9 months (3x/week, 90 mins)",
+    c1DurVal: "9–12 months",
     c1ScoreLabel: "Result:",
     c1ScoreVal: "B2 or higher",
 
     // Course 2
-    c2TopChoice: "Top Applicant Choice",
+    c3TopChoice: "Top Applicant Choice",
     c2Track: "Pre-Med Track",
     c2Title: "Biology & Chemistry",
-    c2Desc: "Specialized preparatory track for future physicians, biomedical researchers, and pharmacologists. Advanced anatomy, human genetics, organic chemistry, problem-solving clinics, and lab practicums.",
+    c2Desc: "We explore how the human body works and how traits are inherited. In chemistry, we write chemical equations and solve problems.",
     c2DurLabel: "Duration:",
-    c2DurVal: "6 – 12 months (4x/week)",
+    c2DurVal: "6–12 months",
     c2ScoreLabel: "Result:",
     c2ScoreVal: "B or higher",
 
     // Course 3
     c3Track: "SAT & Entrance",
     c3Title: "Mathematics",
-    c3Desc: "Advanced high-tier mathematics: algebraic parameters, stereometry, combinatorics, probability theory, SAT Math prep, and entrance examinations for competitive STEM faculties (NU, HSE, MIPT).",
+    c3Desc: "We review algebra and geometry. Using SAT Math and entrance exam questions, we practise choosing a solution method and checking our answers.",
     c3DurLabel: "Duration:",
-    c3DurVal: "4 – 8 months (3x/week, 90 mins)",
+    c3DurVal: "6–12 months",
     c3ScoreLabel: "Average Score:",
     c3ScoreVal: "SAT 1200+",
 
     // History
     c4Track: "Humanities",
     c4Title: "History",
-    c4Desc: "We explore key events, their causes and consequences. We use maps and timelines to understand when and where events took place.",
+    c4Desc: "We locate events on a map and place them on a timeline. We discuss why they happened and what changed as a result.",
     c4DurLabel: "Duration:",
     c4DurVal: "2–4 months",
     c4ScoreLabel: "Result:",
@@ -346,7 +347,8 @@ const translations = {
     // Work Results / Proofs
     resultsBadge: "Graduates",
     resultsTitle: "Exam results",
-    resultsDesc: "Select a card to view the result",
+    examPrev: "Previous result",
+    examNext: "Next result",
     res1Title: "Mathematics",
     res1Sub: "Abdumalikov Sardor",
     res1Grade: "A",
@@ -356,9 +358,14 @@ const translations = {
     res3Title: "Chemistry",
     res3Sub: "Xudoynazarova Barno",
     res3Grade: "A",
+    res3ScoreLabel: "Score",
+    res3PercentLabel: "Percentage",
+    res3LevelLabel: "Certificate level",
     res4Title: "SAT",
     res4Sub: "Sherzod Otaquziyev",
     res4Grade: "1410",
+    satEnglishLabel: "English",
+    satTotalLabel: "Total score",
 
     // Contacts
     contactsBadge: "CONNECT WITH US",
@@ -368,8 +375,8 @@ const translations = {
     contactAddressVal: "Bekabad city, Tashkent Region, Uzbekistan",
     contactMetroHint: "Convenient central location in Bekabad",
     contactPhoneLabel: "Direct Phone Line (Toll-Free)",
-    contactHours: "Daily: 08:30 AM – 09:00 PM",
-    contactEmailLabel: "Admissions Email",
+    contactSecondPhone: "Additional phone number",
+    contactTelegramLabel: "Telegram administrator",
     socialsLabel: "Official Social Channels",
 
     // Form
@@ -414,11 +421,6 @@ const translations = {
     certModalVerified: "Officially Verified",
     certModalCloseBtn: "Close Document",
 
-    resultModalScoreLabel: "Score / Grade:",
-    resultModalBoardLabel: "Examination Board:",
-    resultModalDetailLabel: "Section Breakdown:",
-    resultModalCtaBtn: "I Want The Same Result",
-    resultModalCloseBtn: "Close",
 
     // Footer
     footerSubtitle: "Educational Center in Bekabad",
@@ -451,11 +453,11 @@ const translations = {
     heroOffer: "Abituriyentlar va maktab o'quvchilari uchun premium o'quv markazi. Chuqurlashtirilgan <span class=\"text-neutral-900 dark:text-white font-medium\">ingliz tili (IELTS)</span>, tibbiyot oliygohlari uchun fundamental <span class=\"text-neutral-900 dark:text-white font-medium\">biologiya va kimyo</span>, hamda ixtisoslashtirilgan <span class=\"text-neutral-900 dark:text-white font-medium\">matematika</span>.",
     heroCtaPrimary: "Bepul sinov darsiga yozilish",
     heroCtaSecondary: "Kurslar bilan tanishish",
-    heroStat1Label: "Davlat granti va budjetga kirish",
+    heroStat1Label: "Universitetga kirish",
     heroStat2Label: "Muvaffaqiyatli bitiruvchilar soni",
-    heroStat3Label: "O'rtacha IELTS natijasi",
+    heroStat3Label: "O‘rtacha SAT bali",
     heroStat4Label: "Akademik yetakchilik tajribasi",
-    heroStat4Val: "8+ yil",
+    heroStat4Val: "6+ yil",
 
     // About
     aboutBadge: "O'QUV MARKAZI HAQIDA",
@@ -472,41 +474,41 @@ const translations = {
     // Courses
     coursesBadge: "O'QUV DASTURLARI",
     coursesTitle: "Maksimal ballarga erishish uchun <span class=\"text-gradient-orange\">kurslar</span>",
-    coursesDesc: "Zamonaviy xalqaro va kirish imtihonlari talablariga to'liq moslashtirilgan intensiv mualliflik dasturlari.",
+    coursesDesc: "Maktabda o‘tilgan mavzularni takrorlash yoki imtihonga tayyorlanish uchun fan tanlang.",
     coursesCardBtn: "Kursga yozilish",
     
     // Course 1
     c1Track: "IELTS & General",
     c1Title: "Ingliz tili",
-    c1Desc: "Beginner darajasidan Advanced (C1) darajagacha kompleks tayyorgarlik va IELTS 7.5+ topshirishga yo'naltirilgan intensiv. Chet ellik ustozlar bilan Speaking Club, Academic Writing va Listening mashg'ulotlari.",
+    c1Desc: "Ingliz tilida gapirishni va nutqni tinglab tushunishni o‘rganamiz. Matn o‘qiymiz, insho yozamiz va IELTS topshiriqlarini tahlil qilamiz.",
     c1DurLabel: "Davomiyligi:",
-    c1DurVal: "3 – 9 oy (haftasiga 3 marta 90 daq)",
+    c1DurVal: "9–12 oy",
     c1ScoreLabel: "Natija:",
     c1ScoreVal: "B2 va undan yuqori",
 
     // Course 2
-    c2TopChoice: "Abituriyentlar tanlovi",
+    c3TopChoice: "Abituriyentlar tanlovi",
     c2Track: "Tibbiyot yo'nalishi",
     c2Title: "Biologiya va Kimyo",
-    c2Desc: "Bo'lajak shifokorlar, bioximiklar va farmatsevtlar uchun maxsus tayyorgarlik dasturi. Anatomiya, genetika, organik kimyo, murakkab hisob-kitob masalalari va laboratoriya mashg'ulotlari.",
+    c2Desc: "Inson organizmi qanday ishlashini va belgilar nasldan naslga qanday o‘tishini o‘rganamiz. Kimyo darslarida reaksiya tenglamalarini tuzamiz va masalalar yechamiz.",
     c2DurLabel: "Davomiyligi:",
-    c2DurVal: "6 – 12 oy (haftasiga 4 marta)",
+    c2DurVal: "6–12 oy",
     c2ScoreLabel: "Natija:",
     c2ScoreVal: "B va undan yuqori",
 
     // Course 3
     c3Track: "SAT & Kirish imtihonlari",
     c3Title: "Matematika",
-    c3Desc: "Eng yuqori darajadagi profilli matematika: parametrlar, stereometriya, kombinatorika, ehtimollar nazariyasi, SAT Math hamda texnika oliygohlariga (NU, O'zMU, MIPT, HSE) kirish imtihonlariga tayyorlov.",
+    c3Desc: "Algebra va geometriyani takrorlaymiz. SAT Math va kirish imtihonlari misollarida yechim usulini tanlashni va javobni tekshirishni o‘rganamiz.",
     c3DurLabel: "Davomiyligi:",
-    c3DurVal: "4 – 8 oy (haftasiga 3 marta 90 daq)",
+    c3DurVal: "6–12 oy",
     c3ScoreLabel: "O'rtacha ball:",
     c3ScoreVal: "SAT 1200+",
 
     // History
     c4Track: "Gumanitar fanlar",
     c4Title: "Tarix",
-    c4Desc: "Muhim tarixiy voqealar, ularning sabablari va oqibatlarini o‘rganamiz. Xaritalar bilan ishlaymiz va voqealarni vaqt tartibida joylashtiramiz.",
+    c4Desc: "Voqealar sodir bo‘lgan joylarni xaritadan topamiz va sanalarni vaqt chizig‘ida belgilaymiz. Voqealarning sabablari va oqibatlarini muhokama qilamiz.",
     c4DurLabel: "Davomiyligi:",
     c4DurVal: "2–4 oy",
     c4ScoreLabel: "Natija:",
@@ -558,7 +560,8 @@ const translations = {
     // Work Results / Proofs
     resultsBadge: "Bitiruvchilar",
     resultsTitle: "Imtihon natijalari",
-    resultsDesc: "Natijani ko‘rish uchun kartani bosing",
+    examPrev: "Oldingi natija",
+    examNext: "Keyingi natija",
     res1Title: "Matematika",
     res1Sub: "Abdumalikov Sardor",
     res1Grade: "A",
@@ -568,9 +571,14 @@ const translations = {
     res3Title: "Kimyo",
     res3Sub: "Xudoynazarova Barno",
     res3Grade: "A",
+    res3ScoreLabel: "To‘plangan ball",
+    res3PercentLabel: "Foizda",
+    res3LevelLabel: "Sertifikat darajasi",
     res4Title: "SAT",
     res4Sub: "Sherzod Otaquziyev",
     res4Grade: "1410",
+    satEnglishLabel: "Ingliz tili",
+    satTotalLabel: "Umumiy ball",
 
     // Contacts
     contactsBadge: "BIZ BILAN ALOQA",
@@ -580,8 +588,8 @@ const translations = {
     contactAddressVal: "Bekobod shahri, Toshkent viloyati, O'zbekiston",
     contactMetroHint: "Bekobod markazida qulay joylashuv",
     contactPhoneLabel: "To'g'ridan-to'g'ri telefon (qo'ng'iroq bepul)",
-    contactHours: "Har kuni: 08:30 – 21:00",
-    contactEmailLabel: "Elektron pochta",
+    contactSecondPhone: "Qo‘shimcha telefon raqami",
+    contactTelegramLabel: "Telegram administratori",
     socialsLabel: "Rasmiy ijtimoiy tarmoqlar",
 
     // Form
@@ -626,11 +634,6 @@ const translations = {
     certModalVerified: "Rasman tasdiqlangan",
     certModalCloseBtn: "Yopish",
 
-    resultModalScoreLabel: "Natija / Ball:",
-    resultModalBoardLabel: "Imtihon komissiyasi:",
-    resultModalDetailLabel: "Ballar tafsiloti:",
-    resultModalCtaBtn: "Men ham shunday natija xohlayman",
-    resultModalCloseBtn: "Yopish",
 
     // Footer
     footerSubtitle: "Bekoboddagi o'quv markazi",

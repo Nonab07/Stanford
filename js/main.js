@@ -76,11 +76,6 @@ function renderTeachers() {
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/40 dark:from-[#141414] via-transparent to-transparent opacity-60"></div>
             
-            <div class="absolute bottom-3 right-3">
-              <span class="text-[11px] font-mono text-white dark:text-neutral-400 bg-black/75 px-2 py-0.5 rounded border border-neutral-700/60 dark:border-neutral-800 backdrop-blur-sm">
-                ID 0${teacher.id}
-              </span>
-            </div>
           </div>
 
           <!-- Subject + Experience Orange-Yellow Badge -->
@@ -425,34 +420,20 @@ function setLanguage(lang, fromUser = false) {
   updateLanguageUI(lang);
 }
 
-// --- THEME SWITCHER (LIGHT / DARK) WITH SYSTEM THEME AUTO-DETECTION ---
-function getPreferredTheme() {
-  const saved = safeGet("stanford_theme");
-  if (saved === "dark" || saved === "light") return saved;
-  // Automatically detect theme based on system preference
-  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    return "dark";
-  }
-  return "light";
-}
-
-function applyTheme(theme, save = false) {
+// --- THEME SWITCHER (LIGHT / DARK) ---
+function applyTheme(theme) {
   const isDark = theme === "dark";
-  if (isDark) {
-    document.documentElement.classList.add("dark");
-  } else {
-    document.documentElement.classList.remove("dark");
-  }
-  if (save) {
-    safeSet("stanford_theme", theme);
-  }
+  document.documentElement.dataset.stanfordTheme = isDark ? "dark" : "light";
   updateThemeIcons(isDark);
 }
 
 function toggleTheme() {
-  const isCurrentlyDark = document.documentElement.classList.contains("dark");
-  applyTheme(isCurrentlyDark ? "light" : "dark", true);
+  applyTheme(document.documentElement.dataset.stanfordTheme === "dark" ? "light" : "dark");
 }
+
+window.addEventListener("pageshow", event => {
+  if (event.persisted) applyTheme("light");
+});
 
 function updateThemeIcons(isDark) {
   const sunSvg = `
@@ -525,28 +506,6 @@ function openCertificateDetail(teacherName, certName, issuer, year, badge) {
 
 function closeCertificateModal() {
   const modal = document.getElementById("cert-modal");
-  if (!modal) return;
-  modal.classList.remove("active");
-  document.body.classList.remove("overflow-hidden");
-}
-
-// --- WORK RESULT / STUDENT CERTIFICATE LIGHTBOX ---
-function openResultLightbox(index) {
-  const modal = document.getElementById("result-modal");
-  const t = window.translations[currentLang] || window.translations.ru;
-  const key = "res" + index;
-  if (!modal || !t[key + "Title"]) return;
-  document.getElementById("res-modal-student").textContent = t[key + "Sub"];
-  document.getElementById("res-modal-title").textContent = t[key + "Title"];
-  document.getElementById("res-modal-score").textContent = t[key + "Grade"];
-  document.getElementById("res-modal-type").textContent = t.resultsTitle;
-
-  modal.classList.add("active");
-  document.body.classList.add("overflow-hidden");
-}
-
-function closeResultModal() {
-  const modal = document.getElementById("result-modal");
   if (!modal) return;
   modal.classList.remove("active");
   document.body.classList.remove("overflow-hidden");
@@ -703,8 +662,6 @@ window.openCertificateDetail = openCertificateDetail;
 window.openTeacherCertificate = openTeacherCertificate;
 window.openTeacherEnroll = openTeacherEnroll;
 window.closeCertificateModal = closeCertificateModal;
-window.openResultLightbox = openResultLightbox;
-window.closeResultModal = closeResultModal;
 window.openEnrollModal = openEnrollModal;
 window.closeEnrollModal = closeEnrollModal;
 window.openMobileMenu = openMobileMenu;
@@ -720,18 +677,8 @@ window.showToast = showToast;
 
 // --- INITIALIZE APPLICATION ---
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Initialize Theme from storage or system preference
-  const currentTheme = getPreferredTheme();
-  applyTheme(currentTheme, false);
-
-  // System Theme Listener (updates dynamically if user hasn't explicitly set a custom theme in storage)
-  if (window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-      if (!safeGet("stanford_theme")) {
-        applyTheme(e.matches ? "dark" : "light", false);
-      }
-    });
-  }
+  // Start each visit in light mode.
+  applyTheme("light");
 
   // 2. Initialize Language from storage or device system language (default to eng if not ru or uz)
   const initialLang = detectDefaultLanguage();
@@ -814,7 +761,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") {
       closeEnrollModal();
       closeCertificateModal();
-      closeResultModal();
       closeMobileMenu();
       const menu = document.getElementById("lang-slidebar-menu");
       const trigger = document.getElementById("lang-trigger-btn");
@@ -830,8 +776,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const modals = [
     document.getElementById("enroll-modal"),
-    document.getElementById("cert-modal"),
-    document.getElementById("result-modal")
+    document.getElementById("cert-modal")
   ];
 
   modals.forEach(m => {
@@ -840,7 +785,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.target === m) {
           closeEnrollModal();
           closeCertificateModal();
-          closeResultModal();
         }
       });
     }
@@ -1003,4 +947,100 @@ document.addEventListener("DOMContentLoaded", () => {
   reduced.addEventListener('change', setup);
   new ResizeObserver(measure).observe(track);
   setup();
+})();
+
+(() => {
+  const grid = document.querySelector('.exam-grid');
+  if (!grid) return;
+  const cards = Array.from(grid.children);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const total = cards.length;
+  let first = 0, count = 1, timer, gesture, hovered = false, focused = false, onScreen = false;
+  let effects = [];
+  grid.classList.add('rotating');
+  function display() {
+    cards.forEach((card, i) => {
+      const column = (i - first + total) % total;
+      card.toggleAttribute('data-visible', column < count);
+      card.style.gridColumn = column < count ? String(column + 1) : '1';
+    });
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (onScreen && !document.hidden && !motion.matches && !hovered && !focused && !gesture && count < total)
+      timer = setTimeout(() => step(1), 3000);
+  }
+  function reset() {
+    effects.forEach(effect => effect.cancel());
+    effects = [];
+  }
+  function step(direction) {
+    reset();
+    const outgoing = cards[(first + (direction > 0 ? 0 : count - 1)) % total];
+    first = (first + direction + total) % total;
+    display();
+    if (!motion.matches && grid.animate) {
+      outgoing.style.gridColumn = direction > 0 ? "1" : String(count);
+      const shift = (grid.clientWidth + parseFloat(getComputedStyle(grid).columnGap)) / count;
+      const incoming = direction > 0 ? count - 1 : 0;
+      const duration = count === 1 ? 320 : 670;
+      const animate = (card,frames) => effects.push(card.animate(frames,{duration,easing:'ease-in-out'}));
+      animate(outgoing,[
+        {visibility:'visible',opacity:1,transform:'scale(1)'},
+        {visibility:'visible',opacity:0,transform:'scale(.96)',offset:.24},
+        {visibility:'hidden',opacity:0}
+      ]);
+      for (let i=0; i<count; i++) {
+        const card = cards[(first+i)%total];
+        if (i === incoming) {
+          animate(card,[
+            {opacity:0,transform:'scale(.96)',transformOrigin:direction>0?'right center':'left center'},
+            {opacity:0,transform:'scale(.96)',offset:count === 1 ? 0.28 : 0.74,transformOrigin:direction>0?'right center':'left center'},
+            {opacity:1,transform:'scale(1)',transformOrigin:direction>0?'right center':'left center'}
+          ]);
+        } else {
+          const from = 'translateX('+(direction*shift)+'px)';
+          animate(card,[{transform:from},{transform:from,offset:.2},{transform:'translateX(0)',offset:.8},{transform:'translateX(0)'}]);
+        }
+      }
+    }
+    schedule();
+  }
+  function resize() {
+    reset();
+    count = Math.min(total,Number(getComputedStyle(grid).getPropertyValue('--shown')) || 1);
+    display();
+    schedule();
+  }
+  document.getElementById('exam-prev').addEventListener('click', () => step(-1));
+  document.getElementById('exam-next').addEventListener('click', () => step(1));
+  grid.addEventListener('pointerenter', e => { if(e.pointerType==='mouse'){hovered=true;schedule();} });
+  grid.addEventListener('pointerleave', e => { if(e.pointerType==='mouse'){hovered=false;schedule();} });
+  grid.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    gesture = {id:e.pointerId,x:e.clientX,y:e.clientY};
+    grid.setPointerCapture(e.pointerId);
+    schedule();
+  });
+  function release(e) {
+    if (!gesture || gesture.id!==e.pointerId) return;
+    const dx=e.clientX-gesture.x, dy=e.clientY-gesture.y;
+    gesture=null;
+    if(e.type==='pointerup' && Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)) step(dx<0?1:-1);
+    else schedule();
+  }
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>grid.addEventListener(type,release));
+  grid.addEventListener('focus',()=>{focused=grid.matches(':focus-visible');schedule();});
+  grid.addEventListener('blur',()=>{focused=false;schedule();});
+  grid.addEventListener('keydown',e=>{
+    if(!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+    e.preventDefault();
+    focused=true;
+    step(e.key==='ArrowRight'?1:-1);
+  });
+  document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',resize);
+  new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;schedule();}).observe(grid);
+  new ResizeObserver(resize).observe(grid);
+  resize();
 })();
