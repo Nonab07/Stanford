@@ -533,8 +533,11 @@ function openEnrollModal(preferredCourse = "", extraComment = "") {
   }
 
   const commentInput = document.getElementById("enroll-comment-input");
-  if (commentInput && extraComment) {
-    commentInput.value = extraComment;
+  if (commentInput && !commentInput.disabled) {
+    if (!commentInput.value || commentInput.value === commentInput.dataset.autoComment) {
+      commentInput.value = extraComment;
+      commentInput.dataset.autoComment = extraComment;
+    }
   }
 
   modal.classList.add("active");
@@ -789,61 +792,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   });
-
-  // 8. Handle Enroll Form in Modal
-  const enrollForm = document.getElementById("enroll-form");
-  if (enrollForm) {
-    enrollForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const t = (window.translations && window.translations[currentLang]) || window.translations.ru;
-      const submitBtn = enrollForm.querySelector("button[type='submit']");
-      const originalText = submitBtn.innerHTML;
-
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <svg class="animate-spin h-5 w-5 text-white inline-block mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-        </svg>
-        ${escapeHtml(t.formSubmitting)}
-      `;
-
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-        enrollForm.reset();
-        closeEnrollModal();
-        showToast(t.formSuccessToast);
-      }, 700);
-    });
-  }
-
-  // 9. Handle Quick Contact Form (Section 5)
-  const contactForm = document.getElementById("quick-contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const t = (window.translations && window.translations[currentLang]) || window.translations.ru;
-      const submitBtn = contactForm.querySelector("button[type='submit']");
-      const originalText = submitBtn.innerHTML;
-
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <svg class="animate-spin h-5 w-5 text-white inline-block mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-        </svg>
-        ${escapeHtml(t.formSubmitting)}
-      `;
-
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-        contactForm.reset();
-        showToast(t.quickSuccessToast);
-      }, 700);
-    });
-  }
 
   // 11. Close desktop language slidebar when clicking outside
   document.addEventListener("click", (e) => {

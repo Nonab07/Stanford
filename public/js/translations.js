@@ -178,10 +178,12 @@ const translations = {
     formCourseOptMath: "Математика (SAT / Вступительные)",
     formCourseOptConsult: "Комплексная консультация",
     formSubmitBtn: "Записаться на бесплатный пробный урок",
-    formConsent: "Нажимая кнопку, вы даете согласие на обработку персональных данных. Конфиденциальность гарантируется.",
+    formConsent: "Отправляя заявку, вы соглашаетесь передать данные формы администратору Stanford через Telegram для связи с вами.",
+    formSuccessToast: "Заявка отправлена администратору Stanford.",
+    leadInvalid: "Укажите имя и полный номер телефона с кодом +998.",
+    leadError: "Отправка не подтверждена. Проверьте связь или напишите @stanford_admin1 в Telegram.",
+    leadLimit: "Слишком много заявок. Повторите через минуту.",
     formSubmitting: "Отправка заявки...",
-    formSuccessToast: "Заявка успешно принята! Координатор Stanford свяжется с вами в ближайшее время.",
-    quickSuccessToast: "Спасибо за обращение! Наш менеджер перезвонит вам прямо сейчас.",
 
     // Modals
     modalClose: "Закрыть",
@@ -391,10 +393,12 @@ const translations = {
     formCourseOptMath: "Mathematics (SAT / Entrance)",
     formCourseOptConsult: "Comprehensive Consultation",
     formSubmitBtn: "Book Free Trial Lesson",
-    formConsent: "By submitting, you consent to the processing of personal data. Strict confidentiality is guaranteed.",
+    formConsent: "By submitting, you agree to share these details with the Stanford administrator via Telegram so they can contact you.",
+    formSuccessToast: "Your request was sent to the Stanford administrator.",
+    leadInvalid: "Enter your name and full phone number starting with +998.",
+    leadError: "Delivery was not confirmed. Check your connection or message @stanford_admin1 on Telegram.",
+    leadLimit: "Too many requests. Please try again in a minute.",
     formSubmitting: "Submitting request...",
-    formSuccessToast: "Application successfully submitted! A Stanford admissions advisor will contact you shortly.",
-    quickSuccessToast: "Thank you for reaching out! Our team is dialing your number right now.",
 
     // Modals
     modalClose: "Close",
@@ -604,10 +608,12 @@ const translations = {
     formCourseOptMath: "Matematika (SAT / Kirish)",
     formCourseOptConsult: "Umumiy konsultatsiya",
     formSubmitBtn: "Bepul sinov darsiga yozilish",
-    formConsent: "Tugmani bosish orqali siz shaxsiy ma'lumotlarni qayta ishlashga rozilik bildirasiz. Maxfiylik kafolatlanadi.",
+    formConsent: "Arizani yuborish orqali siz bilan bog‘lanish uchun ma’lumotlaringiz Telegram orqali Stanford administratoriga yuborilishiga rozilik bildirasiz.",
+    formSuccessToast: "Arizangiz Stanford administratoriga yuborildi.",
+    leadInvalid: "Ismingiz va +998 bilan boshlanadigan to‘liq raqamingizni kiriting.",
+    leadError: "Ariza yuborilgani tasdiqlanmadi. Internetni tekshiring yoki Telegram orqali @stanford_admin1 ga yozing.",
+    leadLimit: "Arizalar soni ko‘payib ketdi. Bir daqiqadan so‘ng qayta urinib ko‘ring.",
     formSubmitting: "So'rov yuborilmoqda...",
-    formSuccessToast: "Arizangiz muvaffaqiyatli qabul qilindi! Stanford koordinatori tez orada siz bilan bog'lanadi.",
-    quickSuccessToast: "Murojaatingiz uchun rahmat! Mutaxassisimiz hoziroq sizga qo'ng'iroq qiladi.",
 
     // Modals
     modalClose: "Yopish",
