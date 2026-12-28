@@ -7,8 +7,8 @@ const translations = {
   ru: {
     // Header & Navigation
     centerSubtitle: "Учебный центр",
-    pageTitle: "Учебный центр STANFORD в Бекабаде | Курсы английского языка, IELTS, математики",
-    pageDescription: "Учебный центр STANFORD в Бекабаде. Качественные курсы английского языка, подготовка к IELTS, углубленная математика, биология и химия для поступления в вузы. Бесплатный пробный урок!",
+    pageTitle: "STANFORD — учебный центр в Бекабаде | Курсы и SAT",
+    pageDescription: "Курсы английского языка и IELTS, математики и SAT, истории, биологии и химии в учебном центре STANFORD в Бекабаде. Запишитесь на бесплатный пробный урок.",
     navHome: "Главная",
     navAbout: "О нас",
     navCourses: "Курсы",
@@ -181,7 +181,7 @@ const translations = {
     formConsent: "Отправляя заявку, вы соглашаетесь передать данные формы администратору Stanford через Telegram для связи с вами.",
     formSuccessToast: "Заявка отправлена администратору Stanford.",
     leadInvalid: "Укажите имя и полный номер телефона с кодом +998.",
-    leadError: "Отправка не подтверждена. Проверьте связь или напишите @stanford_admin1 в Telegram.",
+    leadError: "Отправка не подтверждена. Проверьте связь или напишите @ST_admin111 в Telegram.",
     leadLimit: "Слишком много заявок. Повторите через минуту.",
     formSubmitting: "Отправка заявки...",
 
@@ -222,8 +222,8 @@ const translations = {
   en: {
     // Header & Navigation
     centerSubtitle: "Educational Center",
-    pageTitle: "STANFORD Educational Center in Bekabad | English, IELTS, Math Courses",
-    pageDescription: "Leading educational center STANFORD in Bekabad. High-yield IELTS preparation, advanced English, Mathematics, Biology & Chemistry courses.",
+    pageTitle: "STANFORD Learning Center in Bekabad | Courses & SAT",
+    pageDescription: "English and IELTS, mathematics and SAT, history, biology and chemistry courses at STANFORD in Bekabad, Uzbekistan. Book a free trial lesson.",
     navHome: "Home",
     navAbout: "About",
     navCourses: "Courses",
@@ -396,7 +396,7 @@ const translations = {
     formConsent: "By submitting, you agree to share these details with the Stanford administrator via Telegram so they can contact you.",
     formSuccessToast: "Your request was sent to the Stanford administrator.",
     leadInvalid: "Enter your name and full phone number starting with +998.",
-    leadError: "Delivery was not confirmed. Check your connection or message @stanford_admin1 on Telegram.",
+    leadError: "Delivery was not confirmed. Check your connection or message @ST_admin111 on Telegram.",
     leadLimit: "Too many requests. Please try again in a minute.",
     formSubmitting: "Submitting request...",
 
@@ -437,8 +437,8 @@ const translations = {
   uz: {
     // Header & Navigation
     centerSubtitle: "O'quv markazi",
-    pageTitle: "STANFORD o'quv markazi Bekobod | Ingliz tili, IELTS, matematika va DTM kurslari",
-    pageDescription: "Bekoboddagi yetakchi STANFORD o'quv markazi. Ingliz tili, IELTS, tibbiyot uchun biologiya-kimyo va oliy o'quv yurtlariga kirish uchun matematika kurslari.",
+    pageTitle: "STANFORD — Bekoboddagi o'quv markazi | Kurslar va SAT",
+    pageDescription: "Bekoboddagi STANFORD o'quv markazida ingliz tili va IELTS, matematika va SAT, tarix, biologiya va kimyo kurslari. Bepul sinov darsiga yoziling.",
     navHome: "Bosh sahifa",
     navAbout: "Biz haqimizda",
     navCourses: "Kurslar",
@@ -611,7 +611,7 @@ const translations = {
     formConsent: "Arizani yuborish orqali siz bilan bog‘lanish uchun ma’lumotlaringiz Telegram orqali Stanford administratoriga yuborilishiga rozilik bildirasiz.",
     formSuccessToast: "Arizangiz Stanford administratoriga yuborildi.",
     leadInvalid: "Ismingiz va +998 bilan boshlanadigan to‘liq raqamingizni kiriting.",
-    leadError: "Ariza yuborilgani tasdiqlanmadi. Internetni tekshiring yoki Telegram orqali @stanford_admin1 ga yozing.",
+    leadError: "Ariza yuborilgani tasdiqlanmadi. Internetni tekshiring yoki Telegram orqali @ST_admin111 ga yozing.",
     leadLimit: "Arizalar soni ko‘payib ketdi. Bir daqiqadan so‘ng qayta urinib ko‘ring.",
     formSubmitting: "So'rov yuborilmoqda...",
 

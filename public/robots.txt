@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://stanford-edu.uz/sitemap.xml
+Sitemap: https://www.stanfordbekobod.uz/sitemap.xml

@@ -166,14 +166,7 @@ function updateSeoForLang(lang) {
   const ogLocale = document.querySelector('meta[property="og:locale"]');
   if (ogLocale) ogLocale.setAttribute("content", locales[lang]);
 
-  // Each ?lang= version is canonical to itself; the root page stays canonical to "/"
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) {
-    const url = new URL(canonical.getAttribute("href"));
-    if (getUrlLang()) url.searchParams.set("lang", lang);
-    else url.searchParams.delete("lang");
-    canonical.setAttribute("href", url.toString());
-  }
+  // Canonical stays fixed to the primary URL; language switching is a UI preference.
 }
 
 function detectDefaultLanguage() {
